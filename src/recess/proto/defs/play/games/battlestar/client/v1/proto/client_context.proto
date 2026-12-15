@@ -1,0 +1,26 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto2";
+package play.games.battlestar.client.v1;
+
+import "recess/proto/defs/play/games/battlestar/client/v1/proto/machine_tier.proto";
+import "recess/proto/defs/play/games/battlestar/shared/v1/proto/shared.proto";
+
+message BattlestarClientContext {
+  optional string version_string = 1;
+  optional bool onboarding_required = 2;
+  optional int64 android_id = 3;
+  optional string cef_version_string = 4;
+  optional string battlestar_consistency_token = 6;
+  optional bool supports_vulkan = 7;
+  optional bool supports_houdini = 8;
+  optional string encoded_performance_characteristics = 9;
+  optional .play.games.battlestar.client.v1.MachineTier machine_tier = 10;
+  optional string battlestar_windows_id = 12;
+  optional int32 num_onboarded_accounts = 13;
+  repeated .play.games.battlestar.shared.v1.BattlestarFeatures.Feature features = 14;
+  optional string pc_id = 15;
+  optional string gds_version_string = 16;
+  reserved 5;
+  reserved 11;
+}

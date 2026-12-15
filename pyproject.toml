@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recess"
+version = "0.1.0"
+description = "Play Android games from Google Play on Linux, with Waydroid"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6>=6.10",  # QtWebEngine for the store
+    "protobuf>=7.36.2",  # at least as new as the protoc that generated recess.proto.defs
+    "py7zr>=1.1",  # unpacks Google's Android files
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.17"]
+
+[project.scripts]
+recess = "recess.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = [
+    "*.proto", "*.pyi", "*.js", "roots.txt",
+    "*.nft", "*.service", "*.rules",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.basedpyright]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"  # requires-python
+extend-exclude = ["src/recess/proto/defs"]  # generated

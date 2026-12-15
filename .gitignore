@@ -1,0 +1,9 @@
+# Google's files, for tools/extract_protos.py: never commit them
+/artifacts/
+
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/

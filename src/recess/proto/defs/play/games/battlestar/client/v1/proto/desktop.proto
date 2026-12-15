@@ -1,0 +1,266 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto3";
+package play.games.battlestar.client.v1;
+
+import "recess/proto/defs/play/games/battlestar/client/v1/proto/notification_settings.proto";
+import "recess/proto/defs/play/games/battlestar/shared/v1/proto/dynasty_metadata.proto";
+import "recess/proto/defs/play/games/battlestar/shared/v1/proto/shared.proto";
+
+enum LicenseComponent {
+  UNSPECIFIED_LICENSE_COMPONENT = 0;
+  LICENSE_FOLDER = 12;
+  LICENSE_GOOGLE_DESKTOP_SERVICES_HOST = 10;
+  LICENSE_GOOGLE_PLAY_STORE = 7;
+  LICENSE_GOOGLE_PLAY_GAMES = 8;
+  LICENSE_GOOGLE_PLAY_SERVICES = 9;
+  reserved 1 to 6;
+  reserved 11;
+}
+
+enum BuiltInPage {
+  UNSPECIFIED_BUILT_IN_PAGE = 0;
+  LICENSES_PAGE = 1;
+  ERROR_CONNECTED_PAGE = 2;
+  ERROR_DISCONNECTED_PAGE = 3;
+  ERROR_CODE_PAGE = 4;
+}
+
+enum Platform {
+  PLATFORM_UNKNOWN = 0;
+  PLATFORM_ANDROID = 1;
+  PLATFORM_PC = 2;
+}
+
+message DesktopRequest {
+  oneof request {
+    .play.games.battlestar.client.v1.InstallGameRequest install_game_request = 1;
+    .play.games.battlestar.client.v1.CancelInstallRequest cancel_install_request = 11;
+    .play.games.battlestar.client.v1.UpdateGameRequest update_game_request = 19;
+    .play.games.battlestar.client.v1.UninstallGameRequest uninstall_game_request = 6;
+    .play.games.battlestar.client.v1.LaunchGameRequest launch_game_request = 2;
+    .play.games.battlestar.client.v1.LoginRequest login_request = 3;
+    .play.games.battlestar.client.v1.LogoutRequest logout_request = 4;
+    .play.games.battlestar.shared.v1.ChangeUserSettingsRequest change_user_settings_request = 5;
+    .play.games.battlestar.client.v1.AcceptTosRequest accept_tos_request = 7;
+    .play.games.battlestar.client.v1.CompleteOnboardingRequest complete_onboarding_request = 8;
+    .play.games.battlestar.client.v1.RestartClientRequest restart_client_request = 9;
+    .play.games.battlestar.client.v1.ShowDevToolsRequest show_dev_tools_request = 12;
+    .play.games.battlestar.client.v1.ShowComponentLicenseRequest show_component_license_request = 13;
+    .play.games.battlestar.client.v1.ShowBuiltInPageRequest show_built_in_page_request = 14;
+    .play.games.battlestar.client.v1.LaunchFeedbackRequest launch_feedback_request = 16;
+    .play.games.battlestar.client.v1.LaunchAdvancedSettingsRequest launch_advanced_settings_request = 17;
+    .play.games.battlestar.client.v1.UserInteractionRequest user_interaction_request = 18;
+    .play.games.battlestar.client.v1.ConfirmAccountSwitchRequest confirm_account_switch_request = 20;
+    .play.games.battlestar.client.v1.ResetPurchaseAuthSettingsRequest reset_purchase_auth_settings_request = 21;
+    .play.games.battlestar.client.v1.ResetAdIdRequest reset_ad_id_request = 22;
+    .play.games.battlestar.client.v1.ConfigureHypervisorRequest configure_hypervisor_request = 23;
+    .play.games.battlestar.client.v1.LaunchSettingsRequest launch_settings_request = 24;
+    .play.games.battlestar.client.v1.ShowAboutBoxRequest show_about_box_request = 25;
+    .play.games.battlestar.client.v1.SnapshotMemoryRequest snapshot_memory_request = 26;
+    .play.games.battlestar.client.v1.CreateShortcutsRequest create_shortcuts_request = 27;
+    .play.games.battlestar.client.v1.SetContinuationDeepLinkRequest set_continuation_deep_link_request = 28;
+    .play.games.battlestar.client.v1.ChangeNotificationSettingsRequest change_notification_settings_request = 29;
+    .play.games.battlestar.client.v1.RefreshWindowsNotificationSettingRequest refresh_windows_notification_setting_request = 30;
+    .play.games.battlestar.client.v1.SwitchInstanceRequest switch_instance_request = 31;
+    .play.games.battlestar.client.v1.UpdateProfileInfoRequest update_profile_info_request = 33;
+    .play.games.battlestar.client.v1.LaunchPurchaseRequest launch_purchase_request = 34;
+    .play.games.battlestar.client.v1.GetInstallLocationInfoRequest get_install_location_info_request = 35;
+    .play.games.battlestar.client.v1.PreparePurchaseRequest prepare_purchase_request = 36;
+    .play.games.battlestar.client.v1.StartEmulatorInstallRequest start_emulator_install_request = 37;
+    .play.games.battlestar.client.v1.PauseInstallRequest pause_install_request = 38;
+    .play.games.battlestar.client.v1.ResumeInstallRequest resume_install_request = 39;
+  }
+  reserved 10;
+  reserved 15;
+  reserved 32;
+}
+
+message LaunchGameRequest {
+  string package_name = 1;
+  .play.games.battlestar.client.v1.Platform platform = 3;
+  reserved 2;
+}
+
+message InstallGameRequest {
+  enum PackageType {
+    PACKAGE_TYPE_UNKNOWN = 0;
+    PACKAGE_TYPE_ANDROID = 1;
+    PACKAGE_TYPE_PC_LEGACY = 2;
+    PACKAGE_TYPE_PC_DMI = 3;
+    PACKAGE_TYPE_PC_PMI = 4;
+  }
+  string package_name = 1;
+  bool attempt_free_purchase = 2;
+  string acquisition_token = 3;
+  string download_url = 4;
+  .play.games.battlestar.client.v1.Platform platform = 5;
+  string game_install_referrer = 6;
+  .play.games.battlestar.shared.v1.DynastyMetadata dynasty_metadata = 7;
+  string continuation_reason = 8;
+  optional string install_volume_id = 11;
+  int64 wpk_version_code = 12;
+  string wpk_version_name = 13;
+  .play.games.battlestar.client.v1.InstallGameRequest.PackageType package_type = 14;
+  reserved 9;
+  reserved 10;
+}
+
+message CancelInstallRequest {
+  string package_name = 1;
+  .play.games.battlestar.client.v1.Platform platform = 3;
+  reserved 2;
+}
+
+message PauseInstallRequest {
+  string package_name = 1;
+  .play.games.battlestar.client.v1.Platform platform = 2;
+}
+
+message ResumeInstallRequest {
+  string package_name = 1;
+  .play.games.battlestar.client.v1.Platform platform = 2;
+}
+
+message UpdateGameRequest {
+  string package_name = 1;
+}
+
+message UninstallGameRequest {
+  string package_name = 1;
+  bool is_dynasty_game = 2;
+  .play.games.battlestar.client.v1.Platform platform = 3;
+}
+
+message SwitchInstanceRequest {
+  string instance_id = 1;
+}
+
+message LogoutRequest {
+  string continue_url = 1;
+}
+
+message LoginRequest {
+}
+
+message AcceptTosRequest {
+}
+
+message CompleteOnboardingRequest {
+}
+
+message RestartClientRequest {
+}
+
+message ShowDevToolsRequest {
+}
+
+message ShowComponentLicenseRequest {
+  .play.games.battlestar.client.v1.LicenseComponent license_component = 1;
+}
+
+message ShowBuiltInPageRequest {
+  .play.games.battlestar.client.v1.BuiltInPage built_in_page = 1;
+}
+
+message LaunchFeedbackRequest {
+  oneof context {
+    .play.games.battlestar.client.v1.PostGameSurveyFeedback post_game_survey_feedback = 1;
+  }
+}
+
+message PostGameSurveyFeedback {
+  string session_id = 1;
+  string package_name = 2;
+}
+
+message LaunchAdvancedSettingsRequest {
+}
+
+message UserInteractionRequest {
+}
+
+message ConfirmAccountSwitchRequest {
+  bool confirmed = 1;
+}
+
+message ResetPurchaseAuthSettingsRequest {
+}
+
+message ResetAdIdRequest {
+}
+
+message LaunchSettingsRequest {
+  enum Setting {
+    UNSPECIFIED_SETTING = 0;
+    AD_SETTING = 1;
+    PERMISSIONS_SETTING = 2;
+    PERMISSIONS_SETTING_MICROPHONE = 3;
+    GAME_NOTIFICATIONS_SETTING = 4;
+  }
+  .play.games.battlestar.client.v1.LaunchSettingsRequest.Setting setting = 1;
+}
+
+message ConfigureHypervisorRequest {
+  string details_page_package_name = 1;
+}
+
+message ShowAboutBoxRequest {
+}
+
+message SnapshotMemoryRequest {
+}
+
+message CreateShortcutsRequest {
+  enum ShortcutType {
+    SHORTCUT_TYPE_UNSPECIFIED = 0;
+    SHORTCUT_TYPE_START_MENU = 1;
+    SHORTCUT_TYPE_DESKTOP = 2;
+  }
+  string package_name = 1;
+  string title = 2;
+  repeated .play.games.battlestar.client.v1.CreateShortcutsRequest.ShortcutType shortcut_type = 3;
+}
+
+message SetContinuationDeepLinkRequest {
+  string continuation_deep_link = 1;
+}
+
+message ChangeNotificationSettingsRequest {
+  repeated .play.games.battlestar.client.v1.NotificationSetting notification_setting = 1;
+}
+
+message RefreshWindowsNotificationSettingRequest {
+}
+
+message UpdateProfileInfoRequest {
+  string instance_id = 1;
+  string gamer_tag = 2;
+  string avatar_image_url = 3;
+}
+
+message PointsAcquisitionInformation {
+}
+
+message AndroidEmulatorAcquisitionInformation {
+  string android_device_id = 1;
+}
+
+message PreparePurchaseRequest {
+}
+
+message LaunchPurchaseRequest {
+  string item_id = 1;
+  int32 item_type = 3;
+  string offer_id = 2;
+  .play.games.battlestar.client.v1.PointsAcquisitionInformation points_acquisition_information = 4;
+  .play.games.battlestar.client.v1.AndroidEmulatorAcquisitionInformation android_emulator_acquisition_information = 5;
+}
+
+message GetInstallLocationInfoRequest {
+  reserved 1;
+}
+
+message StartEmulatorInstallRequest {
+  bool user_requesting_relaunch = 1;
+}

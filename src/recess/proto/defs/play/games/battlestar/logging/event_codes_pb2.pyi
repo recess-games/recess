@@ -1,0 +1,1466 @@
+from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
+from google.protobuf import descriptor as _descriptor
+from typing import ClassVar as _ClassVar
+
+DESCRIPTOR: _descriptor.FileDescriptor
+
+class BattlestarEventCode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    UNKNOWN_EVENT_CODE: _ClassVar[BattlestarEventCode]
+    RECORDER_INSTANCE_CREATED: _ClassVar[BattlestarEventCode]
+    RECORDER_SHUTDOWN: _ClassVar[BattlestarEventCode]
+    RECORDER_RATE_LIMIT_EXCEEDED: _ClassVar[BattlestarEventCode]
+    RECORDER_UNFINISHED_DURATION_EVENT: _ClassVar[BattlestarEventCode]
+    RECORDER_EVENTS_REMAINING_ON_SHUTDOWN: _ClassVar[BattlestarEventCode]
+    RECORDER_ACCESS_BEFORE_INITIALIZATION: _ClassVar[BattlestarEventCode]
+    RECORDER_INITIALIZED_TWICE: _ClassVar[BattlestarEventCode]
+    RECORDER_EXPORT_FAILED_AND_RETRIED_WITH_EMPTY_ACCESS_TOKEN: _ClassVar[BattlestarEventCode]
+    EMULATOR_RESERVED: _ClassVar[BattlestarEventCode]
+    EMULATOR_MAIN_PROCESS_CPU_USAGE: _ClassVar[BattlestarEventCode]
+    EMULATOR_MAIN_PROCESS_MEMORY: _ClassVar[BattlestarEventCode]
+    EMULATOR_FPS: _ClassVar[BattlestarEventCode]
+    EMULATOR_JANKY_FRAMES_PER_SECOND: _ClassVar[BattlestarEventCode]
+    EMULATOR_NETWORK_TX_RATE: _ClassVar[BattlestarEventCode]
+    EMULATOR_NETWORK_RX_RATE: _ClassVar[BattlestarEventCode]
+    EMULATOR_INTERRUPTS: _ClassVar[BattlestarEventCode]
+    EMULATOR_FRAME_TIME: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_FREEZE: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_UNFREEZE: _ClassVar[BattlestarEventCode]
+    EMULATOR_GFXSTREAM_ABORT_REASON: _ClassVar[BattlestarEventCode]
+    EMULATOR_CHILD_PROCESS_EXIT: _ClassVar[BattlestarEventCode]
+    EMULATOR_PROCESS_IO_READ: _ClassVar[BattlestarEventCode]
+    EMULATOR_PROCESS_IO_WRITE: _ClassVar[BattlestarEventCode]
+    EMULATOR_AUDIO_FORMAT_REQUESTED_OK: _ClassVar[BattlestarEventCode]
+    EMULATOR_AUDIO_FORMAT_MODIFIED_OK: _ClassVar[BattlestarEventCode]
+    EMULATOR_AUDIO_FORMAT_FAILED: _ClassVar[BattlestarEventCode]
+    EMULATOR_TSC_CORES_OUT_OF_SYNC: _ClassVar[BattlestarEventCode]
+    EMULATOR_NETWORK_TX_RATE_SUMMARIZED: _ClassVar[BattlestarEventCode]
+    EMULATOR_NETWORK_RX_RATE_SUMMARIZED: _ClassVar[BattlestarEventCode]
+    EMULATOR_DLL_LOADED: _ClassVar[BattlestarEventCode]
+    EMULATOR_PROCESS_CPU_USAGE: _ClassVar[BattlestarEventCode]
+    EMULATOR_PROCESS_MEMORY: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_HANG_RENDERTHREAD: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_UNHANG_RENDERTHREAD: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_HANG_SYNCTHREAD: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_UNHANG_SYNCTHREAD: _ClassVar[BattlestarEventCode]
+    EMULATOR_IME_SHOWN: _ClassVar[BattlestarEventCode]
+    EMULATOR_IME_LANGUAGE_CHANGE: _ClassVar[BattlestarEventCode]
+    EMULATOR_IME_API_FAILURE: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_BAD_PACKET_LENGTH: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_DUPLICATE_SEQUENCE_NUM: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_VULKAN_OUT_OF_MEMORY: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_HANG_OTHER: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_UNHANG_OTHER: _ClassVar[BattlestarEventCode]
+    EMULATOR_GPU_SANDBOX_SUCCESS: _ClassVar[BattlestarEventCode]
+    EMULATOR_GPU_SANDBOX_ERROR: _ClassVar[BattlestarEventCode]
+    EMULATOR_AUDIO_NOOPSTREAM_FORCED_ERROR: _ClassVar[BattlestarEventCode]
+    EMULATOR_AUDIO_PLAYBACK_ERROR: _ClassVar[BattlestarEventCode]
+    EMULATOR_TSC_OFFSETS: _ClassVar[BattlestarEventCode]
+    EMULATOR_GAMEPAD_READER_INITIALIZED: _ClassVar[BattlestarEventCode]
+    EMULATOR_GAMEPAD_CONNECTED: _ClassVar[BattlestarEventCode]
+    EMULATOR_GAMEPAD_DISCONNECTED: _ClassVar[BattlestarEventCode]
+    EMULATOR_GAMEPAD_ERROR: _ClassVar[BattlestarEventCode]
+    EMULATOR_GAMEPAD_INPUT_DETECTED: _ClassVar[BattlestarEventCode]
+    EMULATOR_TOUCHSCREEN_INPUT_EVENT_RECEIVED: _ClassVar[BattlestarEventCode]
+    EMULATOR_VCPU_SHUTDOWN_ERROR: _ClassVar[BattlestarEventCode]
+    EMULATOR_BLACK_SCREEN: _ClassVar[BattlestarEventCode]
+    EMULATOR_GHAXM_VM_METRICS: _ClassVar[BattlestarEventCode]
+    EMULATOR_GHAXM_VCPU_METRICS: _ClassVar[BattlestarEventCode]
+    EMULATOR_FLEX_MEM_SYNCHRONIZE_SUCCESS_METRICS: _ClassVar[BattlestarEventCode]
+    EMULATOR_SIDEBAR_CLICK: _ClassVar[BattlestarEventCode]
+    EMULATOR_SNAPSHOT_SAVE_MEMORY_LATENCY: _ClassVar[BattlestarEventCode]
+    EMULATOR_SNAPSHOT_RESTORE_MEMORY_LATENCY: _ClassVar[BattlestarEventCode]
+    EMULATOR_SNAPSHOT_SAVE_OVERALL_LATENCY: _ClassVar[BattlestarEventCode]
+    EMULATOR_SNAPSHOT_RESTORE_OVERALL_LATENCY: _ClassVar[BattlestarEventCode]
+    EMULATOR_PROCESS_CPU_RAW_USAGE: _ClassVar[BattlestarEventCode]
+    EMULATOR_PROCESS_WORKING_SET_MEMORY: _ClassVar[BattlestarEventCode]
+    EMULATOR_PROCESS_PRIVATE_MEMORY: _ClassVar[BattlestarEventCode]
+    EMULATOR_VCRUNTIME_DLL_INCOMPATIBLE: _ClassVar[BattlestarEventCode]
+    EMULATOR_VCRUNTIME_DLL_COMPATIBLE: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_SWAP_CHAIN_RECREATED_ON_LATENCY_TIMEOUT: _ClassVar[BattlestarEventCode]
+    EMULATOR_GRAPHICS_SWAP_CHAIN_RECREATE_RECOVERED: _ClassVar[BattlestarEventCode]
+    BSC_RESERVED: _ClassVar[BattlestarEventCode]
+    BSC_RUNNING_TIME: _ClassVar[BattlestarEventCode]
+    BSC_BROWSER_PROCESS_STARTED: _ClassVar[BattlestarEventCode]
+    BSC_RENDER_PROCESS_STARTED: _ClassVar[BattlestarEventCode]
+    BSC_RENDER_PROCESS_CRASHED: _ClassVar[BattlestarEventCode]
+    BSC_FIRST_FRAME_LOAD_TIME: _ClassVar[BattlestarEventCode]
+    BSC_FRAME_LOAD_FAILURE: _ClassVar[BattlestarEventCode]
+    BSC_INTERNAL_ERROR_PAGE_DISPLAYED: _ClassVar[BattlestarEventCode]
+    BSC_REDIRECTING_TO_SERVICE: _ClassVar[BattlestarEventCode]
+    BSC_CONFIG_DIRECTORY_CREATION_FAILED: _ClassVar[BattlestarEventCode]
+    BSC_CONFIG_DIRECTORY_FETCH_FAILED: _ClassVar[BattlestarEventCode]
+    BSC_LOG_FILE_OUTPUT_FAILED: _ClassVar[BattlestarEventCode]
+    BSC_REQUESTING_ACCESS_TOKEN_AFTER_FRAME_LOAD_ERROR: _ClassVar[BattlestarEventCode]
+    BSC_SHOWING_ERROR_PAGE_AFTER_FRAME_LOAD_ERROR: _ClassVar[BattlestarEventCode]
+    BSC_DYNASTY_INSTALLER_BROUGHT_TO_FOREGROUND_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSC_DYNASTY_INSTALLER_BROUGHT_TO_FOREGROUND_FAILURE: _ClassVar[BattlestarEventCode]
+    BSC_TBYB_TRY_CLICK: _ClassVar[BattlestarEventCode]
+    BSS_RESERVED: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_CLOSED_BY_NON_BSS_REQUEST: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_CLOSED_NORMALLY: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_CLOSED_EXIT_GAME_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_LAUNCH_GAME_START: _ClassVar[BattlestarEventCode]
+    BSS_LAUNCH_GAME_SUCCEEDED: _ClassVar[BattlestarEventCode]
+    BSS_LAUNCH_GAME_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_GAME_STOPPED: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_SIGN_IN_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_SIGN_IN_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_SIGN_IN_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_REFRESH_TOKEN_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_REFRESH_TOKEN_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_REFRESH_TOKEN_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_ACCESS_TOKEN_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_ACCESS_TOKEN_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_ACCESS_TOKEN_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_STARTING: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_START_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_START_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_GAME_REFERRER_FETCH_FROM_SERVER_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_GAME_REFERRER_FETCHED_FROM_SERVER: _ClassVar[BattlestarEventCode]
+    BSS_GAME_REFERRER_FETCH_FROM_SERVER_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_IGNORED: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_RETRIABLE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_DROPPED: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_SIGN_IN_TIMEOUT: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_DETECTED_UNHEALTHY: _ClassVar[BattlestarEventCode]
+    BSS_RUNNING_TIME: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_UPTIME: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_WINDOWS_EXIT_CODE: _ClassVar[BattlestarEventCode]
+    BSS_LAUNCH_GAME_CANCEL: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_SIGN_OUT: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_ERROR_REFRESH_TOKEN_REVOKED: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_ANDROID_AUTH_CODE_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_ANDROID_AUTH_CODE_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_ANDROID_AUTH_CODE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_REVOKE_REFRESH_TOKEN_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_REVOKE_REFRESH_TOKEN_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_SET_FOREGROUND_WINDOW_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_SET_FOREGROUND_WINDOW_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_UNINSTALL_GAME_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_UNINSTALL_GAME_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_UNINSTALL_GAME_IGNORED: _ClassVar[BattlestarEventCode]
+    BSS_UNINSTALL_GAME_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_HYPERVISOR_VIRTUALIZATION_DISABLED: _ClassVar[BattlestarEventCode]
+    BSS_HYPERVISOR_WHPX_ENABLED_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_HYPERVISOR_WHPX_ENABLED_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_CANCEL_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_CANCEL_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_CANCEL_IGNORED: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_CANCEL_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_GAME_UPDATE_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_GAME_UPDATE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_STAGE_START: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_STAGE_END: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_ACTIVE_EMULATOR_IN_USE_TIME: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_ACTIVE_OTHER_TIME: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_IDLE_TIME: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_INACTIVE_TIME: _ClassVar[BattlestarEventCode]
+    BSS_GAME_MANUAL_UPDATE_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_GAME_MANUAL_UPDATE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_GAME_MANUAL_UPDATE_IGNORED: _ClassVar[BattlestarEventCode]
+    BSS_GAME_MANUAL_UPDATE_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_CREATE_CLIENT_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_CREATE_CLIENT_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_CREATE_CLIENT_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_TIMEOUT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_TIMEOUT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_NETWORK_FETCH_REQUEST: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_INITIALIZATION_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_INITIALIZATION_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_INITIALIZATION_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_COMMIT_SNAPSHOT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_CHECKOUT_SNAPSHOT: _ClassVar[BattlestarEventCode]
+    BSS_RUNTIME_EVALUATION_PHENOTYPE_REFRESH_NOT_ALLOWED: _ClassVar[BattlestarEventCode]
+    BSS_RUNTIME_EVALUATION_PHENOTYPE_REFRESH_ALLOWED: _ClassVar[BattlestarEventCode]
+    BSS_HYPERVISOR_GHAXM_INSTALL_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_HYPERVISOR_GHAXM_INSTALL_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_READY_TIME: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_FORCE_PHENOTYPE_REFRESH_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_FORCE_STOP_EMULATOR: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_OOB_MAINTENANCE_STARTED: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_OOB_MAINTENANCE_FINISHED: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_OOB_MAINTENANCE_CANCELED: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_MAINTENANCE_STARTED: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_MAINTENANCE_FINISHED: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_MAINTENANCE_CANCELED: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTED_FILE_READ_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_CRASHPAD_PENDING: _ClassVar[BattlestarEventCode]
+    BSS_CRASHPAD_UPLOADED: _ClassVar[BattlestarEventCode]
+    BSS_CRASHPAD_SKIPPED: _ClassVar[BattlestarEventCode]
+    BSS_BACKUP_CRASH_UPLOADER_PENDING: _ClassVar[BattlestarEventCode]
+    BSS_BACKUP_CRASH_UPLOADER_UPLOADED: _ClassVar[BattlestarEventCode]
+    BSS_PERSISTENT_REQUESTS_LOADED_REQUEST: _ClassVar[BattlestarEventCode]
+    BSS_PERSISTENT_REQUESTS_RECEIVED_REQUEST: _ClassVar[BattlestarEventCode]
+    BSS_PERSISTENT_REQUESTS_REQUEST_REPLACED: _ClassVar[BattlestarEventCode]
+    BSS_PERSISTENT_REQUESTS_SUCCESS_RESULT_RECEIVED: _ClassVar[BattlestarEventCode]
+    BSS_PERSISTENT_REQUESTS_FAILED_RESULT_RECEIVED: _ClassVar[BattlestarEventCode]
+    BSS_PERSISTENT_REQUESTS_RETRY_SCHEDULED: _ClassVar[BattlestarEventCode]
+    BSS_PERSISTENT_REQUESTS_REQUEST_ABORTED: _ClassVar[BattlestarEventCode]
+    BSS_PERSISTENT_REQUESTS_REQUEST_DISCARDED_FOR_SIGNOUT: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_FORCE_PHENOTYPE_REFRESH_ATTEMPT_FINISHED: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_FORCE_PHENOTYPE_REFRESH_ATTEMPT_ABORTED: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_ATTEMPT_IGNORED: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_DISABLED_TIME: _ClassVar[BattlestarEventCode]
+    BSS_UNINSTALL_GAME_ATTEMPT_IGNORED: _ClassVar[BattlestarEventCode]
+    BSS_GAME_UPDATE_RETRIABLE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_GAME_MANUAL_UPDATE_RETRIABLE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_SYSTEM_COMPATIBILITY_ANALYSIS_START: _ClassVar[BattlestarEventCode]
+    BSS_SYSTEM_COMPATIBILITY_ANALYSIS_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_SYSTEM_COMPATIBILITY_ANALYSIS_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_MEMORY_ALLOCATION_DETAILS: _ClassVar[BattlestarEventCode]
+    BSS_GRAPHICS_STACK_FALLBACK: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_OUT_OF_BAND_MAINTENANCE_TIME: _ClassVar[BattlestarEventCode]
+    BSS_POWER_SOURCE_CHANGED: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_GAME_HOST_SYSTEM_STATE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_GAME_UPDATE_HOST_SYSTEM_STATE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_GAME_MANUAL_UPDATE_HOST_SYSTEM_STATE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_WIPED_USERDATA_PER_ANDROID_REQUEST: _ClassVar[BattlestarEventCode]
+    BSS_PCS_SYSTEM_HEALTH_REQUEST: _ClassVar[BattlestarEventCode]
+    BSS_PCS_FAILED_SYSTEM_HEALTH_REQUEST: _ClassVar[BattlestarEventCode]
+    BSS_KIWI_VM_SYSTEM_HEALTH_REQUEST: _ClassVar[BattlestarEventCode]
+    BSS_KIWI_VM_FAILED_SYSTEM_HEALTH_REQUEST: _ClassVar[BattlestarEventCode]
+    BSS_SUSPEND_EMULATOR: _ClassVar[BattlestarEventCode]
+    BSS_RESUME_EMULATOR: _ClassVar[BattlestarEventCode]
+    BSS_LAUNCH_GAME_IGNORED: _ClassVar[BattlestarEventCode]
+    BSS_HEARTBEAT: _ClassVar[BattlestarEventCode]
+    BSS_COLLECTED_GPU_MEMORY_METRICS: _ClassVar[BattlestarEventCode]
+    BSS_GAME_METADATA_FETCH_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_GAME_METADATA_CLEANUP_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_PC_GAME_DOWNLOAD_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_LAUNCH_PC_GAME_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_LAUNCH_PC_GAME_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_LAUNCH_PC_GAME_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_STATIC_FLAGS_SYNC_START: _ClassVar[BattlestarEventCode]
+    BSS_STATIC_FLAGS_SYNC_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_STATIC_FLAGS_SYNC_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_HYPERVISOR_WHPX_ENABLE_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_HYPERVISOR_GHAXM_INSTALL_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_PC_GAME_SIDELOADED: _ClassVar[BattlestarEventCode]
+    BSS_UNINSTALL_PC_GAME_SIDEUNLOADED: _ClassVar[BattlestarEventCode]
+    BSS_TOAST_NOTIFICATION_SETTING: _ClassVar[BattlestarEventCode]
+    BSS_GAME_DOWNLOAD_COMPLETE_TOAST_SHOWN: _ClassVar[BattlestarEventCode]
+    BSS_GAME_DOWNLOAD_COMPLETE_TOAST_ACTIVATED: _ClassVar[BattlestarEventCode]
+    BSS_GAME_INSTALL_METRIC_ORDER_MISMATCH: _ClassVar[BattlestarEventCode]
+    BSS_GAME_INSTALLATION_INSTALL_QUEUE_STATUS_UPDATE: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_FILES_MISSING: _ClassVar[BattlestarEventCode]
+    BSS_HARDWARE_CHECK_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_HARDWARE_CHECK_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_HARDWARE_CHECK_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_VIRTUALIZATION_CHECK_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_VIRTUALIZATION_CHECK_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_VIRTUALIZATION_CHECK_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_HYPERVISOR_CHECK_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_HYPERVISOR_CHECK_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_HYPERVISOR_CHECK_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_FORCED_INACTIVE_TIME: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_SESSION_LAUNCH_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_SESSION_LAUNCH_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_SESSION_LAUNCH_CANCELED: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_OOB_MAINTENANCE_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_NETWORK_CONNECTIVITY_MISMATCH: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_KILLED_THROUGH_JOB_OBJECT: _ClassVar[BattlestarEventCode]
+    BSS_RESTART_FLOW_RUN_ONCE_REGISTRY_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_RESTART_FLOW_RUN_ONCE_REGISTRY_SUCCEEDED: _ClassVar[BattlestarEventCode]
+    BSS_RESTART_FLOW_REBOOT_PROCESS_INVOKED: _ClassVar[BattlestarEventCode]
+    BSS_RESTART_FLOW_REBOOT_PROCESS_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_WIPED_USERDATA_DUE_TO_ANDROID_BOOT_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_HARDWARE_CHECK_SUPPRESSED: _ClassVar[BattlestarEventCode]
+    BSS_HARDWARE_CHECK_BYPASSED: _ClassVar[BattlestarEventCode]
+    BSS_HARDWARE_INCOMPATIBILITY_BYPASS_DIALOG_SHOWN: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_MAINTENANCE_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_MAINTENANCE_TIMED_OUT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_FIRST_SIGN_IN: _ClassVar[BattlestarEventCode]
+    BSS_AUDIO_SESSION_CONNECT: _ClassVar[BattlestarEventCode]
+    BSS_AUDIO_SESSION_DISCONNECT: _ClassVar[BattlestarEventCode]
+    BSS_AUDIO_CHANNEL_VOLUME_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_AUDIO_VOLUME_CHANGE: _ClassVar[BattlestarEventCode]
+    BSS_SERVER_NOTIFICATION_TOAST_SHOWN: _ClassVar[BattlestarEventCode]
+    BSS_SERVER_NOTIFICATION_TOAST_ACTIVATED: _ClassVar[BattlestarEventCode]
+    BSS_AUDIO_EXTERNAL_VOLUME_CHANGE: _ClassVar[BattlestarEventCode]
+    BSS_PARTNER_TRACKING_EVENT_INSTALLED: _ClassVar[BattlestarEventCode]
+    BSS_PARTNER_TRACKING_EVENT_FIRST_GAME_PLAY: _ClassVar[BattlestarEventCode]
+    BSS_CORRUPTED_GAME_CAN_REINSTALL: _ClassVar[BattlestarEventCode]
+    BSS_CORRUPTED_GAME_IRREPARABLE: _ClassVar[BattlestarEventCode]
+    BSS_CREATE_GAME_MONITOR_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_EXIT_GAME_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_EXIT_GAME_HIDE_WINDOW_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_EXIT_GAME_EXIT_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_EXIT_GAME_HIDE_WINDOW_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_EXIT_GAME_EXIT_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_SERVICE_WINDOWS_EXIT_CODE: _ClassVar[BattlestarEventCode]
+    BSS_UNINSTALL: _ClassVar[BattlestarEventCode]
+    BSS_GPU_SELECTED: _ClassVar[BattlestarEventCode]
+    BSS_PARTNER_TRACKING_EVENT_FIRST_IAP: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_FAILED_TO_LAUNCH_BROWSER: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_IMMEDIATE_SYNC_NOT_ATTEMPTED: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT_FINISHED_FRESH_SNAPSHOT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT_FINISHED_STALE_SNAPSHOT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT_TIMED_OUT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT_CANCELLED: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_PHENOTYPE_INITIAL_SYNC_WAIT_FINISHED: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_PHENOTYPE_INITIAL_SYNC_WAIT_TIMED_OUT: _ClassVar[BattlestarEventCode]
+    BSS_RESTART_FLOW_APPLY_UPDATES_REGISTRY_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT_LIBRARY_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_IMMEDIATE_SYNC_WAIT_FOR_LIBRARY_NOT_NEEDED: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_IMMEDIATE_SYNC_WAIT_FOR_LIBRARY_FINISHED: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_IMMEDIATE_SYNC_WAIT_FOR_LIBRARY_TIMED_OUT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_IMMEDIATE_SYNC_WAIT_FOR_LIBRARY_CANCELLED: _ClassVar[BattlestarEventCode]
+    BSS_LIFECYCLE_FORCE_DEEP_IDLE: _ClassVar[BattlestarEventCode]
+    BSS_PLAY_PROTECT_GAME_UNINSTALLED_TOAST_SHOWN: _ClassVar[BattlestarEventCode]
+    BSS_PLAY_PROTECT_GAME_DISABLED_TOAST_SHOWN: _ClassVar[BattlestarEventCode]
+    BSS_PLAY_PROTECT_GAME_RISKY_TOAST_SHOWN: _ClassVar[BattlestarEventCode]
+    BSS_PLAY_PROTECT_SCAN_REQUESTED: _ClassVar[BattlestarEventCode]
+    BSS_PLAY_PROTECT_SCAN_RESULTS_RECEIVED: _ClassVar[BattlestarEventCode]
+    BSS_GPU_STALE_DRIVER_CRASH_NUDGE: _ClassVar[BattlestarEventCode]
+    BSS_BLUESCREEN_DETECTED: _ClassVar[BattlestarEventCode]
+    BSS_COMPATIBILITY_STATE_LOADED: _ClassVar[BattlestarEventCode]
+    BSS_DIRTY_CRASH: _ClassVar[BattlestarEventCode]
+    BSS_ANDROID_NOTIFICATION_SHOWN: _ClassVar[BattlestarEventCode]
+    BSS_ANDROID_NOTIFICATION_ACTIVATED: _ClassVar[BattlestarEventCode]
+    BSS_ANDROID_NOTIFICATION_GAME_MUTED: _ClassVar[BattlestarEventCode]
+    BSS_LAUNCHED_WITH_DEEP_LINK: _ClassVar[BattlestarEventCode]
+    BSS_CONTINUATION_DEEP_LINK_READY_BEFORE_HYPERVISOR_CONFIGURATION_RESTART: _ClassVar[BattlestarEventCode]
+    BSS_CONTINUATION_DEEP_LINK_CONSUMED: _ClassVar[BattlestarEventCode]
+    BSS_VM_SNAP_SNAPSHOT_SUCCEEDED: _ClassVar[BattlestarEventCode]
+    BSS_VM_SNAP_SNAPSHOT_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_VM_SNAP_RESTORE_ATTEMPTED: _ClassVar[BattlestarEventCode]
+    BSS_VM_SNAP_RESTORE_CONSUMED: _ClassVar[BattlestarEventCode]
+    BSS_VM_SNAP_RESTORE_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_SETUP_TIME: _ClassVar[BattlestarEventCode]
+    BSS_SHORTCUT_LIFECYCLE_EVENT_CREATE: _ClassVar[BattlestarEventCode]
+    BSS_SHORTCUT_LIFECYCLE_EVENT_UPDATE: _ClassVar[BattlestarEventCode]
+    BSS_SHORTCUT_LIFECYCLE_EVENT_DELETE: _ClassVar[BattlestarEventCode]
+    BSS_SHORTCUT_LIFECYCLE_EVENT_EXTERNALLY_DELETED: _ClassVar[BattlestarEventCode]
+    BSS_SHORTCUT_LIFECYCLE_EVENT_FILE_MOVE: _ClassVar[BattlestarEventCode]
+    BSS_WINDOW_MODE_CHANGED: _ClassVar[BattlestarEventCode]
+    BSS_SHORTCUT_USER_PREFERENCE: _ClassVar[BattlestarEventCode]
+    BSS_SET_CONTINUATION_DEEP_LINK_REQUEST_RECEIVED: _ClassVar[BattlestarEventCode]
+    BSS_DETECTED_DOUBLE_FAULT_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_DETECTED_KERNEL_PANIC: _ClassVar[BattlestarEventCode]
+    BSS_AUTO_UPDATE_ENABLED: _ClassVar[BattlestarEventCode]
+    BSS_AUTO_UPDATE_DISABLED: _ClassVar[BattlestarEventCode]
+    BSS_TOAST_NOTIFICATION_SETTINGS_DEEP_LINK: _ClassVar[BattlestarEventCode]
+    BSS_MANUAL_UPDATE_STAGE_STARTED: _ClassVar[BattlestarEventCode]
+    BSS_MANUAL_UPDATE_STAGE_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_MANUAL_UPDATE_STAGE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_UPDATE_APPLY_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_UPDATE_APPLY_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_DATA_WIPE_RESTART_CLICKED: _ClassVar[BattlestarEventCode]
+    BSS__DATA_WIPE_REPAIR_REINSTALL_GAMES_CLICKED: _ClassVar[BattlestarEventCode]
+    BSS_DATA_WIPE_CANCEL_CLICKED: _ClassVar[BattlestarEventCode]
+    BSS_DATA_WIPE_RESTART_WINDOW_RESTART_CLICKED: _ClassVar[BattlestarEventCode]
+    BSS_DATA_WIPE_RESTART_WINDOW_BACK_CLICKED: _ClassVar[BattlestarEventCode]
+    BSS_DATA_WIPE_REINSTALL_WINDOW_BACK_CLICKED: _ClassVar[BattlestarEventCode]
+    BSS_DATA_WIPE_REINSTALL_WINDOW_SAVE_CLICKED: _ClassVar[BattlestarEventCode]
+    BSS_GDS_HEALTH_CHECK_ATTEMPTED: _ClassVar[BattlestarEventCode]
+    BSS_GDS_HEALTH_CHECK_SUCCEEDED: _ClassVar[BattlestarEventCode]
+    BSS_GDS_HEALTH_CHECK_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_VIRTUALIZATION_BIT_SET_ATTEMPTED: _ClassVar[BattlestarEventCode]
+    BSS_ACCOUNTS_STATE_LOADED: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_UI_VISIBLE_TIME: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_PROCESSES_START_TIME: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_FIRST_NAVIGATION_TIME: _ClassVar[BattlestarEventCode]
+    BSS_IDENTITY_ACCOUNTS_FINGERPRINT: _ClassVar[BattlestarEventCode]
+    BSS_IDENTITY_ADD_ACCOUNT_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_IDENTITY_ADD_ACCOUNT_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_IDENTITY_ADD_ACCOUNT_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_IDENTITY_REMOVE_ACCOUNT_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_IDENTITY_REMOVE_ACCOUNT_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_IDENTITY_REMOVE_ACCOUNT_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_UPDATE_APPLICATION_PROPERTIES_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_UPDATE_APPLICATION_PROPERTIES_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_UPDATE_APPLICATION_PROPERTIES_TIMEOUT: _ClassVar[BattlestarEventCode]
+    BSS_PHENOTYPE_LIBRARY_UPDATE_APPLICATION_PROPERTIES_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_PHENOTYPE_INITIAL_SYNC_WAIT_FINISHED: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_PHENOTYPE_INITIAL_SYNC_WAIT_TIMED_OUT: _ClassVar[BattlestarEventCode]
+    BSS_MEMORY_PRESSURE_EVENT_SKIPPED: _ClassVar[BattlestarEventCode]
+    BSS_FEEDBACK_LAUNCHED: _ClassVar[BattlestarEventCode]
+    BSS_FEEDBACK_LOGS_COLLECTION_TIMEOUT: _ClassVar[BattlestarEventCode]
+    BSS_FEEDBACK_SUBMITTED: _ClassVar[BattlestarEventCode]
+    BSS_FEEDBACK_BACKUP_LOGS_SKIPPED_SIZE_LIMIT_REACHED: _ClassVar[BattlestarEventCode]
+    BSS_PROFILE_UPDATED: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_GET_VULKAN_SUPPORT_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_GET_VULKAN_SUPPORT_TIMEOUT: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_GET_GRAPHICS_STACK_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_GET_GRAPHICS_STACK_TIMEOUT: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_GET_HARDWARE_INFO_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_GET_HARDWARE_INFO_TIMEOUT: _ClassVar[BattlestarEventCode]
+    BSS_GUEST_ANGLE_GET_BEST_RENDERER_GPU_START: _ClassVar[BattlestarEventCode]
+    BSS_GUEST_ANGLE_GET_BEST_RENDERER_GPU_DURATION: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_USER_ONBOARDED: _ClassVar[BattlestarEventCode]
+    BSS_ADD_GUEST_DISPLAY_START: _ClassVar[BattlestarEventCode]
+    BSS_ADD_GUEST_DISPLAY_SUCCEEDED: _ClassVar[BattlestarEventCode]
+    BSS_ADD_GUEST_DISPLAY_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_REMOVE_GUEST_DISPLAY_START: _ClassVar[BattlestarEventCode]
+    BSS_REMOVE_GUEST_DISPLAY_SUCCEEDED: _ClassVar[BattlestarEventCode]
+    BSS_REMOVE_GUEST_DISPLAY_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_IDENTITY_EMPTY_REFRESH_TOKEN_DETECTED: _ClassVar[BattlestarEventCode]
+    BSS_SERVICE_EXIT_ATTEMPTED: _ClassVar[BattlestarEventCode]
+    BSS_SERVICE_EXIT_SUCCEEDED: _ClassVar[BattlestarEventCode]
+    BSS_SERVICE_EXIT_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_MODULE_SETUP_TIME: _ClassVar[BattlestarEventCode]
+    BSS_CLIENT_CONTROLLER_SETUP_TIME: _ClassVar[BattlestarEventCode]
+    BSS_VM_SNAP_SNAPSHOT_ATTEMPTED: _ClassVar[BattlestarEventCode]
+    BSS_GDS_PCID_RETRIEVAL_ATTEMPTED: _ClassVar[BattlestarEventCode]
+    BSS_GDS_PCID_RETRIEVAL_SUCCEEDED: _ClassVar[BattlestarEventCode]
+    BSS_GDS_PCID_RETRIEVAL_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_REAUTHENTICATION_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_REAUTHENTICATION_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_REAUTHENTICATION_WITH_DIFFERENT_ACCOUNT: _ClassVar[BattlestarEventCode]
+    BSS_INSTALL_PC_GAME_WPK_EXTRACT_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PROBLEMATIC_PACKAGE_DIALOG_SHOWN: _ClassVar[BattlestarEventCode]
+    BSS_PROBLEMATIC_PACKAGE_DIALOG_OUTCOME: _ClassVar[BattlestarEventCode]
+    BSS_DPAPI_DECRYPT_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_AUTH_DUPLICATE_SIGN_IN_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_SECURE_ENV_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_LMKD_DISCONNECTED: _ClassVar[BattlestarEventCode]
+    BSS_BACKGROUND_TASK_DAILY_TRIGGER_SCHEDULED_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_BACKGROUND_TASK_DAILY_TRIGGER_SCHEDULED_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_BACKGROUND_TASK_UNLOCK_TRIGGER_SCHEDULED_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_BACKGROUND_TASK_UNLOCK_TRIGGER_SCHEDULED_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_CONTENT_SYNC_FOR_PC_LIBRARY_CHANGE_TRIGGER: _ClassVar[BattlestarEventCode]
+    BSS_CONTENT_SYNC_FOR_PC_DAILY_HYGIENE_TRIGGER: _ClassVar[BattlestarEventCode]
+    BSS_CONTENT_SYNC_FOR_PC_ATTEMPTED: _ClassVar[BattlestarEventCode]
+    BSS_CONTENT_SYNC_FOR_PC_SUCCEEDED: _ClassVar[BattlestarEventCode]
+    BSS_CONTENT_SYNC_FOR_PC_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_NAVI_STARTED: _ClassVar[BattlestarEventCode]
+    BSS_NAVI_STOPPED: _ClassVar[BattlestarEventCode]
+    BSS_BOOT_STAGE_COMPLETED: _ClassVar[BattlestarEventCode]
+    BSS_BOOT_STAGE_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_APP_LAUNCHER_LAUNCH_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_APP_LAUNCHER_RESULT_LAUNCHED: _ClassVar[BattlestarEventCode]
+    BSS_APP_LAUNCHER_RESULT_FAILED_NOT_INSTALLED: _ClassVar[BattlestarEventCode]
+    BSS_APP_LAUNCHER_RESULT_FAILED_USER_CANCELED: _ClassVar[BattlestarEventCode]
+    BSS_APP_LAUNCHER_RESULT_FAILED_OP_CANCELED: _ClassVar[BattlestarEventCode]
+    BSS_APP_LAUNCHER_ACCOUNT_CHOOSER_SHOWN: _ClassVar[BattlestarEventCode]
+    BSS_APP_LAUNCHER_ACCOUNT_CHOOSER_MISSING_METADATA: _ClassVar[BattlestarEventCode]
+    BSS_APP_LAUNCHER_RESULT_FAILED_APP_LIBRARY_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_PURCHASE_ACCOUNT_ID_FETCH_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PURCHASE_INITIATED: _ClassVar[BattlestarEventCode]
+    BSS_PURCHASE_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PURCHASE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_NATIVE_CPU_INFO_DIFFERENT_THAN_WMI: _ClassVar[BattlestarEventCode]
+    BSS_GAME_REMOVED_FROM_LIBRARY: _ClassVar[BattlestarEventCode]
+    BSS_CONSOLIDATED_CPU_USAGE: _ClassVar[BattlestarEventCode]
+    BSS_CONSOLIDATED_PRIVATE_WORKING_SET_MEMORY: _ClassVar[BattlestarEventCode]
+    BSS_CONSOLIDATED_PEAK_WORKING_SET_MEMORY: _ClassVar[BattlestarEventCode]
+    BSS_DISK_COMPRESSED_SIZE: _ClassVar[BattlestarEventCode]
+    BSS_PPM_COMMAND_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PPM_COMMAND_ACK: _ClassVar[BattlestarEventCode]
+    BSS_PPM_COMMAND_SUCCEEDED: _ClassVar[BattlestarEventCode]
+    BSS_PPM_COMMAND_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_PPM_COMMAND_CANCEL: _ClassVar[BattlestarEventCode]
+    BSS_NATIVE_CPU_INFO_RETRIEVAL_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_NATIVE_CPU_INFO_RETRIEVAL_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_NATIVE_CPU_INFO_RETRIEVAL_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_NATIVE_DISK_INFO_DIFFERENT_THAN_WMI: _ClassVar[BattlestarEventCode]
+    BSS_NATIVE_DISK_INFO_RETRIEVAL_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_NATIVE_DISK_INFO_RETRIEVAL_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_NATIVE_DISK_INFO_RETRIEVAL_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_GENERATION_AND_BACKUP_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_DPAPI_ENCRYPT_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_LOCAL_BACKUP_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PMI_INSTALL_GAME_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PMI_INSTALL_DOWNLOAD_SESSION_FINISHED: _ClassVar[BattlestarEventCode]
+    BSS_PMI_INSTALL_GAME_DOWNLOAD_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PMI_INSTALL_GAME_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PMI_INSTALL_GAME_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PMI_INSTALL_GAME_CANCELED: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UNINSTALL_GAME_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UNINSTALL_GAME_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UNINSTALL_GAME_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UNINSTALL_GAME_CANCELED: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_GAME_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_GAME_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_GAME_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_GAME_CANCELED: _ClassVar[BattlestarEventCode]
+    BSS_PMI_LAUNCH_GAME_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PMI_LAUNCH_GAME_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PMI_LAUNCH_GAME_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PMI_GAME_STOPPED: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_REMOTE_BACKUP_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_REMOTE_BACKUP_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_REMOTE_FETCH_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_REMOTE_FETCH_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PMI_RESUME_INSTALL_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PMI_RESUME_INSTALL_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_LAUNCH_PC_GAME_ALREADY_RUNNING: _ClassVar[BattlestarEventCode]
+    BSS_PMI_INSTALL_INTERRUPTED: _ClassVar[BattlestarEventCode]
+    BSS_GET_ENCRYPTION_KEY_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_GET_ENCRYPTION_KEY_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_REMOTE_DELETE_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_REMOTE_DELETE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PMI_RESUME_UPDATE_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PMI_RESUME_UPDATE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PURCHASE_SCOPE_INVALIDATION_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_PPM_START_PROCESS_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PPM_START_PROCESS_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PPM_START_PROCESS_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PROCESS_CPU_UTILIZATION: _ClassVar[BattlestarEventCode]
+    BSS_PROCESS_MEM_UTILIZATION: _ClassVar[BattlestarEventCode]
+    BSS_PERFORMANCE_COUNTER_CREATION_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PERFORMANCE_COUNTER_CREATION_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PERFORMANCE_COUNTER_CREATION_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_WIPED_USERDATA_SECURE_ENV_KEY_UNAVAILABLE: _ClassVar[BattlestarEventCode]
+    BSS_USERDATA_PREPARED: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_REMOTE_BACKUP_FAILURE_PCID_UNAVAILABLE: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_REMOTE_FETCH_FAILURE_PCID_UNAVAILABLE: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_REMOTE_DELETE_FAILURE_PCID_UNAVAILABLE: _ClassVar[BattlestarEventCode]
+    BSS_USERDATA_PREPARED_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_INPUT_MAP_CHANGED: _ClassVar[BattlestarEventCode]
+    BSS_UPLOAD_GAME_CONTROLS_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_UPLOAD_GAME_CONTROLS_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PROGRAM_STAGE_REACHED: _ClassVar[BattlestarEventCode]
+    BSS_PROGRAM_STAGE_EAGER_SERVICES_STARTED: _ClassVar[BattlestarEventCode]
+    BSS_PROGRAM_STAGE_EAGER_SERVICES_STARTING: _ClassVar[BattlestarEventCode]
+    BSS_PROGRAM_STAGE_EAGER_SERVICES_STARTUP_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_PATCH_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_PATCH_DOWNLOAD_RETRIABLE_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_PATCH_DOWNLOAD_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_PATCH_DOWNLOAD_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_PATCH_INSTALL_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_PATCH_INSTALL_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_FULL_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_FULL_DOWNLOAD_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_FULL_DOWNLOAD_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_FULL_INSTALL_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_PMI_UPDATE_FULL_INSTALL_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_SESSION_TOKEN_RETRIEVAL_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_SESSION_TOKEN_RETRIEVAL_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_SESSION_TOKEN_RETRIEVAL_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_BACKGROUND_TRACE_TRIGGERED: _ClassVar[BattlestarEventCode]
+    BSS_BACKGROUND_TRACE_SKIPPED: _ClassVar[BattlestarEventCode]
+    BSS_BACKGROUND_TRACE_CACHED: _ClassVar[BattlestarEventCode]
+    BSS_BACKGROUND_TRACE_UPLOAD_ATTEMPTED: _ClassVar[BattlestarEventCode]
+    BSS_BACKGROUND_TRACE_UPLOAD_SUCCEEDED: _ClassVar[BattlestarEventCode]
+    BSS_BACKGROUND_TRACE_FILE_OPERATION_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_RECOVERY_DIALOG_SHOWN: _ClassVar[BattlestarEventCode]
+    BSS_RECOVERY_DIALOG_USER_ACTION: _ClassVar[BattlestarEventCode]
+    BSS_GPU_RETRIEVAL_FAILURE_DETAILS: _ClassVar[BattlestarEventCode]
+    BSS_STARTUP_PATH_FLAG_TRANSITION: _ClassVar[BattlestarEventCode]
+    BSS_STARTUP_PATH_ALL_FLAGS_INITIAL: _ClassVar[BattlestarEventCode]
+    BSS_STARTUP_PATH_ALL_FLAGS_FINAL: _ClassVar[BattlestarEventCode]
+    BSS_RECOVERY_REINSTALL_DIALOG_USER_ACTION: _ClassVar[BattlestarEventCode]
+    BSS_SET_USER_APP_DATA_PERMISSIONS_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_SET_USER_APP_DATA_PERMISSIONS_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_SET_USER_APP_DATA_PERMISSIONS_NO_ACCESS: _ClassVar[BattlestarEventCode]
+    BSS_SET_USER_APP_DATA_PERMISSIONS_NO_SPARSE_SUPPORT: _ClassVar[BattlestarEventCode]
+    BSS_THEME_INITIALIZED: _ClassVar[BattlestarEventCode]
+    BSS_THEME_CHANGED: _ClassVar[BattlestarEventCode]
+    BSS_FOREGROUND_LAUNCH_ATTEMPT: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTED_FILE_READ_IO_ERROR: _ClassVar[BattlestarEventCode]
+    BSS_GPU_RETRIEVAL_OLD_DRIVER_BYPASS: _ClassVar[BattlestarEventCode]
+    BSS_GPU_RETRIEVAL_REGISTRY_CAB_BYPASS: _ClassVar[BattlestarEventCode]
+    BSS_GPU_RETRIEVAL_RETRY_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_VM_SNAP_DISABLED_DUE_TO_FAILURES: _ClassVar[BattlestarEventCode]
+    BSS_IDXGI_FACTORY6_GPU_PRIORITIZATION_FAILURE: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_CONVERSION_PENDING: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_CONVERSION_INSTALLED: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_CONVERSION_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_REMOTE_FETCH_FAILED_NULL_ACCESS_TOKEN: _ClassVar[BattlestarEventCode]
+    BSS_ENCRYPTION_KEY_REMOTE_BACKUP_FAILED_NULL_ACCESS_TOKEN: _ClassVar[BattlestarEventCode]
+    BSS_DPAPI_RETRY_SUCCESS: _ClassVar[BattlestarEventCode]
+    BSS_EMULATOR_CONVERSION_CONSENT_REQUIRED: _ClassVar[BattlestarEventCode]
+    BSS_APP_LAUNCHER_RESULT_FAILED_NO_ACCOUNT: _ClassVar[BattlestarEventCode]
+    BSS_DEVELOPER_OPTIONS_TOGGLED: _ClassVar[BattlestarEventCode]
+    BSS_ADB_TOGGLED: _ClassVar[BattlestarEventCode]
+    BSS_DEVELOPER_OPTIONS_TOGGLE_FAILED: _ClassVar[BattlestarEventCode]
+    BSS_ADB_TOGGLE_FAILED: _ClassVar[BattlestarEventCode]
+    GUEST_RESERVED: _ClassVar[BattlestarEventCode]
+    GUEST_DATA_APP_ANR: _ClassVar[BattlestarEventCode]
+    GUEST_DATA_APP_CRASH: _ClassVar[BattlestarEventCode]
+    GUEST_DATA_APP_NATIVE_CRASH: _ClassVar[BattlestarEventCode]
+    GUEST_SYSTEM_APP_ANR: _ClassVar[BattlestarEventCode]
+    GUEST_SYSTEM_APP_CRASH: _ClassVar[BattlestarEventCode]
+    GUEST_SYSTEM_SERVER_CRASH: _ClassVar[BattlestarEventCode]
+    GUEST_SYSTEM_SERVER_WATCHDOG: _ClassVar[BattlestarEventCode]
+    GUEST_TOMBSTONE: _ClassVar[BattlestarEventCode]
+    GUEST_KERNEL_PANIC: _ClassVar[BattlestarEventCode]
+    GUEST_PERFETTO_TRACE: _ClassVar[BattlestarEventCode]
+    GUEST_GRAPHICS_HANG: _ClassVar[BattlestarEventCode]
+    GUEST_GRAPHICS_UNHANG: _ClassVar[BattlestarEventCode]
+    GUEST_NATIVE_LOGGING_COMPONENT_INIT: _ClassVar[BattlestarEventCode]
+    GUEST_AUDIO_HAL_SMOOTHNESS: _ClassVar[BattlestarEventCode]
+    GUEST_TEXTURE_DECOMPRESSION_PIXELS_PER_SECOND: _ClassVar[BattlestarEventCode]
+    GUEST_EVENT_RATE_LIMIT_EXCEEDED: _ClassVar[BattlestarEventCode]
+    GUEST_THIRD_PARTY_LOGIN: _ClassVar[BattlestarEventCode]
+    GUEST_THIRD_PARTY_LOGIN_SUCCESS: _ClassVar[BattlestarEventCode]
+    GUEST_OVERLAY_CLICK: _ClassVar[BattlestarEventCode]
+    GUEST_OVERLAY_IMPRESSION: _ClassVar[BattlestarEventCode]
+    GUEST_SHORTCUT_KEY_USED: _ClassVar[BattlestarEventCode]
+    GUEST_PRESSURE_STALL_INFORMATION: _ClassVar[BattlestarEventCode]
+    GUEST_FIXING_CREDENTIALS_WITH_ACCOUNT_ID_STATUS: _ClassVar[BattlestarEventCode]
+    GUEST_DATA_MOUNT_PRIMARY_SUCCESS: _ClassVar[BattlestarEventCode]
+    GUEST_DATA_MOUNT_FALLBACK_SUCCESS: _ClassVar[BattlestarEventCode]
+    GUEST_DATA_MOUNT_FAILURE: _ClassVar[BattlestarEventCode]
+    GUEST_CAMERA_PERMISSION_REQUESTED: _ClassVar[BattlestarEventCode]
+    GUEST_CAMERA_UNSUPPORTED_DIALOG_IMPRESSION: _ClassVar[BattlestarEventCode]
+    GUEST_CAMERA_UNSUPPORTED_DIALOG_SUPPRESSED: _ClassVar[BattlestarEventCode]
+    GUEST_INTENT_EVALUATED: _ClassVar[BattlestarEventCode]
+    GUEST_FILE_PICKER_ATTEMPT: _ClassVar[BattlestarEventCode]
+    GUEST_FILE_PICKER_CANCEL: _ClassVar[BattlestarEventCode]
+    GUEST_FILE_PICKER_FAILURE: _ClassVar[BattlestarEventCode]
+    GUEST_FILE_TRANSFER_SUCCESS: _ClassVar[BattlestarEventCode]
+    GUEST_VSOCK_CONNECTION_ATTEMPT: _ClassVar[BattlestarEventCode]
+    GUEST_VSOCK_CONNECTION_RESULT: _ClassVar[BattlestarEventCode]
+    GUEST_TBYB_TRIAL_START_ATTEMPT: _ClassVar[BattlestarEventCode]
+    GUEST_TBYB_TRIAL_START_RESULT: _ClassVar[BattlestarEventCode]
+    GUEST_TBYB_IN_TRIAL_PURCHASE_ATTEMPT: _ClassVar[BattlestarEventCode]
+    GUEST_TBYB_IN_TRIAL_PURCHASE_RESULT: _ClassVar[BattlestarEventCode]
+    GUEST_TBYB_TRIAL_END_UNINSTALL_ATTEMPT: _ClassVar[BattlestarEventCode]
+    GUEST_TBYB_TRIAL_END_UNINSTALL_RESULT: _ClassVar[BattlestarEventCode]
+    GUEST_DATAGRAM_ROUTING_CONNECTED: _ClassVar[BattlestarEventCode]
+    GUEST_DATAGRAM_ROUTING_OUTGOING_DROPPED: _ClassVar[BattlestarEventCode]
+    GUEST_DATAGRAM_ROUTING_INCOMING_DROPPED: _ClassVar[BattlestarEventCode]
+    GUEST_DATAGRAM_ROUTING_SESSION_FAILED: _ClassVar[BattlestarEventCode]
+    HYPERVISOR_RESERVED: _ClassVar[BattlestarEventCode]
+    HYPERVISOR_USER_ACCEPTED_RESTART: _ClassVar[BattlestarEventCode]
+    HYPERVISOR_USER_DECLINED_RESTART: _ClassVar[BattlestarEventCode]
+    HYPERVISOR_GHAXM_START: _ClassVar[BattlestarEventCode]
+    HYPERVISOR_GHAXM_SUCCESS: _ClassVar[BattlestarEventCode]
+    HYPERVISOR_GHAXM_ERROR: _ClassVar[BattlestarEventCode]
+    HYPERVISOR_WHPX_START: _ClassVar[BattlestarEventCode]
+    HYPERVISOR_WHPX_SUCCESS: _ClassVar[BattlestarEventCode]
+    HYPERVISOR_WHPX_ERROR: _ClassVar[BattlestarEventCode]
+    TS_RESERVED: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_CHALLENGE_EXECUTION_LATENCY_BSS_ZONE: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_CHALLENGE_EXECUTION_LATENCY_VM_ZONE: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_CHALLENGE_EXECUTION_LATENCY_ANDROID_ZONE: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_CHALLENGE_EXECUTION_LATENCY_BSS_ZONE: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_CHALLENGE_EXECUTION_LATENCY_VM_ZONE: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_CHALLENGE_EXECUTION_LATENCY_ANDROID_ZONE: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_ANTI_TAMPER_CLIENT_RESPONSE_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_ANTI_TAMPER_CLIENT_RESPONSE_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_ANTI_TAMPER_CHALLENGE_EXECUTION_TOTAL_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_ANTI_TAMPER_CHALLENGE_EXECUTION_TOTAL_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_PRE_PROCESSING_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_ISSUE_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_REPORT_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_END_TO_END_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_ISSUE_SIGNAL_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_ISSUE_SIGNAL_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_REPORT_SIGNAL_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_REPORT_SIGNAL_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_ANDRIOID_ZONE_EXECUTION_IPC_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_BSS_ZONE_EXECUTION_IPC_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_ANDROID_ZONE_EXECUTION_IPC_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_BSS_ZONE_EXECUTION_IPC_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_VM_ZONE_EXECUTION_IPC_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_VM_ZONE_EXECUTION_IPC_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ASYNC_ANTI_TAMPER_CLIENT_RESPONSE_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ASYNC_ISSUE_SIGNAL_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ASYNC_REPORT_SIGNAL_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ASYNC_BSS_ZONE_EXECUTION_IPC_LATENCY: _ClassVar[BattlestarEventCode]
+    TS_ASYNC_CHALLENGE_EXECUTION_LATENCY_BSS_ZONE: _ClassVar[BattlestarEventCode]
+    TS_GET_ANDROID_DEVICE_ID_FAILED: _ClassVar[BattlestarEventCode]
+    TS_GET_GMSCORE_PID_FAILED: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_ANDROID_ZONE_CHALLENGE_FAILED: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_BSS_ZONE_CHALLENGE_FAILED: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_ANDROID_ZONE_CHALLENGE_FAILED: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_BSS_ZONE_CHALLENGE_FAILED: _ClassVar[BattlestarEventCode]
+    TS_ACTIVE_VM_ZONE_CHALLENGE_FAILED: _ClassVar[BattlestarEventCode]
+    TS_PASSIVE_VM_ZONE_CHALLENGE_FAILED: _ClassVar[BattlestarEventCode]
+    TS_ISSUE_SIGNALS_RPC_SUCCESS: _ClassVar[BattlestarEventCode]
+    TS_REPORT_SIGNALS_RPC_SUCCESS: _ClassVar[BattlestarEventCode]
+    TS_ISSUE_SIGNALS_RPC_ERROR: _ClassVar[BattlestarEventCode]
+    TS_REPORT_SIGNALS_RPC_ERROR: _ClassVar[BattlestarEventCode]
+    TS_ASYNC_BSS_ZONE_CHALLENGE_FAILED: _ClassVar[BattlestarEventCode]
+    TS_UNEXPECTED_SIGNAL_RECEIVED_WITH_NULL_NONCE: _ClassVar[BattlestarEventCode]
+    TS_UNEXPECTED_SIGNAL_RECEIVED_WITH_MISMATCHED_NONCE: _ClassVar[BattlestarEventCode]
+    TS_UNEXPECTED_SIGNAL_RECEIVED_WITH_MISMATCHED_USER_ID: _ClassVar[BattlestarEventCode]
+    DEVELOPER_EDITION_RESERVED: _ClassVar[BattlestarEventCode]
+    DEVELOPER_EDITION_SELF_AUDIT_SESSION_STARTED: _ClassVar[BattlestarEventCode]
+    DEVELOPER_EDITION_SELF_AUDIT_SESSION_ENDED: _ClassVar[BattlestarEventCode]
+    DEVELOPER_EDITION_SELF_AUDIT_TESTS_INITIATED: _ClassVar[BattlestarEventCode]
+    DEVELOPER_EDITION_SELF_AUDIT_TESTS_COMPLETED: _ClassVar[BattlestarEventCode]
+    DEVELOPER_EDITION_MOUSE_MODE_SELECTED: _ClassVar[BattlestarEventCode]
+    DEVELOPER_EDITION_DISPLAY_RATIO_CHANGED: _ClassVar[BattlestarEventCode]
+    DEVELOPER_EDITION_ACTIVE_FOREGROUND_TIME: _ClassVar[BattlestarEventCode]
+    INSTALLER_RESERVED: _ClassVar[BattlestarEventCode]
+    INSTALLER_FIRST_HEARTBEAT: _ClassVar[BattlestarEventCode]
+    INSTALLER_IMMEDIATE_LAUNCH_BATTLESTAR_FROM_DEEP_LINK_SUCCESS: _ClassVar[BattlestarEventCode]
+    INSTALLER_IMMEDIATE_LAUNCH_BATTLESTAR_FROM_DEEP_LINK_FAILED: _ClassVar[BattlestarEventCode]
+    INSTALLER_STARTED_SUCCESS: _ClassVar[BattlestarEventCode]
+    INSTALLER_STARTED_FAILURE: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_STARTED: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_OMAHA_STARTED: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_OMAHA_SUCCESS: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_OMAHA_FAILURE: _ClassVar[BattlestarEventCode]
+    INSTALLER_DOWNLOAD_BATTLESTAR_STARTED: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_CANCEL_REQUESTED: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_CANCELED: _ClassVar[BattlestarEventCode]
+    INSTALLER_DOWNLOAD_BATTLESTAR_SUCCESS: _ClassVar[BattlestarEventCode]
+    INSTALLER_DOWNLOAD_BATTLESTAR_FAILURE: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_BATTLESTAR_STARTED: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_BATTLESTAR_SUCCESS: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_BATTLESTAR_FAILURE: _ClassVar[BattlestarEventCode]
+    INSTALLER_LAUNCH_BATTLESTAR_SUCCESS: _ClassVar[BattlestarEventCode]
+    INSTALLER_LAUNCH_BATTLESTAR_FAILURE: _ClassVar[BattlestarEventCode]
+    INSTALLER_WINDOW_CLOSED: _ClassVar[BattlestarEventCode]
+    INSTALLER_RETRY_INSTALL_SUCCESS: _ClassVar[BattlestarEventCode]
+    INSTALLER_RETRY_INSTALL_FAILURE: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_FAILURE: _ClassVar[BattlestarEventCode]
+    INSTALLER_PARSE_TAG_FAILURE: _ClassVar[BattlestarEventCode]
+    INSTALLER_FEEDBACK_LOGS_COLLECTION_TIMEOUT: _ClassVar[BattlestarEventCode]
+    INSTALLER_FEEDBACK_SUBMITTED: _ClassVar[BattlestarEventCode]
+    INSTALLER_FEEDBACK_BACKUP_LOGS_SKIPPED_SIZE_LIMIT_REACHED: _ClassVar[BattlestarEventCode]
+    INSTALLER_UNSUPPORTED_OLD_WINDOWS_VERSION_FAILURE: _ClassVar[BattlestarEventCode]
+    INSTALLER_UNSUPPORTED_EARLY_WINDOWS10_VERSION_FAILURE: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSUFFICIENT_DISK_SPACE_FAILURE: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_CREATE_CLIENT_ATTEMPT: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_CREATE_CLIENT_SUCCESS: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_CREATE_CLIENT_ERROR: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_ATTEMPT: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_SUCCESS: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_TIMEOUT: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_ERROR: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_ATTEMPT: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_SUCCESS: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_TIMEOUT: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_ERROR: _ClassVar[BattlestarEventCode]
+    INSTALLER_PHENOTYPE_LIBRARY_NETWORK_FETCH_REQUEST: _ClassVar[BattlestarEventCode]
+    INSTALLER_STARTUP_PHENOTYPE_INITIALIZATION_RESULT: _ClassVar[BattlestarEventCode]
+    INSTALLER_BROWSE_INSTALL_LOCATION_BUTTON_CLICKED: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_LOCATION_CHANGED: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_LOCATION_VALIDATION_ERROR_MESSAGE_SHOWN: _ClassVar[BattlestarEventCode]
+    INSTALLER_INSTALL_LOCATION_TEXT_FIELD_FOCUSED: _ClassVar[BattlestarEventCode]
+UNKNOWN_EVENT_CODE: BattlestarEventCode
+RECORDER_INSTANCE_CREATED: BattlestarEventCode
+RECORDER_SHUTDOWN: BattlestarEventCode
+RECORDER_RATE_LIMIT_EXCEEDED: BattlestarEventCode
+RECORDER_UNFINISHED_DURATION_EVENT: BattlestarEventCode
+RECORDER_EVENTS_REMAINING_ON_SHUTDOWN: BattlestarEventCode
+RECORDER_ACCESS_BEFORE_INITIALIZATION: BattlestarEventCode
+RECORDER_INITIALIZED_TWICE: BattlestarEventCode
+RECORDER_EXPORT_FAILED_AND_RETRIED_WITH_EMPTY_ACCESS_TOKEN: BattlestarEventCode
+EMULATOR_RESERVED: BattlestarEventCode
+EMULATOR_MAIN_PROCESS_CPU_USAGE: BattlestarEventCode
+EMULATOR_MAIN_PROCESS_MEMORY: BattlestarEventCode
+EMULATOR_FPS: BattlestarEventCode
+EMULATOR_JANKY_FRAMES_PER_SECOND: BattlestarEventCode
+EMULATOR_NETWORK_TX_RATE: BattlestarEventCode
+EMULATOR_NETWORK_RX_RATE: BattlestarEventCode
+EMULATOR_INTERRUPTS: BattlestarEventCode
+EMULATOR_FRAME_TIME: BattlestarEventCode
+EMULATOR_GRAPHICS_FREEZE: BattlestarEventCode
+EMULATOR_GRAPHICS_UNFREEZE: BattlestarEventCode
+EMULATOR_GFXSTREAM_ABORT_REASON: BattlestarEventCode
+EMULATOR_CHILD_PROCESS_EXIT: BattlestarEventCode
+EMULATOR_PROCESS_IO_READ: BattlestarEventCode
+EMULATOR_PROCESS_IO_WRITE: BattlestarEventCode
+EMULATOR_AUDIO_FORMAT_REQUESTED_OK: BattlestarEventCode
+EMULATOR_AUDIO_FORMAT_MODIFIED_OK: BattlestarEventCode
+EMULATOR_AUDIO_FORMAT_FAILED: BattlestarEventCode
+EMULATOR_TSC_CORES_OUT_OF_SYNC: BattlestarEventCode
+EMULATOR_NETWORK_TX_RATE_SUMMARIZED: BattlestarEventCode
+EMULATOR_NETWORK_RX_RATE_SUMMARIZED: BattlestarEventCode
+EMULATOR_DLL_LOADED: BattlestarEventCode
+EMULATOR_PROCESS_CPU_USAGE: BattlestarEventCode
+EMULATOR_PROCESS_MEMORY: BattlestarEventCode
+EMULATOR_GRAPHICS_HANG_RENDERTHREAD: BattlestarEventCode
+EMULATOR_GRAPHICS_UNHANG_RENDERTHREAD: BattlestarEventCode
+EMULATOR_GRAPHICS_HANG_SYNCTHREAD: BattlestarEventCode
+EMULATOR_GRAPHICS_UNHANG_SYNCTHREAD: BattlestarEventCode
+EMULATOR_IME_SHOWN: BattlestarEventCode
+EMULATOR_IME_LANGUAGE_CHANGE: BattlestarEventCode
+EMULATOR_IME_API_FAILURE: BattlestarEventCode
+EMULATOR_GRAPHICS_BAD_PACKET_LENGTH: BattlestarEventCode
+EMULATOR_GRAPHICS_DUPLICATE_SEQUENCE_NUM: BattlestarEventCode
+EMULATOR_GRAPHICS_VULKAN_OUT_OF_MEMORY: BattlestarEventCode
+EMULATOR_GRAPHICS_HANG_OTHER: BattlestarEventCode
+EMULATOR_GRAPHICS_UNHANG_OTHER: BattlestarEventCode
+EMULATOR_GPU_SANDBOX_SUCCESS: BattlestarEventCode
+EMULATOR_GPU_SANDBOX_ERROR: BattlestarEventCode
+EMULATOR_AUDIO_NOOPSTREAM_FORCED_ERROR: BattlestarEventCode
+EMULATOR_AUDIO_PLAYBACK_ERROR: BattlestarEventCode
+EMULATOR_TSC_OFFSETS: BattlestarEventCode
+EMULATOR_GAMEPAD_READER_INITIALIZED: BattlestarEventCode
+EMULATOR_GAMEPAD_CONNECTED: BattlestarEventCode
+EMULATOR_GAMEPAD_DISCONNECTED: BattlestarEventCode
+EMULATOR_GAMEPAD_ERROR: BattlestarEventCode
+EMULATOR_GAMEPAD_INPUT_DETECTED: BattlestarEventCode
+EMULATOR_TOUCHSCREEN_INPUT_EVENT_RECEIVED: BattlestarEventCode
+EMULATOR_VCPU_SHUTDOWN_ERROR: BattlestarEventCode
+EMULATOR_BLACK_SCREEN: BattlestarEventCode
+EMULATOR_GHAXM_VM_METRICS: BattlestarEventCode
+EMULATOR_GHAXM_VCPU_METRICS: BattlestarEventCode
+EMULATOR_FLEX_MEM_SYNCHRONIZE_SUCCESS_METRICS: BattlestarEventCode
+EMULATOR_SIDEBAR_CLICK: BattlestarEventCode
+EMULATOR_SNAPSHOT_SAVE_MEMORY_LATENCY: BattlestarEventCode
+EMULATOR_SNAPSHOT_RESTORE_MEMORY_LATENCY: BattlestarEventCode
+EMULATOR_SNAPSHOT_SAVE_OVERALL_LATENCY: BattlestarEventCode
+EMULATOR_SNAPSHOT_RESTORE_OVERALL_LATENCY: BattlestarEventCode
+EMULATOR_PROCESS_CPU_RAW_USAGE: BattlestarEventCode
+EMULATOR_PROCESS_WORKING_SET_MEMORY: BattlestarEventCode
+EMULATOR_PROCESS_PRIVATE_MEMORY: BattlestarEventCode
+EMULATOR_VCRUNTIME_DLL_INCOMPATIBLE: BattlestarEventCode
+EMULATOR_VCRUNTIME_DLL_COMPATIBLE: BattlestarEventCode
+EMULATOR_GRAPHICS_SWAP_CHAIN_RECREATED_ON_LATENCY_TIMEOUT: BattlestarEventCode
+EMULATOR_GRAPHICS_SWAP_CHAIN_RECREATE_RECOVERED: BattlestarEventCode
+BSC_RESERVED: BattlestarEventCode
+BSC_RUNNING_TIME: BattlestarEventCode
+BSC_BROWSER_PROCESS_STARTED: BattlestarEventCode
+BSC_RENDER_PROCESS_STARTED: BattlestarEventCode
+BSC_RENDER_PROCESS_CRASHED: BattlestarEventCode
+BSC_FIRST_FRAME_LOAD_TIME: BattlestarEventCode
+BSC_FRAME_LOAD_FAILURE: BattlestarEventCode
+BSC_INTERNAL_ERROR_PAGE_DISPLAYED: BattlestarEventCode
+BSC_REDIRECTING_TO_SERVICE: BattlestarEventCode
+BSC_CONFIG_DIRECTORY_CREATION_FAILED: BattlestarEventCode
+BSC_CONFIG_DIRECTORY_FETCH_FAILED: BattlestarEventCode
+BSC_LOG_FILE_OUTPUT_FAILED: BattlestarEventCode
+BSC_REQUESTING_ACCESS_TOKEN_AFTER_FRAME_LOAD_ERROR: BattlestarEventCode
+BSC_SHOWING_ERROR_PAGE_AFTER_FRAME_LOAD_ERROR: BattlestarEventCode
+BSC_DYNASTY_INSTALLER_BROUGHT_TO_FOREGROUND_SUCCESS: BattlestarEventCode
+BSC_DYNASTY_INSTALLER_BROUGHT_TO_FOREGROUND_FAILURE: BattlestarEventCode
+BSC_TBYB_TRY_CLICK: BattlestarEventCode
+BSS_RESERVED: BattlestarEventCode
+BSS_EMULATOR_CLOSED_BY_NON_BSS_REQUEST: BattlestarEventCode
+BSS_EMULATOR_CLOSED_NORMALLY: BattlestarEventCode
+BSS_EMULATOR_CLOSED_EXIT_GAME_ERROR: BattlestarEventCode
+BSS_LAUNCH_GAME_START: BattlestarEventCode
+BSS_LAUNCH_GAME_SUCCEEDED: BattlestarEventCode
+BSS_LAUNCH_GAME_FAILED: BattlestarEventCode
+BSS_GAME_STOPPED: BattlestarEventCode
+BSS_AUTH_SIGN_IN_ATTEMPT: BattlestarEventCode
+BSS_AUTH_SIGN_IN_SUCCESS: BattlestarEventCode
+BSS_AUTH_SIGN_IN_FAILURE: BattlestarEventCode
+BSS_AUTH_REFRESH_TOKEN_ATTEMPT: BattlestarEventCode
+BSS_AUTH_REFRESH_TOKEN_SUCCESS: BattlestarEventCode
+BSS_AUTH_REFRESH_TOKEN_FAILURE: BattlestarEventCode
+BSS_AUTH_ACCESS_TOKEN_ATTEMPT: BattlestarEventCode
+BSS_AUTH_ACCESS_TOKEN_SUCCESS: BattlestarEventCode
+BSS_AUTH_ACCESS_TOKEN_FAILURE: BattlestarEventCode
+BSS_EMULATOR_STARTING: BattlestarEventCode
+BSS_EMULATOR_START_SUCCESS: BattlestarEventCode
+BSS_EMULATOR_START_FAILURE: BattlestarEventCode
+BSS_GAME_REFERRER_FETCH_FROM_SERVER_ATTEMPT: BattlestarEventCode
+BSS_GAME_REFERRER_FETCHED_FROM_SERVER: BattlestarEventCode
+BSS_GAME_REFERRER_FETCH_FROM_SERVER_FAILURE: BattlestarEventCode
+BSS_INSTALL_GAME_ATTEMPT: BattlestarEventCode
+BSS_INSTALL_GAME_SUCCESS: BattlestarEventCode
+BSS_INSTALL_GAME_IGNORED: BattlestarEventCode
+BSS_INSTALL_GAME_RETRIABLE_FAILURE: BattlestarEventCode
+BSS_INSTALL_GAME_FAILURE: BattlestarEventCode
+BSS_INSTALL_GAME_DROPPED: BattlestarEventCode
+BSS_AUTH_SIGN_IN_TIMEOUT: BattlestarEventCode
+BSS_EMULATOR_DETECTED_UNHEALTHY: BattlestarEventCode
+BSS_RUNNING_TIME: BattlestarEventCode
+BSS_EMULATOR_UPTIME: BattlestarEventCode
+BSS_EMULATOR_WINDOWS_EXIT_CODE: BattlestarEventCode
+BSS_LAUNCH_GAME_CANCEL: BattlestarEventCode
+BSS_AUTH_SIGN_OUT: BattlestarEventCode
+BSS_AUTH_ERROR_REFRESH_TOKEN_REVOKED: BattlestarEventCode
+BSS_AUTH_ANDROID_AUTH_CODE_ATTEMPT: BattlestarEventCode
+BSS_AUTH_ANDROID_AUTH_CODE_SUCCESS: BattlestarEventCode
+BSS_AUTH_ANDROID_AUTH_CODE_FAILURE: BattlestarEventCode
+BSS_AUTH_REVOKE_REFRESH_TOKEN_SUCCESS: BattlestarEventCode
+BSS_AUTH_REVOKE_REFRESH_TOKEN_FAILURE: BattlestarEventCode
+BSS_AUTH_SET_FOREGROUND_WINDOW_ATTEMPT: BattlestarEventCode
+BSS_AUTH_SET_FOREGROUND_WINDOW_FAILURE: BattlestarEventCode
+BSS_UNINSTALL_GAME_ATTEMPT: BattlestarEventCode
+BSS_UNINSTALL_GAME_SUCCESS: BattlestarEventCode
+BSS_UNINSTALL_GAME_IGNORED: BattlestarEventCode
+BSS_UNINSTALL_GAME_FAILURE: BattlestarEventCode
+BSS_HYPERVISOR_VIRTUALIZATION_DISABLED: BattlestarEventCode
+BSS_HYPERVISOR_WHPX_ENABLED_SUCCESS: BattlestarEventCode
+BSS_HYPERVISOR_WHPX_ENABLED_FAILURE: BattlestarEventCode
+BSS_INSTALL_GAME_CANCEL_ATTEMPT: BattlestarEventCode
+BSS_INSTALL_GAME_CANCEL_SUCCESS: BattlestarEventCode
+BSS_INSTALL_GAME_CANCEL_IGNORED: BattlestarEventCode
+BSS_INSTALL_GAME_CANCEL_FAILURE: BattlestarEventCode
+BSS_GAME_UPDATE_SUCCESS: BattlestarEventCode
+BSS_GAME_UPDATE_FAILURE: BattlestarEventCode
+BSS_LIFECYCLE_STAGE_START: BattlestarEventCode
+BSS_LIFECYCLE_STAGE_END: BattlestarEventCode
+BSS_LIFECYCLE_ACTIVE_EMULATOR_IN_USE_TIME: BattlestarEventCode
+BSS_LIFECYCLE_ACTIVE_OTHER_TIME: BattlestarEventCode
+BSS_LIFECYCLE_IDLE_TIME: BattlestarEventCode
+BSS_LIFECYCLE_INACTIVE_TIME: BattlestarEventCode
+BSS_GAME_MANUAL_UPDATE_ATTEMPT: BattlestarEventCode
+BSS_GAME_MANUAL_UPDATE_FAILURE: BattlestarEventCode
+BSS_GAME_MANUAL_UPDATE_IGNORED: BattlestarEventCode
+BSS_GAME_MANUAL_UPDATE_SUCCESS: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_CREATE_CLIENT_ATTEMPT: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_CREATE_CLIENT_SUCCESS: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_CREATE_CLIENT_ERROR: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_ATTEMPT: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_SUCCESS: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_TIMEOUT: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_ERROR: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_ATTEMPT: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_SUCCESS: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_TIMEOUT: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_ERROR: BattlestarEventCode
+BSS_PHENOTYPE_NETWORK_FETCH_REQUEST: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_INITIALIZATION_ATTEMPT: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_INITIALIZATION_SUCCESS: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_INITIALIZATION_ERROR: BattlestarEventCode
+BSS_PHENOTYPE_COMMIT_SNAPSHOT: BattlestarEventCode
+BSS_PHENOTYPE_CHECKOUT_SNAPSHOT: BattlestarEventCode
+BSS_RUNTIME_EVALUATION_PHENOTYPE_REFRESH_NOT_ALLOWED: BattlestarEventCode
+BSS_RUNTIME_EVALUATION_PHENOTYPE_REFRESH_ALLOWED: BattlestarEventCode
+BSS_HYPERVISOR_GHAXM_INSTALL_SUCCESS: BattlestarEventCode
+BSS_HYPERVISOR_GHAXM_INSTALL_FAILURE: BattlestarEventCode
+BSS_EMULATOR_READY_TIME: BattlestarEventCode
+BSS_LIFECYCLE_FORCE_PHENOTYPE_REFRESH_ATTEMPT: BattlestarEventCode
+BSS_LIFECYCLE_FORCE_STOP_EMULATOR: BattlestarEventCode
+BSS_LIFECYCLE_OOB_MAINTENANCE_STARTED: BattlestarEventCode
+BSS_LIFECYCLE_OOB_MAINTENANCE_FINISHED: BattlestarEventCode
+BSS_LIFECYCLE_OOB_MAINTENANCE_CANCELED: BattlestarEventCode
+BSS_LIFECYCLE_MAINTENANCE_STARTED: BattlestarEventCode
+BSS_LIFECYCLE_MAINTENANCE_FINISHED: BattlestarEventCode
+BSS_LIFECYCLE_MAINTENANCE_CANCELED: BattlestarEventCode
+BSS_ENCRYPTED_FILE_READ_ERROR: BattlestarEventCode
+BSS_CRASHPAD_PENDING: BattlestarEventCode
+BSS_CRASHPAD_UPLOADED: BattlestarEventCode
+BSS_CRASHPAD_SKIPPED: BattlestarEventCode
+BSS_BACKUP_CRASH_UPLOADER_PENDING: BattlestarEventCode
+BSS_BACKUP_CRASH_UPLOADER_UPLOADED: BattlestarEventCode
+BSS_PERSISTENT_REQUESTS_LOADED_REQUEST: BattlestarEventCode
+BSS_PERSISTENT_REQUESTS_RECEIVED_REQUEST: BattlestarEventCode
+BSS_PERSISTENT_REQUESTS_REQUEST_REPLACED: BattlestarEventCode
+BSS_PERSISTENT_REQUESTS_SUCCESS_RESULT_RECEIVED: BattlestarEventCode
+BSS_PERSISTENT_REQUESTS_FAILED_RESULT_RECEIVED: BattlestarEventCode
+BSS_PERSISTENT_REQUESTS_RETRY_SCHEDULED: BattlestarEventCode
+BSS_PERSISTENT_REQUESTS_REQUEST_ABORTED: BattlestarEventCode
+BSS_PERSISTENT_REQUESTS_REQUEST_DISCARDED_FOR_SIGNOUT: BattlestarEventCode
+BSS_LIFECYCLE_FORCE_PHENOTYPE_REFRESH_ATTEMPT_FINISHED: BattlestarEventCode
+BSS_LIFECYCLE_FORCE_PHENOTYPE_REFRESH_ATTEMPT_ABORTED: BattlestarEventCode
+BSS_INSTALL_GAME_ATTEMPT_IGNORED: BattlestarEventCode
+BSS_LIFECYCLE_DISABLED_TIME: BattlestarEventCode
+BSS_UNINSTALL_GAME_ATTEMPT_IGNORED: BattlestarEventCode
+BSS_GAME_UPDATE_RETRIABLE_FAILURE: BattlestarEventCode
+BSS_GAME_MANUAL_UPDATE_RETRIABLE_FAILURE: BattlestarEventCode
+BSS_SYSTEM_COMPATIBILITY_ANALYSIS_START: BattlestarEventCode
+BSS_SYSTEM_COMPATIBILITY_ANALYSIS_SUCCESS: BattlestarEventCode
+BSS_SYSTEM_COMPATIBILITY_ANALYSIS_FAILURE: BattlestarEventCode
+BSS_MEMORY_ALLOCATION_DETAILS: BattlestarEventCode
+BSS_GRAPHICS_STACK_FALLBACK: BattlestarEventCode
+BSS_LIFECYCLE_OUT_OF_BAND_MAINTENANCE_TIME: BattlestarEventCode
+BSS_POWER_SOURCE_CHANGED: BattlestarEventCode
+BSS_INSTALL_GAME_HOST_SYSTEM_STATE_FAILURE: BattlestarEventCode
+BSS_GAME_UPDATE_HOST_SYSTEM_STATE_FAILURE: BattlestarEventCode
+BSS_GAME_MANUAL_UPDATE_HOST_SYSTEM_STATE_FAILURE: BattlestarEventCode
+BSS_WIPED_USERDATA_PER_ANDROID_REQUEST: BattlestarEventCode
+BSS_PCS_SYSTEM_HEALTH_REQUEST: BattlestarEventCode
+BSS_PCS_FAILED_SYSTEM_HEALTH_REQUEST: BattlestarEventCode
+BSS_KIWI_VM_SYSTEM_HEALTH_REQUEST: BattlestarEventCode
+BSS_KIWI_VM_FAILED_SYSTEM_HEALTH_REQUEST: BattlestarEventCode
+BSS_SUSPEND_EMULATOR: BattlestarEventCode
+BSS_RESUME_EMULATOR: BattlestarEventCode
+BSS_LAUNCH_GAME_IGNORED: BattlestarEventCode
+BSS_HEARTBEAT: BattlestarEventCode
+BSS_COLLECTED_GPU_MEMORY_METRICS: BattlestarEventCode
+BSS_GAME_METADATA_FETCH_FAILURE: BattlestarEventCode
+BSS_GAME_METADATA_CLEANUP_FAILURE: BattlestarEventCode
+BSS_INSTALL_PC_GAME_DOWNLOAD_SUCCESS: BattlestarEventCode
+BSS_LAUNCH_PC_GAME_ATTEMPT: BattlestarEventCode
+BSS_LAUNCH_PC_GAME_SUCCESS: BattlestarEventCode
+BSS_LAUNCH_PC_GAME_FAILURE: BattlestarEventCode
+BSS_STATIC_FLAGS_SYNC_START: BattlestarEventCode
+BSS_STATIC_FLAGS_SYNC_SUCCESS: BattlestarEventCode
+BSS_STATIC_FLAGS_SYNC_FAILURE: BattlestarEventCode
+BSS_HYPERVISOR_WHPX_ENABLE_ATTEMPT: BattlestarEventCode
+BSS_HYPERVISOR_GHAXM_INSTALL_ATTEMPT: BattlestarEventCode
+BSS_INSTALL_PC_GAME_SIDELOADED: BattlestarEventCode
+BSS_UNINSTALL_PC_GAME_SIDEUNLOADED: BattlestarEventCode
+BSS_TOAST_NOTIFICATION_SETTING: BattlestarEventCode
+BSS_GAME_DOWNLOAD_COMPLETE_TOAST_SHOWN: BattlestarEventCode
+BSS_GAME_DOWNLOAD_COMPLETE_TOAST_ACTIVATED: BattlestarEventCode
+BSS_GAME_INSTALL_METRIC_ORDER_MISMATCH: BattlestarEventCode
+BSS_GAME_INSTALLATION_INSTALL_QUEUE_STATUS_UPDATE: BattlestarEventCode
+BSS_CLIENT_FILES_MISSING: BattlestarEventCode
+BSS_HARDWARE_CHECK_ATTEMPT: BattlestarEventCode
+BSS_HARDWARE_CHECK_SUCCESS: BattlestarEventCode
+BSS_HARDWARE_CHECK_FAILURE: BattlestarEventCode
+BSS_VIRTUALIZATION_CHECK_ATTEMPT: BattlestarEventCode
+BSS_VIRTUALIZATION_CHECK_SUCCESS: BattlestarEventCode
+BSS_VIRTUALIZATION_CHECK_FAILURE: BattlestarEventCode
+BSS_HYPERVISOR_CHECK_ATTEMPT: BattlestarEventCode
+BSS_HYPERVISOR_CHECK_SUCCESS: BattlestarEventCode
+BSS_HYPERVISOR_CHECK_FAILURE: BattlestarEventCode
+BSS_LIFECYCLE_FORCED_INACTIVE_TIME: BattlestarEventCode
+BSS_EMULATOR_SESSION_LAUNCH_SUCCESS: BattlestarEventCode
+BSS_EMULATOR_SESSION_LAUNCH_FAILED: BattlestarEventCode
+BSS_EMULATOR_SESSION_LAUNCH_CANCELED: BattlestarEventCode
+BSS_LIFECYCLE_OOB_MAINTENANCE_FAILED: BattlestarEventCode
+BSS_EMULATOR_NETWORK_CONNECTIVITY_MISMATCH: BattlestarEventCode
+BSS_EMULATOR_KILLED_THROUGH_JOB_OBJECT: BattlestarEventCode
+BSS_RESTART_FLOW_RUN_ONCE_REGISTRY_FAILED: BattlestarEventCode
+BSS_RESTART_FLOW_RUN_ONCE_REGISTRY_SUCCEEDED: BattlestarEventCode
+BSS_RESTART_FLOW_REBOOT_PROCESS_INVOKED: BattlestarEventCode
+BSS_RESTART_FLOW_REBOOT_PROCESS_FAILED: BattlestarEventCode
+BSS_WIPED_USERDATA_DUE_TO_ANDROID_BOOT_FAILED: BattlestarEventCode
+BSS_HARDWARE_CHECK_SUPPRESSED: BattlestarEventCode
+BSS_HARDWARE_CHECK_BYPASSED: BattlestarEventCode
+BSS_HARDWARE_INCOMPATIBILITY_BYPASS_DIALOG_SHOWN: BattlestarEventCode
+BSS_LIFECYCLE_MAINTENANCE_FAILED: BattlestarEventCode
+BSS_LIFECYCLE_MAINTENANCE_TIMED_OUT: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_FIRST_SIGN_IN: BattlestarEventCode
+BSS_AUDIO_SESSION_CONNECT: BattlestarEventCode
+BSS_AUDIO_SESSION_DISCONNECT: BattlestarEventCode
+BSS_AUDIO_CHANNEL_VOLUME_ERROR: BattlestarEventCode
+BSS_AUDIO_VOLUME_CHANGE: BattlestarEventCode
+BSS_SERVER_NOTIFICATION_TOAST_SHOWN: BattlestarEventCode
+BSS_SERVER_NOTIFICATION_TOAST_ACTIVATED: BattlestarEventCode
+BSS_AUDIO_EXTERNAL_VOLUME_CHANGE: BattlestarEventCode
+BSS_PARTNER_TRACKING_EVENT_INSTALLED: BattlestarEventCode
+BSS_PARTNER_TRACKING_EVENT_FIRST_GAME_PLAY: BattlestarEventCode
+BSS_CORRUPTED_GAME_CAN_REINSTALL: BattlestarEventCode
+BSS_CORRUPTED_GAME_IRREPARABLE: BattlestarEventCode
+BSS_CREATE_GAME_MONITOR_FAILED: BattlestarEventCode
+BSS_EXIT_GAME_ATTEMPT: BattlestarEventCode
+BSS_EXIT_GAME_HIDE_WINDOW_SUCCESS: BattlestarEventCode
+BSS_EXIT_GAME_EXIT_SUCCESS: BattlestarEventCode
+BSS_EXIT_GAME_HIDE_WINDOW_FAILED: BattlestarEventCode
+BSS_EXIT_GAME_EXIT_FAILED: BattlestarEventCode
+BSS_SERVICE_WINDOWS_EXIT_CODE: BattlestarEventCode
+BSS_UNINSTALL: BattlestarEventCode
+BSS_GPU_SELECTED: BattlestarEventCode
+BSS_PARTNER_TRACKING_EVENT_FIRST_IAP: BattlestarEventCode
+BSS_AUTH_FAILED_TO_LAUNCH_BROWSER: BattlestarEventCode
+BSS_PHENOTYPE_IMMEDIATE_SYNC_NOT_ATTEMPTED: BattlestarEventCode
+BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT: BattlestarEventCode
+BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT_FINISHED_FRESH_SNAPSHOT: BattlestarEventCode
+BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT_FINISHED_STALE_SNAPSHOT: BattlestarEventCode
+BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT_TIMED_OUT: BattlestarEventCode
+BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT_CANCELLED: BattlestarEventCode
+BSS_EMULATOR_PHENOTYPE_INITIAL_SYNC_WAIT_FINISHED: BattlestarEventCode
+BSS_EMULATOR_PHENOTYPE_INITIAL_SYNC_WAIT_TIMED_OUT: BattlestarEventCode
+BSS_RESTART_FLOW_APPLY_UPDATES_REGISTRY_FAILED: BattlestarEventCode
+BSS_PHENOTYPE_IMMEDIATE_SYNC_ATTEMPT_LIBRARY_ERROR: BattlestarEventCode
+BSS_PHENOTYPE_IMMEDIATE_SYNC_WAIT_FOR_LIBRARY_NOT_NEEDED: BattlestarEventCode
+BSS_PHENOTYPE_IMMEDIATE_SYNC_WAIT_FOR_LIBRARY_FINISHED: BattlestarEventCode
+BSS_PHENOTYPE_IMMEDIATE_SYNC_WAIT_FOR_LIBRARY_TIMED_OUT: BattlestarEventCode
+BSS_PHENOTYPE_IMMEDIATE_SYNC_WAIT_FOR_LIBRARY_CANCELLED: BattlestarEventCode
+BSS_LIFECYCLE_FORCE_DEEP_IDLE: BattlestarEventCode
+BSS_PLAY_PROTECT_GAME_UNINSTALLED_TOAST_SHOWN: BattlestarEventCode
+BSS_PLAY_PROTECT_GAME_DISABLED_TOAST_SHOWN: BattlestarEventCode
+BSS_PLAY_PROTECT_GAME_RISKY_TOAST_SHOWN: BattlestarEventCode
+BSS_PLAY_PROTECT_SCAN_REQUESTED: BattlestarEventCode
+BSS_PLAY_PROTECT_SCAN_RESULTS_RECEIVED: BattlestarEventCode
+BSS_GPU_STALE_DRIVER_CRASH_NUDGE: BattlestarEventCode
+BSS_BLUESCREEN_DETECTED: BattlestarEventCode
+BSS_COMPATIBILITY_STATE_LOADED: BattlestarEventCode
+BSS_DIRTY_CRASH: BattlestarEventCode
+BSS_ANDROID_NOTIFICATION_SHOWN: BattlestarEventCode
+BSS_ANDROID_NOTIFICATION_ACTIVATED: BattlestarEventCode
+BSS_ANDROID_NOTIFICATION_GAME_MUTED: BattlestarEventCode
+BSS_LAUNCHED_WITH_DEEP_LINK: BattlestarEventCode
+BSS_CONTINUATION_DEEP_LINK_READY_BEFORE_HYPERVISOR_CONFIGURATION_RESTART: BattlestarEventCode
+BSS_CONTINUATION_DEEP_LINK_CONSUMED: BattlestarEventCode
+BSS_VM_SNAP_SNAPSHOT_SUCCEEDED: BattlestarEventCode
+BSS_VM_SNAP_SNAPSHOT_FAILED: BattlestarEventCode
+BSS_VM_SNAP_RESTORE_ATTEMPTED: BattlestarEventCode
+BSS_VM_SNAP_RESTORE_CONSUMED: BattlestarEventCode
+BSS_VM_SNAP_RESTORE_FAILED: BattlestarEventCode
+BSS_SETUP_TIME: BattlestarEventCode
+BSS_SHORTCUT_LIFECYCLE_EVENT_CREATE: BattlestarEventCode
+BSS_SHORTCUT_LIFECYCLE_EVENT_UPDATE: BattlestarEventCode
+BSS_SHORTCUT_LIFECYCLE_EVENT_DELETE: BattlestarEventCode
+BSS_SHORTCUT_LIFECYCLE_EVENT_EXTERNALLY_DELETED: BattlestarEventCode
+BSS_SHORTCUT_LIFECYCLE_EVENT_FILE_MOVE: BattlestarEventCode
+BSS_WINDOW_MODE_CHANGED: BattlestarEventCode
+BSS_SHORTCUT_USER_PREFERENCE: BattlestarEventCode
+BSS_SET_CONTINUATION_DEEP_LINK_REQUEST_RECEIVED: BattlestarEventCode
+BSS_DETECTED_DOUBLE_FAULT_ERROR: BattlestarEventCode
+BSS_DETECTED_KERNEL_PANIC: BattlestarEventCode
+BSS_AUTO_UPDATE_ENABLED: BattlestarEventCode
+BSS_AUTO_UPDATE_DISABLED: BattlestarEventCode
+BSS_TOAST_NOTIFICATION_SETTINGS_DEEP_LINK: BattlestarEventCode
+BSS_MANUAL_UPDATE_STAGE_STARTED: BattlestarEventCode
+BSS_MANUAL_UPDATE_STAGE_SUCCESS: BattlestarEventCode
+BSS_MANUAL_UPDATE_STAGE_FAILURE: BattlestarEventCode
+BSS_UPDATE_APPLY_SUCCESS: BattlestarEventCode
+BSS_UPDATE_APPLY_FAILURE: BattlestarEventCode
+BSS_DATA_WIPE_RESTART_CLICKED: BattlestarEventCode
+BSS__DATA_WIPE_REPAIR_REINSTALL_GAMES_CLICKED: BattlestarEventCode
+BSS_DATA_WIPE_CANCEL_CLICKED: BattlestarEventCode
+BSS_DATA_WIPE_RESTART_WINDOW_RESTART_CLICKED: BattlestarEventCode
+BSS_DATA_WIPE_RESTART_WINDOW_BACK_CLICKED: BattlestarEventCode
+BSS_DATA_WIPE_REINSTALL_WINDOW_BACK_CLICKED: BattlestarEventCode
+BSS_DATA_WIPE_REINSTALL_WINDOW_SAVE_CLICKED: BattlestarEventCode
+BSS_GDS_HEALTH_CHECK_ATTEMPTED: BattlestarEventCode
+BSS_GDS_HEALTH_CHECK_SUCCEEDED: BattlestarEventCode
+BSS_GDS_HEALTH_CHECK_FAILED: BattlestarEventCode
+BSS_VIRTUALIZATION_BIT_SET_ATTEMPTED: BattlestarEventCode
+BSS_ACCOUNTS_STATE_LOADED: BattlestarEventCode
+BSS_CLIENT_UI_VISIBLE_TIME: BattlestarEventCode
+BSS_CLIENT_PROCESSES_START_TIME: BattlestarEventCode
+BSS_CLIENT_FIRST_NAVIGATION_TIME: BattlestarEventCode
+BSS_IDENTITY_ACCOUNTS_FINGERPRINT: BattlestarEventCode
+BSS_IDENTITY_ADD_ACCOUNT_ATTEMPT: BattlestarEventCode
+BSS_IDENTITY_ADD_ACCOUNT_SUCCESS: BattlestarEventCode
+BSS_IDENTITY_ADD_ACCOUNT_FAILURE: BattlestarEventCode
+BSS_IDENTITY_REMOVE_ACCOUNT_ATTEMPT: BattlestarEventCode
+BSS_IDENTITY_REMOVE_ACCOUNT_SUCCESS: BattlestarEventCode
+BSS_IDENTITY_REMOVE_ACCOUNT_FAILURE: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_UPDATE_APPLICATION_PROPERTIES_ATTEMPT: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_UPDATE_APPLICATION_PROPERTIES_SUCCESS: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_UPDATE_APPLICATION_PROPERTIES_TIMEOUT: BattlestarEventCode
+BSS_PHENOTYPE_LIBRARY_UPDATE_APPLICATION_PROPERTIES_FAILURE: BattlestarEventCode
+BSS_CLIENT_PHENOTYPE_INITIAL_SYNC_WAIT_FINISHED: BattlestarEventCode
+BSS_CLIENT_PHENOTYPE_INITIAL_SYNC_WAIT_TIMED_OUT: BattlestarEventCode
+BSS_MEMORY_PRESSURE_EVENT_SKIPPED: BattlestarEventCode
+BSS_FEEDBACK_LAUNCHED: BattlestarEventCode
+BSS_FEEDBACK_LOGS_COLLECTION_TIMEOUT: BattlestarEventCode
+BSS_FEEDBACK_SUBMITTED: BattlestarEventCode
+BSS_FEEDBACK_BACKUP_LOGS_SKIPPED_SIZE_LIMIT_REACHED: BattlestarEventCode
+BSS_PROFILE_UPDATED: BattlestarEventCode
+BSS_CLIENT_GET_VULKAN_SUPPORT_SUCCESS: BattlestarEventCode
+BSS_CLIENT_GET_VULKAN_SUPPORT_TIMEOUT: BattlestarEventCode
+BSS_CLIENT_GET_GRAPHICS_STACK_SUCCESS: BattlestarEventCode
+BSS_CLIENT_GET_GRAPHICS_STACK_TIMEOUT: BattlestarEventCode
+BSS_CLIENT_GET_HARDWARE_INFO_SUCCESS: BattlestarEventCode
+BSS_CLIENT_GET_HARDWARE_INFO_TIMEOUT: BattlestarEventCode
+BSS_GUEST_ANGLE_GET_BEST_RENDERER_GPU_START: BattlestarEventCode
+BSS_GUEST_ANGLE_GET_BEST_RENDERER_GPU_DURATION: BattlestarEventCode
+BSS_CLIENT_USER_ONBOARDED: BattlestarEventCode
+BSS_ADD_GUEST_DISPLAY_START: BattlestarEventCode
+BSS_ADD_GUEST_DISPLAY_SUCCEEDED: BattlestarEventCode
+BSS_ADD_GUEST_DISPLAY_FAILED: BattlestarEventCode
+BSS_REMOVE_GUEST_DISPLAY_START: BattlestarEventCode
+BSS_REMOVE_GUEST_DISPLAY_SUCCEEDED: BattlestarEventCode
+BSS_REMOVE_GUEST_DISPLAY_FAILED: BattlestarEventCode
+BSS_IDENTITY_EMPTY_REFRESH_TOKEN_DETECTED: BattlestarEventCode
+BSS_SERVICE_EXIT_ATTEMPTED: BattlestarEventCode
+BSS_SERVICE_EXIT_SUCCEEDED: BattlestarEventCode
+BSS_SERVICE_EXIT_FAILED: BattlestarEventCode
+BSS_CLIENT_MODULE_SETUP_TIME: BattlestarEventCode
+BSS_CLIENT_CONTROLLER_SETUP_TIME: BattlestarEventCode
+BSS_VM_SNAP_SNAPSHOT_ATTEMPTED: BattlestarEventCode
+BSS_GDS_PCID_RETRIEVAL_ATTEMPTED: BattlestarEventCode
+BSS_GDS_PCID_RETRIEVAL_SUCCEEDED: BattlestarEventCode
+BSS_GDS_PCID_RETRIEVAL_FAILED: BattlestarEventCode
+BSS_REAUTHENTICATION_ATTEMPT: BattlestarEventCode
+BSS_REAUTHENTICATION_SUCCESS: BattlestarEventCode
+BSS_REAUTHENTICATION_WITH_DIFFERENT_ACCOUNT: BattlestarEventCode
+BSS_INSTALL_PC_GAME_WPK_EXTRACT_SUCCESS: BattlestarEventCode
+BSS_PROBLEMATIC_PACKAGE_DIALOG_SHOWN: BattlestarEventCode
+BSS_PROBLEMATIC_PACKAGE_DIALOG_OUTCOME: BattlestarEventCode
+BSS_DPAPI_DECRYPT_FAILURE: BattlestarEventCode
+BSS_AUTH_DUPLICATE_SIGN_IN_ATTEMPT: BattlestarEventCode
+BSS_SECURE_ENV_ERROR: BattlestarEventCode
+BSS_LMKD_DISCONNECTED: BattlestarEventCode
+BSS_BACKGROUND_TASK_DAILY_TRIGGER_SCHEDULED_SUCCESS: BattlestarEventCode
+BSS_BACKGROUND_TASK_DAILY_TRIGGER_SCHEDULED_FAILURE: BattlestarEventCode
+BSS_BACKGROUND_TASK_UNLOCK_TRIGGER_SCHEDULED_SUCCESS: BattlestarEventCode
+BSS_BACKGROUND_TASK_UNLOCK_TRIGGER_SCHEDULED_FAILURE: BattlestarEventCode
+BSS_CONTENT_SYNC_FOR_PC_LIBRARY_CHANGE_TRIGGER: BattlestarEventCode
+BSS_CONTENT_SYNC_FOR_PC_DAILY_HYGIENE_TRIGGER: BattlestarEventCode
+BSS_CONTENT_SYNC_FOR_PC_ATTEMPTED: BattlestarEventCode
+BSS_CONTENT_SYNC_FOR_PC_SUCCEEDED: BattlestarEventCode
+BSS_CONTENT_SYNC_FOR_PC_FAILED: BattlestarEventCode
+BSS_NAVI_STARTED: BattlestarEventCode
+BSS_NAVI_STOPPED: BattlestarEventCode
+BSS_BOOT_STAGE_COMPLETED: BattlestarEventCode
+BSS_BOOT_STAGE_FAILED: BattlestarEventCode
+BSS_APP_LAUNCHER_LAUNCH_ATTEMPT: BattlestarEventCode
+BSS_APP_LAUNCHER_RESULT_LAUNCHED: BattlestarEventCode
+BSS_APP_LAUNCHER_RESULT_FAILED_NOT_INSTALLED: BattlestarEventCode
+BSS_APP_LAUNCHER_RESULT_FAILED_USER_CANCELED: BattlestarEventCode
+BSS_APP_LAUNCHER_RESULT_FAILED_OP_CANCELED: BattlestarEventCode
+BSS_APP_LAUNCHER_ACCOUNT_CHOOSER_SHOWN: BattlestarEventCode
+BSS_APP_LAUNCHER_ACCOUNT_CHOOSER_MISSING_METADATA: BattlestarEventCode
+BSS_APP_LAUNCHER_RESULT_FAILED_APP_LIBRARY_FAILED: BattlestarEventCode
+BSS_PURCHASE_ACCOUNT_ID_FETCH_FAILURE: BattlestarEventCode
+BSS_PURCHASE_INITIATED: BattlestarEventCode
+BSS_PURCHASE_SUCCESS: BattlestarEventCode
+BSS_PURCHASE_FAILURE: BattlestarEventCode
+BSS_NATIVE_CPU_INFO_DIFFERENT_THAN_WMI: BattlestarEventCode
+BSS_GAME_REMOVED_FROM_LIBRARY: BattlestarEventCode
+BSS_CONSOLIDATED_CPU_USAGE: BattlestarEventCode
+BSS_CONSOLIDATED_PRIVATE_WORKING_SET_MEMORY: BattlestarEventCode
+BSS_CONSOLIDATED_PEAK_WORKING_SET_MEMORY: BattlestarEventCode
+BSS_DISK_COMPRESSED_SIZE: BattlestarEventCode
+BSS_PPM_COMMAND_ATTEMPT: BattlestarEventCode
+BSS_PPM_COMMAND_ACK: BattlestarEventCode
+BSS_PPM_COMMAND_SUCCEEDED: BattlestarEventCode
+BSS_PPM_COMMAND_FAILED: BattlestarEventCode
+BSS_PPM_COMMAND_CANCEL: BattlestarEventCode
+BSS_NATIVE_CPU_INFO_RETRIEVAL_ATTEMPT: BattlestarEventCode
+BSS_NATIVE_CPU_INFO_RETRIEVAL_SUCCESS: BattlestarEventCode
+BSS_NATIVE_CPU_INFO_RETRIEVAL_FAILURE: BattlestarEventCode
+BSS_NATIVE_DISK_INFO_DIFFERENT_THAN_WMI: BattlestarEventCode
+BSS_NATIVE_DISK_INFO_RETRIEVAL_ATTEMPT: BattlestarEventCode
+BSS_NATIVE_DISK_INFO_RETRIEVAL_SUCCESS: BattlestarEventCode
+BSS_NATIVE_DISK_INFO_RETRIEVAL_FAILURE: BattlestarEventCode
+BSS_ENCRYPTION_KEY_GENERATION_AND_BACKUP_SUCCESS: BattlestarEventCode
+BSS_DPAPI_ENCRYPT_FAILURE: BattlestarEventCode
+BSS_ENCRYPTION_KEY_LOCAL_BACKUP_FAILURE: BattlestarEventCode
+BSS_PMI_INSTALL_GAME_ATTEMPT: BattlestarEventCode
+BSS_PMI_INSTALL_DOWNLOAD_SESSION_FINISHED: BattlestarEventCode
+BSS_PMI_INSTALL_GAME_DOWNLOAD_SUCCESS: BattlestarEventCode
+BSS_PMI_INSTALL_GAME_SUCCESS: BattlestarEventCode
+BSS_PMI_INSTALL_GAME_FAILURE: BattlestarEventCode
+BSS_PMI_INSTALL_GAME_CANCELED: BattlestarEventCode
+BSS_PMI_UNINSTALL_GAME_ATTEMPT: BattlestarEventCode
+BSS_PMI_UNINSTALL_GAME_SUCCESS: BattlestarEventCode
+BSS_PMI_UNINSTALL_GAME_FAILURE: BattlestarEventCode
+BSS_PMI_UNINSTALL_GAME_CANCELED: BattlestarEventCode
+BSS_PMI_UPDATE_GAME_ATTEMPT: BattlestarEventCode
+BSS_PMI_UPDATE_GAME_SUCCESS: BattlestarEventCode
+BSS_PMI_UPDATE_GAME_FAILURE: BattlestarEventCode
+BSS_PMI_UPDATE_GAME_CANCELED: BattlestarEventCode
+BSS_PMI_LAUNCH_GAME_ATTEMPT: BattlestarEventCode
+BSS_PMI_LAUNCH_GAME_SUCCESS: BattlestarEventCode
+BSS_PMI_LAUNCH_GAME_FAILURE: BattlestarEventCode
+BSS_PMI_GAME_STOPPED: BattlestarEventCode
+BSS_ENCRYPTION_KEY_REMOTE_BACKUP_SUCCESS: BattlestarEventCode
+BSS_ENCRYPTION_KEY_REMOTE_BACKUP_FAILURE: BattlestarEventCode
+BSS_ENCRYPTION_KEY_REMOTE_FETCH_SUCCESS: BattlestarEventCode
+BSS_ENCRYPTION_KEY_REMOTE_FETCH_FAILURE: BattlestarEventCode
+BSS_PMI_RESUME_INSTALL_ATTEMPT: BattlestarEventCode
+BSS_PMI_RESUME_INSTALL_FAILURE: BattlestarEventCode
+BSS_LAUNCH_PC_GAME_ALREADY_RUNNING: BattlestarEventCode
+BSS_PMI_INSTALL_INTERRUPTED: BattlestarEventCode
+BSS_GET_ENCRYPTION_KEY_SUCCESS: BattlestarEventCode
+BSS_GET_ENCRYPTION_KEY_FAILURE: BattlestarEventCode
+BSS_ENCRYPTION_KEY_REMOTE_DELETE_SUCCESS: BattlestarEventCode
+BSS_ENCRYPTION_KEY_REMOTE_DELETE_FAILURE: BattlestarEventCode
+BSS_PMI_RESUME_UPDATE_ATTEMPT: BattlestarEventCode
+BSS_PMI_RESUME_UPDATE_FAILURE: BattlestarEventCode
+BSS_PURCHASE_SCOPE_INVALIDATION_ERROR: BattlestarEventCode
+BSS_PPM_START_PROCESS_ATTEMPT: BattlestarEventCode
+BSS_PPM_START_PROCESS_SUCCESS: BattlestarEventCode
+BSS_PPM_START_PROCESS_FAILURE: BattlestarEventCode
+BSS_PROCESS_CPU_UTILIZATION: BattlestarEventCode
+BSS_PROCESS_MEM_UTILIZATION: BattlestarEventCode
+BSS_PERFORMANCE_COUNTER_CREATION_ATTEMPT: BattlestarEventCode
+BSS_PERFORMANCE_COUNTER_CREATION_SUCCESS: BattlestarEventCode
+BSS_PERFORMANCE_COUNTER_CREATION_FAILURE: BattlestarEventCode
+BSS_WIPED_USERDATA_SECURE_ENV_KEY_UNAVAILABLE: BattlestarEventCode
+BSS_USERDATA_PREPARED: BattlestarEventCode
+BSS_ENCRYPTION_KEY_REMOTE_BACKUP_FAILURE_PCID_UNAVAILABLE: BattlestarEventCode
+BSS_ENCRYPTION_KEY_REMOTE_FETCH_FAILURE_PCID_UNAVAILABLE: BattlestarEventCode
+BSS_ENCRYPTION_KEY_REMOTE_DELETE_FAILURE_PCID_UNAVAILABLE: BattlestarEventCode
+BSS_USERDATA_PREPARED_FAILURE: BattlestarEventCode
+BSS_INPUT_MAP_CHANGED: BattlestarEventCode
+BSS_UPLOAD_GAME_CONTROLS_SUCCESS: BattlestarEventCode
+BSS_UPLOAD_GAME_CONTROLS_FAILURE: BattlestarEventCode
+BSS_PROGRAM_STAGE_REACHED: BattlestarEventCode
+BSS_PROGRAM_STAGE_EAGER_SERVICES_STARTED: BattlestarEventCode
+BSS_PROGRAM_STAGE_EAGER_SERVICES_STARTING: BattlestarEventCode
+BSS_PROGRAM_STAGE_EAGER_SERVICES_STARTUP_FAILED: BattlestarEventCode
+BSS_PMI_UPDATE_PATCH_ATTEMPT: BattlestarEventCode
+BSS_PMI_UPDATE_PATCH_DOWNLOAD_RETRIABLE_FAILURE: BattlestarEventCode
+BSS_PMI_UPDATE_PATCH_DOWNLOAD_FAILURE: BattlestarEventCode
+BSS_PMI_UPDATE_PATCH_DOWNLOAD_SUCCESS: BattlestarEventCode
+BSS_PMI_UPDATE_PATCH_INSTALL_SUCCESS: BattlestarEventCode
+BSS_PMI_UPDATE_PATCH_INSTALL_FAILURE: BattlestarEventCode
+BSS_PMI_UPDATE_FULL_ATTEMPT: BattlestarEventCode
+BSS_PMI_UPDATE_FULL_DOWNLOAD_SUCCESS: BattlestarEventCode
+BSS_PMI_UPDATE_FULL_DOWNLOAD_FAILURE: BattlestarEventCode
+BSS_PMI_UPDATE_FULL_INSTALL_SUCCESS: BattlestarEventCode
+BSS_PMI_UPDATE_FULL_INSTALL_FAILURE: BattlestarEventCode
+BSS_SESSION_TOKEN_RETRIEVAL_ATTEMPT: BattlestarEventCode
+BSS_SESSION_TOKEN_RETRIEVAL_SUCCESS: BattlestarEventCode
+BSS_SESSION_TOKEN_RETRIEVAL_FAILURE: BattlestarEventCode
+BSS_BACKGROUND_TRACE_TRIGGERED: BattlestarEventCode
+BSS_BACKGROUND_TRACE_SKIPPED: BattlestarEventCode
+BSS_BACKGROUND_TRACE_CACHED: BattlestarEventCode
+BSS_BACKGROUND_TRACE_UPLOAD_ATTEMPTED: BattlestarEventCode
+BSS_BACKGROUND_TRACE_UPLOAD_SUCCEEDED: BattlestarEventCode
+BSS_BACKGROUND_TRACE_FILE_OPERATION_FAILED: BattlestarEventCode
+BSS_RECOVERY_DIALOG_SHOWN: BattlestarEventCode
+BSS_RECOVERY_DIALOG_USER_ACTION: BattlestarEventCode
+BSS_GPU_RETRIEVAL_FAILURE_DETAILS: BattlestarEventCode
+BSS_STARTUP_PATH_FLAG_TRANSITION: BattlestarEventCode
+BSS_STARTUP_PATH_ALL_FLAGS_INITIAL: BattlestarEventCode
+BSS_STARTUP_PATH_ALL_FLAGS_FINAL: BattlestarEventCode
+BSS_RECOVERY_REINSTALL_DIALOG_USER_ACTION: BattlestarEventCode
+BSS_SET_USER_APP_DATA_PERMISSIONS_ATTEMPT: BattlestarEventCode
+BSS_SET_USER_APP_DATA_PERMISSIONS_SUCCESS: BattlestarEventCode
+BSS_SET_USER_APP_DATA_PERMISSIONS_NO_ACCESS: BattlestarEventCode
+BSS_SET_USER_APP_DATA_PERMISSIONS_NO_SPARSE_SUPPORT: BattlestarEventCode
+BSS_THEME_INITIALIZED: BattlestarEventCode
+BSS_THEME_CHANGED: BattlestarEventCode
+BSS_FOREGROUND_LAUNCH_ATTEMPT: BattlestarEventCode
+BSS_ENCRYPTED_FILE_READ_IO_ERROR: BattlestarEventCode
+BSS_GPU_RETRIEVAL_OLD_DRIVER_BYPASS: BattlestarEventCode
+BSS_GPU_RETRIEVAL_REGISTRY_CAB_BYPASS: BattlestarEventCode
+BSS_GPU_RETRIEVAL_RETRY_SUCCESS: BattlestarEventCode
+BSS_VM_SNAP_DISABLED_DUE_TO_FAILURES: BattlestarEventCode
+BSS_IDXGI_FACTORY6_GPU_PRIORITIZATION_FAILURE: BattlestarEventCode
+BSS_EMULATOR_CONVERSION_PENDING: BattlestarEventCode
+BSS_EMULATOR_CONVERSION_INSTALLED: BattlestarEventCode
+BSS_EMULATOR_CONVERSION_FAILED: BattlestarEventCode
+BSS_ENCRYPTION_KEY_REMOTE_FETCH_FAILED_NULL_ACCESS_TOKEN: BattlestarEventCode
+BSS_ENCRYPTION_KEY_REMOTE_BACKUP_FAILED_NULL_ACCESS_TOKEN: BattlestarEventCode
+BSS_DPAPI_RETRY_SUCCESS: BattlestarEventCode
+BSS_EMULATOR_CONVERSION_CONSENT_REQUIRED: BattlestarEventCode
+BSS_APP_LAUNCHER_RESULT_FAILED_NO_ACCOUNT: BattlestarEventCode
+BSS_DEVELOPER_OPTIONS_TOGGLED: BattlestarEventCode
+BSS_ADB_TOGGLED: BattlestarEventCode
+BSS_DEVELOPER_OPTIONS_TOGGLE_FAILED: BattlestarEventCode
+BSS_ADB_TOGGLE_FAILED: BattlestarEventCode
+GUEST_RESERVED: BattlestarEventCode
+GUEST_DATA_APP_ANR: BattlestarEventCode
+GUEST_DATA_APP_CRASH: BattlestarEventCode
+GUEST_DATA_APP_NATIVE_CRASH: BattlestarEventCode
+GUEST_SYSTEM_APP_ANR: BattlestarEventCode
+GUEST_SYSTEM_APP_CRASH: BattlestarEventCode
+GUEST_SYSTEM_SERVER_CRASH: BattlestarEventCode
+GUEST_SYSTEM_SERVER_WATCHDOG: BattlestarEventCode
+GUEST_TOMBSTONE: BattlestarEventCode
+GUEST_KERNEL_PANIC: BattlestarEventCode
+GUEST_PERFETTO_TRACE: BattlestarEventCode
+GUEST_GRAPHICS_HANG: BattlestarEventCode
+GUEST_GRAPHICS_UNHANG: BattlestarEventCode
+GUEST_NATIVE_LOGGING_COMPONENT_INIT: BattlestarEventCode
+GUEST_AUDIO_HAL_SMOOTHNESS: BattlestarEventCode
+GUEST_TEXTURE_DECOMPRESSION_PIXELS_PER_SECOND: BattlestarEventCode
+GUEST_EVENT_RATE_LIMIT_EXCEEDED: BattlestarEventCode
+GUEST_THIRD_PARTY_LOGIN: BattlestarEventCode
+GUEST_THIRD_PARTY_LOGIN_SUCCESS: BattlestarEventCode
+GUEST_OVERLAY_CLICK: BattlestarEventCode
+GUEST_OVERLAY_IMPRESSION: BattlestarEventCode
+GUEST_SHORTCUT_KEY_USED: BattlestarEventCode
+GUEST_PRESSURE_STALL_INFORMATION: BattlestarEventCode
+GUEST_FIXING_CREDENTIALS_WITH_ACCOUNT_ID_STATUS: BattlestarEventCode
+GUEST_DATA_MOUNT_PRIMARY_SUCCESS: BattlestarEventCode
+GUEST_DATA_MOUNT_FALLBACK_SUCCESS: BattlestarEventCode
+GUEST_DATA_MOUNT_FAILURE: BattlestarEventCode
+GUEST_CAMERA_PERMISSION_REQUESTED: BattlestarEventCode
+GUEST_CAMERA_UNSUPPORTED_DIALOG_IMPRESSION: BattlestarEventCode
+GUEST_CAMERA_UNSUPPORTED_DIALOG_SUPPRESSED: BattlestarEventCode
+GUEST_INTENT_EVALUATED: BattlestarEventCode
+GUEST_FILE_PICKER_ATTEMPT: BattlestarEventCode
+GUEST_FILE_PICKER_CANCEL: BattlestarEventCode
+GUEST_FILE_PICKER_FAILURE: BattlestarEventCode
+GUEST_FILE_TRANSFER_SUCCESS: BattlestarEventCode
+GUEST_VSOCK_CONNECTION_ATTEMPT: BattlestarEventCode
+GUEST_VSOCK_CONNECTION_RESULT: BattlestarEventCode
+GUEST_TBYB_TRIAL_START_ATTEMPT: BattlestarEventCode
+GUEST_TBYB_TRIAL_START_RESULT: BattlestarEventCode
+GUEST_TBYB_IN_TRIAL_PURCHASE_ATTEMPT: BattlestarEventCode
+GUEST_TBYB_IN_TRIAL_PURCHASE_RESULT: BattlestarEventCode
+GUEST_TBYB_TRIAL_END_UNINSTALL_ATTEMPT: BattlestarEventCode
+GUEST_TBYB_TRIAL_END_UNINSTALL_RESULT: BattlestarEventCode
+GUEST_DATAGRAM_ROUTING_CONNECTED: BattlestarEventCode
+GUEST_DATAGRAM_ROUTING_OUTGOING_DROPPED: BattlestarEventCode
+GUEST_DATAGRAM_ROUTING_INCOMING_DROPPED: BattlestarEventCode
+GUEST_DATAGRAM_ROUTING_SESSION_FAILED: BattlestarEventCode
+HYPERVISOR_RESERVED: BattlestarEventCode
+HYPERVISOR_USER_ACCEPTED_RESTART: BattlestarEventCode
+HYPERVISOR_USER_DECLINED_RESTART: BattlestarEventCode
+HYPERVISOR_GHAXM_START: BattlestarEventCode
+HYPERVISOR_GHAXM_SUCCESS: BattlestarEventCode
+HYPERVISOR_GHAXM_ERROR: BattlestarEventCode
+HYPERVISOR_WHPX_START: BattlestarEventCode
+HYPERVISOR_WHPX_SUCCESS: BattlestarEventCode
+HYPERVISOR_WHPX_ERROR: BattlestarEventCode
+TS_RESERVED: BattlestarEventCode
+TS_PASSIVE_CHALLENGE_EXECUTION_LATENCY_BSS_ZONE: BattlestarEventCode
+TS_PASSIVE_CHALLENGE_EXECUTION_LATENCY_VM_ZONE: BattlestarEventCode
+TS_PASSIVE_CHALLENGE_EXECUTION_LATENCY_ANDROID_ZONE: BattlestarEventCode
+TS_ACTIVE_CHALLENGE_EXECUTION_LATENCY_BSS_ZONE: BattlestarEventCode
+TS_ACTIVE_CHALLENGE_EXECUTION_LATENCY_VM_ZONE: BattlestarEventCode
+TS_ACTIVE_CHALLENGE_EXECUTION_LATENCY_ANDROID_ZONE: BattlestarEventCode
+TS_PASSIVE_ANTI_TAMPER_CLIENT_RESPONSE_LATENCY: BattlestarEventCode
+TS_ACTIVE_ANTI_TAMPER_CLIENT_RESPONSE_LATENCY: BattlestarEventCode
+TS_PASSIVE_ANTI_TAMPER_CHALLENGE_EXECUTION_TOTAL_LATENCY: BattlestarEventCode
+TS_ACTIVE_ANTI_TAMPER_CHALLENGE_EXECUTION_TOTAL_LATENCY: BattlestarEventCode
+TS_ACTIVE_PRE_PROCESSING_LATENCY: BattlestarEventCode
+TS_ACTIVE_ISSUE_LATENCY: BattlestarEventCode
+TS_ACTIVE_REPORT_LATENCY: BattlestarEventCode
+TS_ACTIVE_END_TO_END_LATENCY: BattlestarEventCode
+TS_ACTIVE_ISSUE_SIGNAL_LATENCY: BattlestarEventCode
+TS_PASSIVE_ISSUE_SIGNAL_LATENCY: BattlestarEventCode
+TS_ACTIVE_REPORT_SIGNAL_LATENCY: BattlestarEventCode
+TS_PASSIVE_REPORT_SIGNAL_LATENCY: BattlestarEventCode
+TS_ACTIVE_ANDRIOID_ZONE_EXECUTION_IPC_LATENCY: BattlestarEventCode
+TS_ACTIVE_BSS_ZONE_EXECUTION_IPC_LATENCY: BattlestarEventCode
+TS_PASSIVE_ANDROID_ZONE_EXECUTION_IPC_LATENCY: BattlestarEventCode
+TS_PASSIVE_BSS_ZONE_EXECUTION_IPC_LATENCY: BattlestarEventCode
+TS_PASSIVE_VM_ZONE_EXECUTION_IPC_LATENCY: BattlestarEventCode
+TS_ACTIVE_VM_ZONE_EXECUTION_IPC_LATENCY: BattlestarEventCode
+TS_ASYNC_ANTI_TAMPER_CLIENT_RESPONSE_LATENCY: BattlestarEventCode
+TS_ASYNC_ISSUE_SIGNAL_LATENCY: BattlestarEventCode
+TS_ASYNC_REPORT_SIGNAL_LATENCY: BattlestarEventCode
+TS_ASYNC_BSS_ZONE_EXECUTION_IPC_LATENCY: BattlestarEventCode
+TS_ASYNC_CHALLENGE_EXECUTION_LATENCY_BSS_ZONE: BattlestarEventCode
+TS_GET_ANDROID_DEVICE_ID_FAILED: BattlestarEventCode
+TS_GET_GMSCORE_PID_FAILED: BattlestarEventCode
+TS_ACTIVE_ANDROID_ZONE_CHALLENGE_FAILED: BattlestarEventCode
+TS_ACTIVE_BSS_ZONE_CHALLENGE_FAILED: BattlestarEventCode
+TS_PASSIVE_ANDROID_ZONE_CHALLENGE_FAILED: BattlestarEventCode
+TS_PASSIVE_BSS_ZONE_CHALLENGE_FAILED: BattlestarEventCode
+TS_ACTIVE_VM_ZONE_CHALLENGE_FAILED: BattlestarEventCode
+TS_PASSIVE_VM_ZONE_CHALLENGE_FAILED: BattlestarEventCode
+TS_ISSUE_SIGNALS_RPC_SUCCESS: BattlestarEventCode
+TS_REPORT_SIGNALS_RPC_SUCCESS: BattlestarEventCode
+TS_ISSUE_SIGNALS_RPC_ERROR: BattlestarEventCode
+TS_REPORT_SIGNALS_RPC_ERROR: BattlestarEventCode
+TS_ASYNC_BSS_ZONE_CHALLENGE_FAILED: BattlestarEventCode
+TS_UNEXPECTED_SIGNAL_RECEIVED_WITH_NULL_NONCE: BattlestarEventCode
+TS_UNEXPECTED_SIGNAL_RECEIVED_WITH_MISMATCHED_NONCE: BattlestarEventCode
+TS_UNEXPECTED_SIGNAL_RECEIVED_WITH_MISMATCHED_USER_ID: BattlestarEventCode
+DEVELOPER_EDITION_RESERVED: BattlestarEventCode
+DEVELOPER_EDITION_SELF_AUDIT_SESSION_STARTED: BattlestarEventCode
+DEVELOPER_EDITION_SELF_AUDIT_SESSION_ENDED: BattlestarEventCode
+DEVELOPER_EDITION_SELF_AUDIT_TESTS_INITIATED: BattlestarEventCode
+DEVELOPER_EDITION_SELF_AUDIT_TESTS_COMPLETED: BattlestarEventCode
+DEVELOPER_EDITION_MOUSE_MODE_SELECTED: BattlestarEventCode
+DEVELOPER_EDITION_DISPLAY_RATIO_CHANGED: BattlestarEventCode
+DEVELOPER_EDITION_ACTIVE_FOREGROUND_TIME: BattlestarEventCode
+INSTALLER_RESERVED: BattlestarEventCode
+INSTALLER_FIRST_HEARTBEAT: BattlestarEventCode
+INSTALLER_IMMEDIATE_LAUNCH_BATTLESTAR_FROM_DEEP_LINK_SUCCESS: BattlestarEventCode
+INSTALLER_IMMEDIATE_LAUNCH_BATTLESTAR_FROM_DEEP_LINK_FAILED: BattlestarEventCode
+INSTALLER_STARTED_SUCCESS: BattlestarEventCode
+INSTALLER_STARTED_FAILURE: BattlestarEventCode
+INSTALLER_INSTALL_STARTED: BattlestarEventCode
+INSTALLER_INSTALL_OMAHA_STARTED: BattlestarEventCode
+INSTALLER_INSTALL_OMAHA_SUCCESS: BattlestarEventCode
+INSTALLER_INSTALL_OMAHA_FAILURE: BattlestarEventCode
+INSTALLER_DOWNLOAD_BATTLESTAR_STARTED: BattlestarEventCode
+INSTALLER_INSTALL_CANCEL_REQUESTED: BattlestarEventCode
+INSTALLER_INSTALL_CANCELED: BattlestarEventCode
+INSTALLER_DOWNLOAD_BATTLESTAR_SUCCESS: BattlestarEventCode
+INSTALLER_DOWNLOAD_BATTLESTAR_FAILURE: BattlestarEventCode
+INSTALLER_INSTALL_BATTLESTAR_STARTED: BattlestarEventCode
+INSTALLER_INSTALL_BATTLESTAR_SUCCESS: BattlestarEventCode
+INSTALLER_INSTALL_BATTLESTAR_FAILURE: BattlestarEventCode
+INSTALLER_LAUNCH_BATTLESTAR_SUCCESS: BattlestarEventCode
+INSTALLER_LAUNCH_BATTLESTAR_FAILURE: BattlestarEventCode
+INSTALLER_WINDOW_CLOSED: BattlestarEventCode
+INSTALLER_RETRY_INSTALL_SUCCESS: BattlestarEventCode
+INSTALLER_RETRY_INSTALL_FAILURE: BattlestarEventCode
+INSTALLER_INSTALL_FAILURE: BattlestarEventCode
+INSTALLER_PARSE_TAG_FAILURE: BattlestarEventCode
+INSTALLER_FEEDBACK_LOGS_COLLECTION_TIMEOUT: BattlestarEventCode
+INSTALLER_FEEDBACK_SUBMITTED: BattlestarEventCode
+INSTALLER_FEEDBACK_BACKUP_LOGS_SKIPPED_SIZE_LIMIT_REACHED: BattlestarEventCode
+INSTALLER_UNSUPPORTED_OLD_WINDOWS_VERSION_FAILURE: BattlestarEventCode
+INSTALLER_UNSUPPORTED_EARLY_WINDOWS10_VERSION_FAILURE: BattlestarEventCode
+INSTALLER_INSUFFICIENT_DISK_SPACE_FAILURE: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_CREATE_CLIENT_ATTEMPT: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_CREATE_CLIENT_SUCCESS: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_CREATE_CLIENT_ERROR: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_ATTEMPT: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_SUCCESS: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_TIMEOUT: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_GET_LATEST_CONFIGURATION_ERROR: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_ATTEMPT: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_SUCCESS: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_TIMEOUT: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_REGISTER_PACKAGE_ERROR: BattlestarEventCode
+INSTALLER_PHENOTYPE_LIBRARY_NETWORK_FETCH_REQUEST: BattlestarEventCode
+INSTALLER_STARTUP_PHENOTYPE_INITIALIZATION_RESULT: BattlestarEventCode
+INSTALLER_BROWSE_INSTALL_LOCATION_BUTTON_CLICKED: BattlestarEventCode
+INSTALLER_INSTALL_LOCATION_CHANGED: BattlestarEventCode
+INSTALLER_INSTALL_LOCATION_VALIDATION_ERROR_MESSAGE_SHOWN: BattlestarEventCode
+INSTALLER_INSTALL_LOCATION_TEXT_FIELD_FOCUSED: BattlestarEventCode

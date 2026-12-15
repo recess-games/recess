@@ -1,0 +1,21 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto3";
+package play.games.battlestar.service.v1;
+
+import "recess/proto/defs/play/games/battlestar/shared/v1/proto/shared.proto";
+
+message SecurityChallenge {
+  string nonce = 1;
+  uint32 output_size = 2;
+  bytes request = 3;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 4;
+}
+
+message SecuritySignal {
+  string nonce = 1;
+  bytes response = 2;
+  int64 execution_latency_ns = 3;
+  int32 status_code = 4;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 5;
+}

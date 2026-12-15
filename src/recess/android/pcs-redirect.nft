@@ -1,0 +1,10 @@
+# PCS dials 10.0.2.2 (the Android emulator's host address). Waydroid has no such host,
+# so redirect that traffic from the container's bridge to this machine.
+table ip recess_pcs
+delete table ip recess_pcs
+table ip recess_pcs {
+    chain prerouting {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "waydroid0" ip daddr 10.0.2.2 tcp dport { 50050, 50051 } redirect
+    }
+}

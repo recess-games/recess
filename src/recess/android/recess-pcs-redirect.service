@@ -1,0 +1,13 @@
+[Unit]
+Description=Redirect Waydroid's PCS traffic for 10.0.2.2 to the host (recess)
+After=network-pre.target
+Before=waydroid-container.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=nft -f /etc/recess/pcs-redirect.nft
+ExecStop=nft delete table ip recess_pcs
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,2003 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto3";
+package play.games.battlestar.service.v1;
+
+import "recess/proto/defs/logs/proto/wireless/android/play/battlestar/battlestar_records.proto";
+import "recess/proto/defs/play/games/battlestar/client/v1/proto/local_state.proto";
+import "recess/proto/defs/play/games/battlestar/client/v1/proto/notification_settings.proto";
+import "recess/proto/defs/play/games/battlestar/service/v1/proto/guest_event.proto";
+import "recess/proto/defs/play/games/battlestar/service/v1/proto/security.proto";
+import "recess/proto/defs/play/games/battlestar/shared/v1/proto/dynasty_metadata.proto";
+import "recess/proto/defs/play/games/battlestar/shared/v1/proto/kiwi_emulator_gui_library.proto";
+import "recess/proto/defs/play/games/battlestar/shared/v1/proto/shared.proto";
+
+enum LaunchGameSource {
+  LAUNCH_GAME_SOURCE_UNKNOWN = 0;
+  LAUNCH_GAME_SOURCE_CLIENT = 1;
+  LAUNCH_GAME_SOURCE_CLIENT_SETTINGS_REQUEST = 4;
+  LAUNCH_GAME_SOURCE_CLIENT_ADVANCED_SETTINGS_REQUEST = 5;
+  LAUNCH_GAME_SOURCE_CLIENT_OSS_LICENSE_PAGE_REQUEST = 6;
+  LAUNCH_GAME_SOURCE_TRAY_ICON = 7;
+  LAUNCH_GAME_SOURCE_DOWNLOAD_COMPLETE_NOTIFICATION = 8;
+  LAUNCH_GAME_SOURCE_ANDROID_NOTIFICATION = 9;
+  LAUNCH_GAME_SOURCE_CHANGE_RESOLUTION = 10;
+  LAUNCH_GAME_SOURCE_REVERT_RESOLUTION = 11;
+  LAUNCH_GAME_SOURCE_BSS_TAC = 12;
+  LAUNCH_GAME_SOURCE_SHORTCUT_GENERIC = 13;
+  LAUNCH_GAME_SOURCE_SHORTCUT_START_MENU = 14;
+  LAUNCH_GAME_SOURCE_SHORTCUT_DESKTOP = 15;
+  LAUNCH_GAME_SOURCE_SHORTCUT_GDS = 16;
+  reserved 2;
+  reserved 3;
+}
+
+enum AlsaDeviceType {
+  ALSA_DEVICE_TYPE_UNKNOWN = 0;
+  ALSA_DEVICE_TYPE_CAPTURE = 1;
+  ALSA_DEVICE_TYPE_PLAYBACK = 2;
+}
+
+enum GuestMode {
+  MODE_UNKNOWN = 0;
+  MODE_ACTIVE = 1;
+  MODE_IDLE = 2;
+  MODE_DOZE = 3;
+}
+
+enum TombstoneProtoState {
+  STATE_UNKNOWN = 0;
+  STATE_DISABLED = 1;
+  STATE_ENABLED = 2;
+  STATE_ENABLED_WITH_HEADERS = 3;
+}
+
+enum Platform {
+  PLATFORM_UNKNOWN = 0;
+  PLATFORM_ANDROID = 1;
+  PLATFORM_PC = 2;
+  PLATFORM_PC_PMI = 3;
+}
+
+enum MimeType {
+  MIME_TYPE_UNKNOWN = 0;
+  MIME_TYPE_TEXT = 1;
+  MIME_TYPE_IMAGE = 2;
+}
+
+message Datagram {
+  string request_id = 1;
+  string response_to = 2;
+  bool terminal_response = 4;
+  oneof request_body {
+    .play.games.battlestar.service.v1.LaunchGameRequest launch_game_request = 6;
+    .play.games.battlestar.service.v1.LaunchGamePcsRequest launch_game_pcs_request = 142;
+    .play.games.battlestar.service.v1.InstallGameRequest install_game_request = 8;
+    .play.games.battlestar.service.v1.SetLocaleRequest set_locale_request = 10;
+    .play.games.battlestar.service.v1.SetKeyboardLayoutRequest set_keyboard_layout_request = 11;
+    .play.games.battlestar.service.v1.SyncLocalStateRequest sync_local_state_request = 16;
+    .play.games.battlestar.service.v1.AddAccountRequest add_account_request = 17;
+    .play.games.battlestar.service.v1.OpenDetailsPageRequest open_details_page_request = 19;
+    .play.games.battlestar.service.v1.RemoveAccountRequest remove_account_request = 21;
+    .play.games.battlestar.service.v1.UserStateUpdate user_state_update = 26;
+    .play.games.battlestar.service.v1.ExitGameRequest exit_game_request = 27;
+    .play.games.battlestar.service.v1.RefreshAccessTokenRequest refresh_access_token_request = 30;
+    .play.games.battlestar.service.v1.UninstallGameRequest uninstall_game_request = 31;
+    .play.games.battlestar.service.v1.FstLoginRequest fst_login_request = 33;
+    .play.games.battlestar.service.v1.PlayClientServiceState pcs_state = 38;
+    .play.games.battlestar.shared.v1.UserSettingsState user_settings_state = 39;
+    .play.games.battlestar.shared.v1.ChangeUserSettingsRequest change_user_settings_request = 40;
+    .play.games.battlestar.service.v1.CompleteOnboardingRequest complete_onboarding_request = 42;
+    .play.games.battlestar.service.v1.UserExitGameRequest user_exit_game_request = 43;
+    .play.games.battlestar.service.v1.UserExitGameFromVmRequest user_exit_game_from_vm_request = 146;
+    .play.games.battlestar.service.v1.RestartClientRequest restart_client_request = 45;
+    .play.games.battlestar.service.v1.KiwiVmState kiwi_vm_state = 46;
+    .play.games.battlestar.service.v1.ShutdownRequest shutdown_request = 48;
+    .play.games.battlestar.service.v1.ClientNavigateRequest client_navigate_request = 51;
+    .play.games.battlestar.service.v1.GuestLogEventsRequest guest_log_events_request = 52;
+    .play.games.battlestar.service.v1.ShowWindowRequest show_window_request = 53;
+    .play.games.battlestar.service.v1.SetWindowModeRequest set_window_mode_request = 54;
+    .play.games.battlestar.service.v1.CancelInstallRequest cancel_install_request = 55;
+    .play.games.battlestar.service.v1.HideWindowRequest hide_window_request = 56;
+    .play.games.battlestar.service.v1.SetVmMemorySizeRequest set_vm_memory_size_request = 57;
+    .play.games.battlestar.service.v1.SecurityTrigger security_trigger = 59;
+    .play.games.battlestar.service.v1.SecurityChallenge security_challenge = 60;
+    .play.games.battlestar.service.v1.SecuritySignal security_signal = 61;
+    .play.games.battlestar.service.v1.GuestEventsState guest_events_state = 62;
+    .play.games.battlestar.service.v1.DesktopClientState desktop_client_state = 63;
+    .play.games.battlestar.service.v1.LaunchFeedbackRequest launch_feedback_request = 64;
+    .play.games.battlestar.service.v1.SetGuestModeRequest set_guest_mode_request = 65;
+    .play.games.battlestar.service.v1.PcsSystemHealthRequest pcs_system_health_request = 66;
+    .play.games.battlestar.service.v1.PcsSystemHealthReport pcs_system_health_report = 67;
+    .play.games.battlestar.service.v1.LaunchAdvancedSettingsRequest launch_advanced_settings_request = 68;
+    .play.games.battlestar.service.v1.OpenPostGameSurveyRequest open_post_game_survey_request = 69;
+    .play.games.battlestar.service.v1.GuestNavigateRequest guest_navigate_request = 70;
+    .play.games.battlestar.service.v1.UpdateSystemTimeRequest update_system_time_request = 71;
+    .play.games.battlestar.service.v1.UpdateGameRequest update_game_request = 72;
+    .play.games.battlestar.service.v1.ConfirmAccountSwitchRequest confirm_account_switch_request = 73;
+    .play.games.battlestar.service.v1.ResetPurchaseAuthSettingsRequest reset_purchase_auth_settings_request = 74;
+    .play.games.battlestar.service.v1.ResetPurchaseAuthSettingsResult reset_purchase_auth_settings_result = 75;
+    .play.games.battlestar.service.v1.ResetAdIdRequest reset_ad_id_request = 76;
+    .play.games.battlestar.service.v1.ResetAdIdResult reset_ad_id_result = 77;
+    .play.games.battlestar.service.v1.SetAndroidDisplayRequest set_android_display_request = 78;
+    .play.games.battlestar.service.v1.SuspendVmRequest suspend_vm_request = 79;
+    .play.games.battlestar.service.v1.ResumeVmRequest resume_vm_request = 80;
+    .play.games.battlestar.service.v1.SetMouseInputModeRequest set_mouse_input_mode_request = 81;
+    .play.games.battlestar.service.v1.LaunchOssLicensePageRequest launch_oss_license_page_request = 82;
+    .play.games.battlestar.service.v1.WindowSettingsState window_settings_state = 83;
+    .play.games.battlestar.service.v1.SetAudioStateRequest set_audio_state_request = 84;
+    .play.games.battlestar.service.v1.SetOverlayStateRequest set_overlay_state_request = 85;
+    .play.games.battlestar.service.v1.ForegroundingPermissionRequest foregrounding_permission_request = 86;
+    .play.games.battlestar.service.v1.SetAuthTokenRequest set_auth_token_request = 87;
+    .play.games.battlestar.service.v1.ForegroundingPermissionResult foregrounding_permission_result = 88;
+    .play.games.battlestar.service.v1.SessionInvariantsRequest session_invariants_request = 89;
+    .play.games.battlestar.service.v1.CrashReportRequest crash_report_request = 92;
+    .play.games.battlestar.service.v1.ConfigureHypervisorRequest configure_hypervisor_request = 93;
+    .play.games.battlestar.service.v1.KiwiVmSystemHealthRequest kiwi_vm_system_health_request = 94;
+    .play.games.battlestar.service.v1.KiwiVmSystemHealthReport kiwi_vm_system_health_report = 95;
+    .play.games.battlestar.service.v1.GpuMemoryCheckResult gpu_memory_check_result = 96;
+    .play.games.battlestar.service.v1.CollectMiniBugReportRequest collect_mini_bug_report_request = 99;
+    .play.games.battlestar.service.v1.CancelMiniBugReportCollectionRequest cancel_mini_bug_report_collection_request = 100;
+    .play.games.battlestar.service.v1.MiniBugReportResult mini_bug_report_result = 101;
+    .play.games.battlestar.service.v1.ChangeVolumeControlRequest change_volume_control_request = 102;
+    .play.games.battlestar.service.v1.ChangeAndroidResolutionRequest change_android_resolution_request = 104;
+    .play.games.battlestar.service.v1.ShowAboutBoxRequest show_about_box_request = 105;
+    .play.games.battlestar.service.v1.KiwiVmProcessState kiwi_vm_process_state = 106;
+    .play.games.battlestar.service.v1.LaunchSettingsRequest launch_settings_request = 107;
+    .play.games.battlestar.service.v1.SetTombstoneProtoStateRequest set_tombstone_proto_state_request = 108;
+    .play.games.battlestar.service.v1.InAppPurchaseHintRequest in_app_purchase_hint_request = 109;
+    .play.games.battlestar.service.v1.CompactGuestProcessesMemoryRequest compact_guest_processes_memory_request = 110;
+    .play.games.battlestar.service.v1.StartTraceRequest start_trace_request = 111;
+    .play.games.battlestar.service.v1.StopTraceRequest stop_trace_request = 112;
+    .play.games.battlestar.service.v1.CreateShortcutsRequest create_shortcuts_request = 114;
+    .play.games.battlestar.service.v1.SleepVmRequest sleep_vm_request = 115;
+    .play.games.battlestar.service.v1.SnapshotVmRequest snapshot_vm_request = 116;
+    .play.games.battlestar.service.v1.KillVmRequest kill_vm_request = 117;
+    .play.games.battlestar.service.v1.SnapshotVmResponse snapshot_vm_response = 118;
+    .play.games.battlestar.service.v1.SleepVmResponse sleep_vm_response = 119;
+    .play.games.battlestar.service.v1.PlayProtectScanRequest play_protect_scan_request = 120;
+    .play.games.battlestar.service.v1.PlayProtectScanResult play_protect_scan_result = 121;
+    .play.games.battlestar.service.v1.AllowForegroundWindowRequest allow_foreground_window_request = 122;
+    .play.games.battlestar.service.v1.AndroidNotificationRequest android_notification_request = 123;
+    .play.games.battlestar.service.v1.AddGuestDisplayRequest add_guest_display_request = 124;
+    .play.games.battlestar.service.v1.AddGuestDisplayResponse add_guest_display_response = 125;
+    .play.games.battlestar.service.v1.SetContinuationDeepLinkRequest set_continuation_deep_link_request = 126;
+    .play.games.battlestar.service.v1.AndroidNotificationAction android_notification_action = 127;
+    .play.games.battlestar.service.v1.SyncSessionInvariantsRequest sync_session_invariants_request = 128;
+    .play.games.battlestar.service.v1.AndroidUserState user_state = 129;
+    .play.games.battlestar.service.v1.CreateAndroidUserRequest create_android_user_request = 130;
+    .play.games.battlestar.service.v1.CreateAndroidUserResult create_android_user_result = 131;
+    .play.games.battlestar.service.v1.RemoveAndroidUserRequest remove_android_user_request = 132;
+    .play.games.battlestar.service.v1.RemoveAndroidUserResult remove_android_user_result = 133;
+    .play.games.battlestar.service.v1.MapHwndToDisplayIdRequest map_hwnd_to_display_id_request = 134;
+    .play.games.battlestar.service.v1.MapHwndToDisplayIdResponse map_hwnd_to_display_id_response = 135;
+    .play.games.battlestar.service.v1.RemoveGuestDisplayRequest remove_guest_display_request = 136;
+    .play.games.battlestar.service.v1.RemoveGuestDisplayResponse remove_guest_display_response = 137;
+    .play.games.battlestar.service.v1.UpdateWindowsClipboardRequest update_windows_clipboard_request = 138;
+    .play.games.battlestar.service.v1.UpdateAndroidClipboardRequest update_android_clipboard_request = 139;
+    .play.games.battlestar.service.v1.ChangeNotificationSettingsRequest change_notification_settings_request = 140;
+    .play.games.battlestar.service.v1.UpdateNotificationSettingsRequest update_notification_settings_request = 141;
+    .play.games.battlestar.service.v1.RefreshWindowsNotificationSettingRequest refresh_windows_notification_setting_request = 143;
+    .play.games.battlestar.service.v1.KiwiVmDisplayState kiwi_vm_display_state = 144;
+    .play.games.battlestar.service.v1.KiwiVmAudioStates kiwi_vm_audio_states = 145;
+    .play.games.battlestar.service.v1.SyncGlobalStateRequest sync_global_state_request = 147;
+    .play.games.battlestar.service.v1.GlobalStateRequest global_state_request = 148;
+    .play.games.battlestar.service.v1.SwitchInstanceRequest switch_instance_request = 150;
+    .play.games.battlestar.service.v1.SetGuestVsyncRequest set_guest_vsync_request = 151;
+    .play.games.battlestar.service.v1.ChangeCursorRequest change_cursor_request = 152;
+    .play.games.battlestar.service.v1.GuestTraceRequest guest_trace_request = 153;
+    .play.games.battlestar.service.v1.GuestTraceResult guest_trace_result = 154;
+    .play.games.battlestar.service.v1.UpdateProfileInfoRequest update_profile_info_request = 155;
+    .play.games.battlestar.service.v1.UpdateSidebarStateRequest update_sidebar_state_request = 156;
+    .play.games.battlestar.service.v1.ProcessSidebarUserActionRequest process_sidebar_user_action_request = 157;
+    .play.games.battlestar.service.v1.ShowOverlaySubpageRequest show_overlay_subpage_request = 158;
+    .play.games.battlestar.service.v1.ClearAndroidUserRequest clear_android_user_request = 159;
+    .play.games.battlestar.service.v1.ClearAndroidUserResult clear_android_user_result = 160;
+    .play.games.battlestar.service.v1.SecureEnvState secure_env_state = 162;
+    .play.games.battlestar.service.v1.ToggleSidebarVisibilityRequest toggle_sidebar_visibility_request = 163;
+    .play.games.battlestar.service.v1.LaunchPurchaseRequest launch_purchase_request = 164;
+    .play.games.battlestar.service.v1.UpdateLibraryStateRequest update_library_state_request = 165;
+    .play.games.battlestar.service.v1.ProcessPurchaseCompletionRequest process_purchase_completion_request = 167;
+    .play.games.battlestar.service.v1.GuestUseKiwiMouseRequest guest_use_kiwi_mouse_request = 168;
+    .play.games.battlestar.service.v1.GetInstallLocationInfoRequest get_install_location_info_request = 169;
+    .play.games.battlestar.service.v1.UpdateInstallLocationInfoRequest update_install_location_info_request = 170;
+    .play.games.battlestar.service.v1.SetSecureEnvConfigRequest set_secure_env_config_request = 171;
+    .play.games.battlestar.service.v1.SharpeningFilterRequest sharpening_filter_request = 172;
+    .play.games.battlestar.service.v1.SharedMemoryTraceRequest shared_memory_trace_request = 173;
+    .play.games.battlestar.service.v1.SharedMemoryTraceResponse shared_memory_trace_response = 174;
+    .play.games.battlestar.service.v1.PreparePurchaseRequest prepare_purchase_request = 175;
+    .play.games.battlestar.service.v1.UpdateDeveloperModeRequest update_developer_mode_request = 176;
+    .play.games.battlestar.service.v1.StartEmulatorInstallRequest start_emulator_install_request = 177;
+    .play.games.battlestar.service.v1.SetWindowThemeRequest set_window_theme_request = 178;
+    .play.games.battlestar.service.v1.FilePickerRequest file_picker_request = 179;
+    .play.games.battlestar.service.v1.FilePickerResponse file_picker_response = 180;
+    .play.games.battlestar.service.v1.PrepareFileForAndroidRequest prepare_file_for_android_request = 181;
+    .play.games.battlestar.service.v1.PrepareFileForAndroidResponse prepare_file_for_android_response = 182;
+    .play.games.battlestar.service.v1.PauseInstallRequest pause_install_request = 183;
+    .play.games.battlestar.service.v1.ResumeInstallRequest resume_install_request = 184;
+    .play.games.battlestar.service.v1.UpdateDeveloperModeResponse update_developer_mode_response = 185;
+  }
+  oneof response_body {
+    .play.games.battlestar.service.v1.EmptyResponse empty_response = 5;
+    .play.games.battlestar.service.v1.UnknownMessageResponse unknown_message_response = 25;
+    .play.games.battlestar.service.v1.StopTraceResponse stop_trace_response = 113;
+  }
+  reserved 3;
+  reserved 7;
+  reserved 9;
+  reserved 12 to 15;
+  reserved 18;
+  reserved 20;
+  reserved 22 to 24;
+  reserved 28 to 29;
+  reserved 32;
+  reserved 34 to 37;
+  reserved 41;
+  reserved 44;
+  reserved 47;
+  reserved 49 to 50;
+  reserved 58;
+  reserved 90 to 91;
+  reserved 97 to 98;
+  reserved 103;
+  reserved 149;
+  reserved 161;
+  reserved 166;
+}
+
+message EmptyResponse {
+}
+
+message UnknownMessageResponse {
+}
+
+message LaunchGameRequest {
+  message IntentExtra {
+    string name = 1;
+    string value = 2;
+  }
+  string package_name = 1;
+  bool preserve_if_already_running = 2;
+  string title = 3;
+  string class_name = 6;
+  string action = 7;
+  .play.games.battlestar.service.v1.WindowState.Mode vm_window_mode = 8;
+  .play.games.battlestar.service.v1.AndroidDisplaySettings display_settings = 9;
+  .play.games.battlestar.service.v1.App.MouseInputMode mouse_input_mode = 10;
+  string version_name = 11;
+  int64 version_code = 12;
+  .play.games.battlestar.service.v1.App.AspectRatioLimit aspect_ratio_limit = 13;
+  .play.games.battlestar.service.v1.App.ScreenOrientation screen_orientation = 14;
+  .play.games.battlestar.shared.v1.GameSetting.ResolutionSetting resolution_preference = 15;
+  int32 architecture = 16;
+  .play.games.battlestar.shared.v1.GameSetting.VolumeSetting volume_preference = 17;
+  string window_icon_path = 18;
+  repeated .play.games.battlestar.service.v1.LaunchGameRequest.IntentExtra intent_extra = 19;
+  .play.games.battlestar.service.v1.Platform platform = 21;
+  string notification_key = 22;
+  .play.games.battlestar.service.v1.LaunchGameSource launch_source = 24;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 25;
+  int32 guest_display_id = 26;
+  bool captured_mouse_acceleration = 27;
+  string game_install_referrer = 28;
+  string android_app_library_id = 29;
+  string deep_link_url = 30;
+  .play.games.battlestar.shared.v1.UserProfile user_profile = 31;
+  reserved 4;
+  reserved 5;
+  reserved 20;
+  reserved 23;
+}
+
+message LaunchGamePcsRequest {
+  string package_name = 1;
+  bool preserve_if_already_running = 2;
+  string class_name = 3;
+  string action = 4;
+  repeated .play.games.battlestar.service.v1.IntentExtra intent_extra = 5;
+  .play.games.battlestar.service.v1.AndroidDisplaySettings display_settings = 6;
+  string notification_key = 7;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 8;
+  int32 guest_display_id = 9;
+  int32 pcm_card_index = 10;
+  int32 user_mouse_speed = 11;
+}
+
+message IntentExtra {
+  string name = 1;
+  string value = 2;
+}
+
+message UserExitGameRequest {
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 1;
+  int32 guest_display_id = 3;
+  reserved 2;
+}
+
+message UserExitGameFromVmRequest {
+  int64 host_display_id = 1;
+}
+
+message ExitGameRequest {
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 1;
+  int32 guest_display_id = 2;
+  string package_name = 3;
+}
+
+message InstallGameRequest {
+  enum PackageType {
+    PACKAGE_TYPE_UNKNOWN = 0;
+    PACKAGE_TYPE_ANDROID = 1;
+    PACKAGE_TYPE_PC_LEGACY = 2;
+    PACKAGE_TYPE_PC_DMI = 3;
+    PACKAGE_TYPE_PC_PMI = 4;
+  }
+  string package_name = 1;
+  string account_email = 2;
+  string acquisition_token = 3;
+  bool attempt_free_purchase = 4;
+  bool debug_request = 5;
+  string download_url = 6;
+  .play.games.battlestar.service.v1.Platform platform = 7;
+  string game_install_referrer = 8;
+  .play.games.battlestar.shared.v1.DynastyMetadata dynasty_metadata = 9;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 10;
+  string continuation_reason = 12;
+  string android_app_library_id = 14;
+  string deep_link_url = 15;
+  .play.games.battlestar.shared.v1.VolumeId volume_id = 16;
+  .play.games.battlestar.service.v1.InstallGameRequest.PackageType package_type = 17;
+  int64 wpk_version_code = 18;
+  string wpk_version_name = 19;
+  bool quiet = 20;
+  reserved 11;
+  reserved 13;
+}
+
+message CancelInstallRequest {
+  string package_name = 1;
+  .play.games.battlestar.service.v1.Platform platform = 3;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 4;
+  string android_app_library_id = 5;
+  reserved 2;
+}
+
+message PauseInstallRequest {
+  string package_name = 1;
+  .play.games.battlestar.service.v1.Platform platform = 2;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 3;
+  string android_app_library_id = 4;
+}
+
+message ResumeInstallRequest {
+  string package_name = 1;
+  .play.games.battlestar.service.v1.Platform platform = 2;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 3;
+  string android_app_library_id = 4;
+}
+
+message UpdateSystemTimeRequest {
+}
+
+message SetLocaleRequest {
+  string language = 2;
+  string country = 3;
+  reserved 1;
+}
+
+message SetKeyboardLayoutRequest {
+  string keyboard_layout = 1;
+}
+
+message SyncLocalStateRequest {
+  .play.games.battlestar.client.v1.LocalState local_state = 1;
+}
+
+message UpdateLibraryStateRequest {
+  .play.games.battlestar.client.v1.LibraryState library_state = 1;
+}
+
+message SyncSessionInvariantsRequest {
+  .wireless_android_play_battlestar.SessionInvariants session_invariants = 1;
+}
+
+message SyncGlobalStateRequest {
+  .wireless_android_play_battlestar.GlobalState global_state = 1;
+}
+
+message AddAccountRequest {
+  string email = 1;
+  string auth_code = 2;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 3;
+}
+
+message RemoveAccountRequest {
+  string email = 1;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 2;
+}
+
+message ClearAndroidUserRequest {
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 1;
+  int64 request_id = 2;
+}
+
+message ClearAndroidUserResult {
+  enum Result {
+    RESULT_UNKNOWN = 0;
+    RESULT_FAILED = 1;
+    RESULT_SUCCEEDED = 2;
+  }
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 1;
+  .play.games.battlestar.service.v1.ClearAndroidUserResult.Result result = 2;
+  int64 request_id = 3;
+}
+
+message OpenDetailsPageRequest {
+  string package_name = 1;
+}
+
+message AccountInfo {
+  string account_email = 1;
+  string battlestar_consistency_token = 3;
+  string auth_status = 4;
+  reserved 2;
+}
+
+message UserStateUpdate {
+  string access_token = 1;
+  bool onboarding_required = 2;
+}
+
+message RefreshAccessTokenRequest {
+}
+
+message UninstallGameRequest {
+  string package_name = 1;
+  .play.games.battlestar.service.v1.Platform platform = 3;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 4;
+  string android_app_library_id = 5;
+  reserved 2;
+}
+
+message FstLoginRequest {
+}
+
+message AccountsChangeFailure {
+  enum ChangeType {
+    UNSPECIFIED = 0;
+    ADD = 1;
+    REMOVE = 2;
+  }
+  enum FailureReason {
+    UNKNOWN = 0;
+    NETWORK_ERROR = 1;
+    SERVICE_UNAVAILABLE = 2;
+    INTERNAL_ERROR = 3;
+  }
+  string account_email = 1;
+  .play.games.battlestar.service.v1.AccountsChangeFailure.ChangeType change_type = 2;
+  .play.games.battlestar.service.v1.AccountsChangeFailure.FailureReason failure_reason = 3;
+}
+
+message Locale {
+  string language = 1;
+  string country = 2;
+}
+
+message KeyboardLayout {
+  string layout_name = 1;
+}
+
+message Settings {
+  .play.games.battlestar.service.v1.Locale locale = 1;
+  .play.games.battlestar.service.v1.KeyboardLayout keyboard_layout = 2;
+}
+
+message KeyboardLayoutUpdateFailure {
+  enum FailureReason {
+    UNKNOWN = 0;
+    BAD_REQUEST = 1;
+  }
+  string requested_layout_name = 1;
+  .play.games.battlestar.service.v1.KeyboardLayoutUpdateFailure.FailureReason failure_reason = 2;
+}
+
+message LocaleUpdateFailure {
+  enum FailureReason {
+    UNKNOWN = 0;
+    BAD_REQUEST = 1;
+  }
+  .play.games.battlestar.service.v1.Locale requested_locale = 1;
+  .play.games.battlestar.service.v1.LocaleUpdateFailure.FailureReason failure_reason = 2;
+}
+
+message TaskLaunchFailure {
+  enum FailureReason {
+    UNKNOWN = 0;
+    CANCELED = 1;
+    BAD_REQUEST = 2;
+    FORCE_STOP_ERROR = 3;
+    SET_DISPLAY_ERROR = 4;
+    NO_LAUNCH_INTENT = 5;
+    ACTIVITY_RESOLUTION_ERROR = 6;
+    KIWI_SERVICE_MISSING = 7;
+    KIWI_SERVICE_RPC_FAILURE = 8;
+  }
+  string package_name = 1;
+  .play.games.battlestar.service.v1.TaskLaunchFailure.FailureReason failure_reason = 2;
+}
+
+message AndroidUserState {
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 1;
+  .play.games.battlestar.service.v1.PhoneskyReadinessState phonesky_readiness_state = 2;
+  .play.games.battlestar.service.v1.AndroidApps apps = 3;
+  .play.games.battlestar.service.v1.AndroidTasks tasks = 4;
+  repeated .play.games.battlestar.service.v1.TaskLaunchFailure task_launch_failures = 5;
+  .play.games.battlestar.service.v1.AndroidAccounts android_accounts = 6;
+  repeated .play.games.battlestar.service.v1.AccountsChangeFailure accounts_change_failures = 7;
+  .play.games.battlestar.service.v1.AndroidInstallSessions android_install_sessions = 8;
+  .play.games.battlestar.service.v1.AndroidUninstallSessions android_uninstall_sessions = 9;
+  repeated .play.games.battlestar.service.v1.UserSettingsChangeFailure user_settings_change_failure = 10;
+  bool user_removed = 11;
+  int64 version = 12;
+}
+
+message CreateAndroidUserRequest {
+  int32 user_creation_id = 1;
+}
+
+message CreateAndroidUserResult {
+  enum Result {
+    RESULT_UNKNOWN = 0;
+    RESULT_FAILED = 1;
+    RESULT_SUCCEEDED = 2;
+  }
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 1;
+  int64 user_serial_number = 4;
+  int32 user_creation_id = 2;
+  .play.games.battlestar.service.v1.CreateAndroidUserResult.Result result = 3;
+}
+
+message RemoveAndroidUserRequest {
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 1;
+}
+
+message RemoveAndroidUserResult {
+  enum Result {
+    RESULT_UNKNOWN = 0;
+    RESULT_FAILED = 1;
+    RESULT_SUCCEEDED = 2;
+  }
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 1;
+  .play.games.battlestar.service.v1.RemoveAndroidUserResult.Result result = 2;
+}
+
+message ToggleSidebarVisibilityRequest {
+  int32 guest_display_id = 1;
+}
+
+message DeveloperModeState {
+  bool adb_enabled = 1;
+}
+
+message PlayClientServiceState {
+  enum OverlayVisibility {
+    UNKNOWN = 0;
+    NOT_VISIBLE = 1;
+    VISIBLE = 2;
+  }
+  .play.games.battlestar.service.v1.Settings settings = 8;
+  repeated .play.games.battlestar.service.v1.KeyboardLayoutUpdateFailure keyboard_layout_update_failures = 9;
+  repeated .play.games.battlestar.service.v1.LocaleUpdateFailure locale_update_failures = 10;
+  .play.games.battlestar.service.v1.GuestMode mode = 11;
+  .play.games.battlestar.service.v1.AndroidDisplaySettings android_display_settings = 20;
+  .play.games.battlestar.service.v1.PlayClientServiceState.OverlayVisibility overlay_visibility = 21;
+  .play.games.battlestar.service.v1.MemoryPressureEvent memory_pressure_event = 23;
+  .play.games.battlestar.service.v1.AndroidDisplays android_displays = 25;
+  .play.games.battlestar.service.v1.AudioDevices audio_devices = 26;
+  .play.games.battlestar.service.v1.AndroidUsers android_users = 27;
+  .play.games.battlestar.service.v1.OverlayState overlay_state = 28;
+  optional .play.games.battlestar.service.v1.DeveloperModeState developer_mode_state = 29;
+  reserved 1 to 7;
+  reserved 12 to 19;
+  reserved 22;
+  reserved 24;
+}
+
+message UpdateDeveloperModeRequest {
+  .play.games.battlestar.service.v1.DeveloperModeState developer_mode_state = 1;
+  int64 request_id = 2;
+}
+
+message UpdateDeveloperModeResponse {
+  bool success = 1;
+  int64 request_id = 2;
+}
+
+message AndroidUsers {
+  message AndroidUser {
+    enum RunningState {
+      UNKNOWN = 0;
+      RUNNING = 2;
+      STOPPING = 3;
+      STOPPED = 4;
+      reserved 1;
+    }
+    .play.games.battlestar.shared.v1.AndroidUserId user_id = 1;
+    int64 user_serial_number = 3;
+    .play.games.battlestar.service.v1.AndroidUsers.AndroidUser.RunningState running_state = 2;
+  }
+  repeated .play.games.battlestar.service.v1.AndroidUsers.AndroidUser android_users = 1;
+}
+
+message ChangeVolumeControlRequest {
+  float volume_level = 1;
+  bool is_muted = 2;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 3;
+  int32 guest_display_id = 5;
+  reserved 4;
+}
+
+message DisplaySize {
+  int32 width = 1;
+  int32 height = 2;
+}
+
+message AndroidDisplaySettings {
+  int32 display_density = 1;
+  .play.games.battlestar.service.v1.DisplaySize display_size = 2;
+  repeated .play.games.battlestar.service.v1.DisplaySize available_display_sizes = 3;
+  uint32 vsync_period_ns = 4;
+  int32 fps_cap = 5;
+  repeated int32 available_fps_caps = 6;
+  bool sharpening_enabled = 7;
+}
+
+message AndroidApps {
+  int64 last_updated_timestamp_ms = 1;
+  repeated .play.games.battlestar.service.v1.App installed_apps = 2;
+}
+
+message AndroidTasks {
+  int64 last_updated_timestamp_ms = 1;
+  repeated .play.games.battlestar.service.v1.AndroidTask running_tasks = 2;
+}
+
+message AndroidAccounts {
+  int64 last_updated_timestamp_ms = 1;
+  repeated .play.games.battlestar.service.v1.AccountInfo accounts = 2;
+}
+
+message PciAddress {
+  int32 domain = 1;
+  int32 bus = 2;
+  int32 device = 3;
+  int32 function = 4;
+}
+
+message AudioDevices {
+  int64 last_updated_timestamp_ms = 1;
+  repeated .play.games.battlestar.service.v1.AudioDeviceMetadata audio_devices = 2;
+}
+
+message AudioDeviceMetadata {
+  .play.games.battlestar.service.v1.PciAddress pci_address = 1;
+  int32 pcm_card = 2;
+  .play.games.battlestar.service.v1.AlsaDeviceType card_type = 3;
+}
+
+message AndroidDisplays {
+  int64 last_updated_timestamp_ms = 1;
+  repeated .play.games.battlestar.service.v1.AndroidDisplayMetadata displays = 2;
+}
+
+message AndroidDisplayMetadata {
+  enum OverlayVisibility {
+    OVERLAY_VISIBILITY_UNKNOWN = 0;
+    OVERLAY_VISIBILITY_NOT_VISIBLE = 1;
+    OVERLAY_VISIBILITY_VISIBLE = 2;
+  }
+  int32 android_display_id = 1;
+  .play.games.battlestar.service.v1.AndroidDisplaySettings android_display_settings = 2;
+  .play.games.battlestar.service.v1.AndroidDisplayMetadata.OverlayVisibility overlay_visibility = 3;
+  .play.games.battlestar.service.v1.AndroidTask foreground_task = 4;
+  .play.games.battlestar.service.v1.OverlayState overlay_state = 5;
+  .play.games.battlestar.service.v1.AndroidTask stopped_task = 6;
+}
+
+message OverlayState {
+  enum OverlayVisibility {
+    OVERLAY_VISIBILITY_UNKNOWN = 0;
+    OVERLAY_VISIBILITY_NOT_VISIBLE = 1;
+    OVERLAY_VISIBILITY_VISIBLE = 2;
+  }
+  .play.games.battlestar.service.v1.OverlayState.OverlayVisibility overlay_visibility = 1;
+  bool game_control_hints_enabled = 2;
+  .play.games.battlestar.shared.v1.ButtonState game_control_hints_button_state = 3;
+}
+
+message AndroidInstallSessions {
+  int64 last_updated_timestamp_ms = 1;
+  repeated .play.games.battlestar.service.v1.AndroidInstallSession install_sessions = 2;
+}
+
+message AndroidUninstallSessions {
+  int64 last_updated_timestamp_ms = 1;
+  repeated .play.games.battlestar.service.v1.AndroidUninstallSession uninstall_sessions = 2;
+}
+
+message MemoryPressureEvent {
+  enum TrimLevel {
+    UNKNOWN = 0;
+    MEMORY_COMPLETE = 1;
+    MEMORY_MODERATE = 2;
+    MEMORY_BACKGROUND = 3;
+    MEMORY_UI_HIDDEN = 4;
+    MEMORY_RUNNING_CRITICAL = 5;
+    MEMORY_RUNNING_LOW = 6;
+    MEMORY_RUNNING_MODERATE = 7;
+  }
+  int64 last_updated_timestamp_ms = 1;
+  .play.games.battlestar.service.v1.MemoryPressureEvent.TrimLevel pcs_trim_level = 2;
+}
+
+message UserSettingsChangeFailure {
+  enum UserSetting {
+    ENABLE_AUTO_UPDATE = 0;
+    ENABLE_USAGE_DIAGNOSTICS_REPORTING = 1;
+    ENABLE_BATTLESTAR_AUTO_UPDATE = 2;
+  }
+  enum FailureReason {
+    UNKNOWN_SETTING = 0;
+  }
+  .play.games.battlestar.service.v1.UserSettingsChangeFailure.UserSetting setting = 1;
+  .play.games.battlestar.service.v1.UserSettingsChangeFailure.FailureReason reason = 2;
+}
+
+message App {
+  enum ScreenOrientation {
+    UNSPECIFIED = 0;
+    LANDSCAPE = 1;
+    PORTRAIT = 2;
+    USER = 3;
+    BEHIND = 4;
+    SENSOR = 5;
+    NOSENSOR = 6;
+    SENSOR_LANDSCAPE = 7;
+    SENSOR_PORTRAIT = 8;
+    REVERSE_LANDSCAPE = 9;
+    REVERSE_PORTRAIT = 10;
+    FULL_SENSOR = 11;
+    USER_LANDSCAPE = 12;
+    USER_PORTRAIT = 13;
+    FULL_USER = 14;
+    LOCKED = 15;
+  }
+  enum MouseInputMode {
+    MODE_UNKNOWN = 0;
+    MODE_TOUCHSCREEN = 1;
+    MODE_RELATIVE = 2;
+    MODE_KIWI = 3;
+  }
+  message AspectRatioLimit {
+    float min = 1;
+    float max = 2;
+  }
+  message ConfigChanges {
+    bool display_density = 1;
+    bool screen_size = 2;
+  }
+  string package_name = 1;
+  int64 version_code = 2;
+  string version_name = 3;
+  string title = 4;
+  int64 installed_timestamp_ms = 5;
+  int64 last_launched_timestamp_ms = 6;
+  string application_id = 7;
+  bytes icon = 8;
+  int32 category = 9;
+  bool is_system_app = 10;
+  .play.games.battlestar.service.v1.App.ScreenOrientation default_screen_orientation = 11;
+  .play.games.battlestar.service.v1.App.MouseInputMode mouse_input_mode = 12;
+  .play.games.battlestar.service.v1.App.AspectRatioLimit aspect_ratio_limit = 13;
+  .play.games.battlestar.service.v1.App.ConfigChanges config_changes = 14;
+  string primary_cpu_abi = 15;
+  int64 installation_size_bytes = 16;
+  string installer_package_name = 17;
+}
+
+message AndroidTask {
+  string package_name = 1;
+  bool is_foreground = 2;
+  repeated int32 pids = 3;
+  repeated .play.games.battlestar.service.v1.ProcessInfo process_infos = 4;
+  .play.games.battlestar.service.v1.AppStoppingDetails stopping_details = 5;
+}
+
+message AppStoppingDetails {
+  enum AppExitReason {
+    APP_EXIT_REASON_UNKNOWN = 0;
+    APP_EXIT_REASON_NATIVE_CRASH = 1;
+    APP_EXIT_REASON_CRASH = 2;
+    APP_EXIT_REASON_FREEZE = 3;
+    APP_EXIT_REASON_DEPENDENCY_DIED = 4;
+    APP_EXIT_REASON_SELF = 5;
+    APP_EXIT_REASON_LOW_MEMORY = 6;
+    APP_EXIT_REASON_SIGNAL = 7;
+    APP_EXIT_REASON_USER_REQUESTED = 8;
+  }
+  .play.games.battlestar.service.v1.AppStoppingDetails.AppExitReason reason = 1;
+}
+
+message ProcessInfo {
+  int32 pid = 1;
+  string name = 2;
+}
+
+message AndroidInstallSession {
+  enum InstallQueueStatus {
+    UNKNOWN = 0;
+    DOWNLOAD_PENDING = 1;
+    DOWNLOADING = 2;
+    DOWNLOAD_CANCELLED = 3;
+    DOWNLOAD_ERROR = 4;
+    INSTALLING = 5;
+    INSTALL_ERROR = 6;
+    INSTALLED = 7;
+    UNINSTALLING = 8;
+    UNINSTALLED = 9;
+    UNINSTALL_ERROR = 10;
+    INSTALL_SKIPPED = 11;
+    SCHEDULED = 12;
+    AWAITING_INSTALLATION = 13;
+    POST_DOWNLOADING = 14;
+    CANCELLING = 15;
+  }
+  message Pending {
+  }
+  message Downloading {
+    int32 progress_percentage = 1;
+    int64 finished_bytes = 2;
+    int64 total_bytes = 3;
+  }
+  message Installing {
+  }
+  message Canceling {
+  }
+  message Finished {
+    enum Result {
+      UNKNOWN = 0;
+      FAILED = 1;
+      COMPLETED = 3;
+      FAILED_TRY_AGAIN_LATER = 4;
+      FAILED_PRECONDITION = 5;
+      FAILED_API_DISABLED = 6;
+      FAILED_UNAUTHENTICATED = 7;
+      FAILED_INVALID_ACCOUNT_STATE = 8;
+      FAILED_ACCOUNT_MISMATCH = 9;
+      FAILED_CALLER_VERIFICATION = 10;
+      FAILED_DOCUMENT_UNAVAILABLE = 11;
+      FAILED_UNABLE_TO_PURCHASE = 12;
+      FAILED_ACCOUNT_ERROR = 13;
+      FAILED_CALLING_INSTALL_SERVICE = 14;
+      FAILED_NULL_RESULT_FROM_INSTALL_SERVICE = 15;
+      FAILED_REQUEST_FAILED = 16;
+      FAILED_SCHEDULING = 17;
+      FAILED_FUTURE_EXCEPTION = 18;
+      FAILED_CATCH_ALL_EXCEPTION = 19;
+      FAILED_INVALID_ANDROID_ID = 20;
+      FAILED_INSTALL_SERVICE_AUTH_ISSUE = 25;
+      FAILED_INSTALL_SERVICE_NETWORKING_ISSUE = 21;
+      FAILED_DOCUMENT_RESTRICTED = 22;
+      FAILED_ACQUISITION_DENIED = 23;
+      FAILED_ACQUISITION_TIMEOUT = 24;
+      reserved 2;
+    }
+    int64 timestamp_ms = 1;
+    .play.games.battlestar.service.v1.AndroidInstallSession.Finished.Result result = 2;
+  }
+  string package_name = 1;
+  int64 started_timestamp_ms = 2;
+  int64 download_size_bytes = 3;
+  oneof status {
+    .play.games.battlestar.service.v1.AndroidInstallSession.Pending pending = 4;
+    .play.games.battlestar.service.v1.AndroidInstallSession.Downloading downloading = 5;
+    .play.games.battlestar.service.v1.AndroidInstallSession.Installing installing = 6;
+    .play.games.battlestar.service.v1.AndroidInstallSession.Finished finished = 7;
+    .play.games.battlestar.service.v1.AndroidInstallSession.Canceling canceling = 8;
+  }
+  string installer_package_name = 9;
+  .play.games.battlestar.service.v1.AndroidInstallSession.InstallQueueStatus install_queue_status = 10;
+  optional bool auto_triggered = 11;
+}
+
+message AndroidUninstallSession {
+  message Uninstalling {
+  }
+  message Finished {
+    enum Result {
+      UNKNOWN = 0;
+      COMPLETED = 1;
+      FAILED = 2;
+      FAILED_UNAVAILABLE = 3;
+      FAILED_REFUSED = 4;
+    }
+    int64 timestamp_ms = 1;
+    .play.games.battlestar.service.v1.AndroidUninstallSession.Finished.Result result = 2;
+  }
+  string package_name = 1;
+  oneof status {
+    .play.games.battlestar.service.v1.AndroidUninstallSession.Uninstalling uninstalling = 2;
+    .play.games.battlestar.service.v1.AndroidUninstallSession.Finished finished = 3;
+  }
+}
+
+message PhoneskyReadinessState {
+  enum BlockingReason {
+    UNKNOWN = 0;
+    NO_DEVICE_ID = 1;
+    MISSING_CONSISTENCY_TOKEN = 2;
+  }
+  repeated .play.games.battlestar.service.v1.PhoneskyReadinessState.BlockingReason blocking_reasons = 1;
+  string battlestar_consistency_token = 2;
+  fixed64 device_id = 3;
+}
+
+message CompleteOnboardingRequest {
+}
+
+message RestartClientRequest {
+}
+
+message KiwiVmDisplayState {
+  enum DisplayRatio {
+    DISPLAY_RATIO_UNKNOWN = 0;
+    LANDSCAPE_16_9 = 1;
+    LANDSCAPE_16_10 = 2;
+    LANDSCAPE_3_2 = 3;
+    PORTRAIT_9_16 = 4;
+    LANDSCAPE_21_9 = 5;
+  }
+  message InputState {
+    .play.games.battlestar.service.v1.App.MouseInputMode mouse_input_mode = 1;
+    reserved 2;
+  }
+  message WindowEvent {
+    enum EventCode {
+      UNSPECIFIED = 0;
+      DISPLAY_SETTINGS_CHANGE = 1;
+    }
+    .play.games.battlestar.service.v1.KiwiVmDisplayState.WindowEvent.EventCode event_code = 1;
+    int64 report_timestamp_ms = 2;
+  }
+  int64 host_display_id = 1;
+  .play.games.battlestar.service.v1.KiwiVmDisplayState.DisplayRatio display_ratio = 2;
+  .play.games.battlestar.service.v1.KiwiVmDisplayState.InputState input_state = 3;
+  .play.games.battlestar.service.v1.WindowState window_state = 4;
+  .play.games.battlestar.service.v1.KiwiVmDisplayState.WindowEvent last_window_event = 5;
+  int64 hmonitor = 6;
+  .play.games.battlestar.service.v1.VsyncState vsync_state = 7;
+  .play.games.battlestar.service.v1.SidebarState sidebar_state = 8;
+  optional int64 window_handle = 9;
+}
+
+message AudioSessionState {
+  enum ConnectionState {
+    UNKNOWN = 0;
+    DISCONNECTED = 1;
+    CONNECTED = 3;
+    reserved 2;
+  }
+  int32 process_id = 1;
+  .play.games.battlestar.service.v1.AudioSessionState.ConnectionState session_connection_state = 2;
+  string audio_client_guid = 3;
+  int32 card_index = 4;
+}
+
+message KiwiVmAudioStates {
+  repeated .play.games.battlestar.service.v1.AudioSessionState audio_session_states = 1;
+}
+
+message KiwiVmState {
+  enum DisplayRatio {
+    DISPLAY_RATIO_UNKNOWN = 0;
+    LANDSCAPE_16_9 = 1;
+    LANDSCAPE_16_10 = 2;
+    LANDSCAPE_3_2 = 3;
+    PORTRAIT_9_16 = 4;
+    LANDSCAPE_21_9 = 5;
+  }
+  message InputState {
+    .play.games.battlestar.service.v1.App.MouseInputMode mouse_input_mode = 1;
+    int64 keyboard_layout_id = 2;
+  }
+  message AudioState {
+    bool is_mute = 1;
+  }
+  message GpuDevice {
+    string device_description = 1;
+  }
+  message GuestDisplayDensity {
+    message StaticDpi {
+      int32 resolution = 1;
+      int32 landscape_mode_dpi = 2;
+      int32 portrait_mode_dpi = 3;
+    }
+    repeated .play.games.battlestar.service.v1.KiwiVmState.GuestDisplayDensity.StaticDpi static_dpi = 4;
+    int32 dynamic_dpi = 5;
+    reserved 1;
+    reserved 2;
+    reserved 3;
+  }
+  message WindowEvent {
+    enum EventCode {
+      UNSPECIFIED = 0;
+      DISPLAY_SETTINGS_CHANGE = 1;
+    }
+    .play.games.battlestar.service.v1.KiwiVmState.WindowEvent.EventCode event_code = 1;
+    int64 report_timestamp_ms = 2;
+  }
+  message MemoryState {
+    uint64 vm_memory_size_mb = 1;
+    uint64 report_timestamp_ms = 2;
+    uint64 guest_memory_size_mb = 3;
+  }
+  message MemoryAllocationEvent {
+    enum AllocationResult {
+      UNSPECIFIED = 0;
+      SUCCESS = 1;
+      FAILED = 2;
+    }
+    uint64 requested_vm_memory_size_mb = 1;
+    .play.games.battlestar.service.v1.KiwiVmState.MemoryAllocationEvent.AllocationResult allocation_result = 2;
+    uint64 report_timestamp_ms = 3;
+  }
+  message AudioSessionState {
+    enum ConnectionState {
+      UNKNOWN = 0;
+      DISCONNECTED = 1;
+      MAYBE_CONNECTED = 2;
+      CONNECTED = 3;
+    }
+    int32 process_id = 1;
+    .play.games.battlestar.service.v1.KiwiVmState.AudioSessionState.ConnectionState session_connection_state = 3;
+    reserved 2;
+  }
+  .play.games.battlestar.service.v1.KiwiVmState.DisplayRatio display_ratio = 2;
+  .play.games.battlestar.service.v1.KiwiVmState.InputState input_state = 3;
+  .play.games.battlestar.service.v1.DisplaySize initial_guest_display_size = 4;
+  .play.games.battlestar.service.v1.KiwiVmState.AudioState audio_state = 5;
+  .play.games.battlestar.service.v1.WindowState window_state = 6;
+  .play.games.battlestar.service.v1.KiwiVmState.GpuDevice gpu_device = 7;
+  .play.games.battlestar.service.v1.KiwiVmState.GuestDisplayDensity recommended_guest_display_density = 8;
+  .play.games.battlestar.service.v1.KiwiVmState.WindowEvent last_window_event = 9;
+  .play.games.battlestar.service.v1.KiwiVmState.MemoryState memory_state = 10;
+  .play.games.battlestar.service.v1.KiwiVmState.MemoryAllocationEvent last_memory_allocation_event = 11;
+  .play.games.battlestar.service.v1.KiwiVmState.AudioSessionState audio_session_state = 13;
+  .play.games.battlestar.service.v1.VsyncState vsync_state = 15;
+  .play.games.battlestar.shared.v1.CursorType cursor_type = 16;
+  .play.games.battlestar.service.v1.SidebarState sidebar_state = 17;
+  reserved 1;
+  reserved 12;
+  reserved 14;
+}
+
+message KiwiVmProcessState {
+  enum ProcessType {
+    UNKNOWN_TYPE = 0;
+    BROKER = 1;
+    BLOCK = 2;
+    MAIN = 3;
+    METRICS = 4;
+    NET = 5;
+    SLIRP = 6;
+    GPU = 7;
+    SND = 8;
+    SPU = 9;
+  }
+  enum ProcessState {
+    UNKNOWN_STATE = 0;
+    HEALTHY = 1;
+    DIED = 2;
+    EXITED = 3;
+  }
+  enum ProcessPriority {
+    UNKNOWN_PRIORITY = 0;
+    CRITICAL = 1;
+    NONCRITICAL = 2;
+  }
+  message ProcessInfo {
+    uint64 process_id = 1;
+    .play.games.battlestar.service.v1.KiwiVmProcessState.ProcessType process_type = 2;
+    .play.games.battlestar.service.v1.KiwiVmProcessState.ProcessPriority process_priority = 3;
+    .play.games.battlestar.service.v1.KiwiVmProcessState.ProcessState process_state = 4;
+  }
+  repeated .play.games.battlestar.service.v1.KiwiVmProcessState.ProcessInfo process_info = 1;
+}
+
+message ShutdownRequest {
+  string shutdown_reason = 1;
+}
+
+message ClientNavigateRequest {
+  message SignIn {
+  }
+  message ConfirmAccountSwitch {
+  }
+  message HomePage {
+  }
+  message DeepLink {
+    string url = 1;
+    reserved 2;
+  }
+  message ErrorPage {
+    string error_code = 1;
+  }
+  message SignInOpeningBrowser {
+    string url = 1;
+    bool is_reauth = 2;
+  }
+  message SignInFinishing {
+  }
+  oneof destination {
+    .play.games.battlestar.service.v1.ClientNavigateRequest.SignIn sign_in = 1;
+    .play.games.battlestar.service.v1.ClientNavigateRequest.ConfirmAccountSwitch confirm_account_switch = 2;
+    .play.games.battlestar.service.v1.ClientNavigateRequest.HomePage home_page = 3;
+    .play.games.battlestar.service.v1.ClientNavigateRequest.DeepLink deep_link = 4;
+    .play.games.battlestar.service.v1.ClientNavigateRequest.ErrorPage error_page = 5;
+    .play.games.battlestar.service.v1.ClientNavigateRequest.SignInOpeningBrowser sign_in_opening_browser = 6;
+    .play.games.battlestar.service.v1.ClientNavigateRequest.SignInFinishing sign_in_finishing = 7;
+  }
+}
+
+message GuestNavigateRequest {
+  message PlayStore {
+    string referrer = 1;
+    string referrer_package = 2;
+  }
+  message Browser {
+  }
+  message Email {
+  }
+  oneof destination {
+    .play.games.battlestar.service.v1.GuestNavigateRequest.PlayStore play_store = 1;
+    .play.games.battlestar.service.v1.GuestNavigateRequest.Browser browser = 2;
+    .play.games.battlestar.service.v1.GuestNavigateRequest.Email email = 4;
+  }
+  string url = 3;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 5;
+}
+
+message GuestLogEventsRequest {
+  repeated .play.games.battlestar.service.v1.GuestLogEvent guest_log_events = 1;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 2;
+}
+
+message GuestEventsState {
+  int64 last_guest_crash_timestamp_usec = 1;
+  .play.games.battlestar.service.v1.TombstoneProtoState tombstone_proto_state = 2;
+  int64 last_guest_tombstone_timestamp_usec = 3;
+}
+
+message SetTombstoneProtoStateRequest {
+  .play.games.battlestar.service.v1.TombstoneProtoState tombstone_proto_state = 1;
+  int64 reset_guest_crash_timestamp_usec = 2;
+}
+
+message ShowWindowRequest {
+  string package_name = 1;
+  string app_title = 3;
+  .play.games.battlestar.service.v1.KiwiVmState.DisplayRatio display_ratio = 4;
+  .play.games.battlestar.service.v1.DisplaySize guest_display_size = 5;
+  .play.games.battlestar.service.v1.WindowState.Mode vm_window_mode = 6;
+  string app_session_id = 7;
+  int32 architecture = 8;
+  string window_icon_path = 9;
+  int32 guest_display_id = 10;
+  int64 host_display_id = 11;
+  int32 audio_card_index = 12;
+  int64 hmonitor = 13;
+  .play.games.battlestar.service.v1.SidebarState sidebar_state = 14;
+  .play.games.battlestar.shared.v1.UserProfile user_profile = 15;
+  string version_name = 16;
+  int64 version_code = 17;
+  reserved 2;
+}
+
+message SetWindowThemeRequest {
+  .play.games.battlestar.shared.v1.SystemTheme theme = 1;
+}
+
+message SetWindowModeRequest {
+  .play.games.battlestar.service.v1.WindowState.Mode window_mode = 2;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 3;
+  int32 guest_display_id = 5;
+  reserved 1;
+  reserved 4;
+}
+
+message AddGuestDisplayRequest {
+  .play.games.battlestar.service.v1.AndroidDisplaySettings display_settings = 2;
+  int64 monitor_handle = 3;
+  bool enable_dxgi_flip_model = 4;
+  reserved 1;
+}
+
+message AddGuestDisplayResponse {
+  bool success = 1;
+  int64 hwnd = 2;
+  int64 host_display_id = 3;
+  int32 display_density = 4;
+}
+
+message RemoveGuestDisplayRequest {
+  int32 guest_display_id = 1;
+  int64 host_display_id = 2;
+}
+
+message RemoveGuestDisplayResponse {
+  bool success = 1;
+}
+
+message MapHwndToDisplayIdRequest {
+  int64 hwnd = 1;
+  int32 guest_display_id = 2;
+}
+
+message MapHwndToDisplayIdResponse {
+  bool success = 1;
+}
+
+message HideWindowRequest {
+  int32 guest_display_id = 1;
+  int64 host_display_id = 2;
+  string title = 3;
+  int32 audio_card_index = 4;
+}
+
+message SetVmMemorySizeRequest {
+  uint32 vm_memory_size_mb = 1;
+}
+
+message LaunchFeedbackRequest {
+  string post_game_survey_session_id = 1;
+  string post_game_survey_package_name = 2;
+  string last_launched_dev_package = 3;
+  .play.games.battlestar.shared.v1.FeedbackEntryPoint feedback_entry_point = 4;
+}
+
+message SecurityTrigger {
+}
+
+message WindowState {
+  enum Visibility {
+    UNKNOWN_VISIBILITY = 0;
+    HIDDEN = 1;
+    MINIMIZED = 2;
+    NORMAL = 3;
+  }
+  enum Mode {
+    UNKNOWN_MODE = 0;
+    FULLSCREEN = 1;
+    WINDOWED = 2;
+  }
+  int64 hwnd = 1;
+  .play.games.battlestar.service.v1.WindowState.Visibility visibility = 2;
+  .play.games.battlestar.service.v1.WindowState.Mode mode = 3;
+  optional int64 window_handle = 4;
+}
+
+message DesktopClientState {
+  int64 last_user_activity_timestamp_ms = 1;
+  .play.games.battlestar.service.v1.WindowState window = 2;
+}
+
+message SetGuestModeRequest {
+  .play.games.battlestar.service.v1.GuestMode mode = 1;
+}
+
+message PcsSystemHealthRequest {
+}
+
+message PcsSystemHealthReport {
+  enum Connectivity {
+    UNKNOWN = 0;
+    NONE = 1;
+    IPV4 = 2;
+    IPV6 = 3;
+    DUEL_STACKED = 4;
+  }
+  int64 report_timestamp_ms = 1;
+  .play.games.battlestar.service.v1.PcsSystemHealthReport.Connectivity connectivity = 2;
+  int64 connectivity_timestamp_ms = 3;
+  .play.games.battlestar.service.v1.ConnectivityReportInfo connectivity_report_info = 4;
+}
+
+message PlayProtectScanRequest {
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 1;
+}
+
+message PlayProtectUnsafeAppVerdict {
+  optional bool installed = 1;
+  optional bool enabled = 2;
+  optional bool system = 3;
+  optional int32 threat_classification = 4;
+  optional string localized_threat_description = 5;
+  optional string threat_type = 6;
+  optional bool should_hide_warning = 7;
+  optional string package_name = 8;
+  optional string localized_app_name = 9;
+  optional bool auto_disabled = 10;
+  optional bool play_update_available = 11;
+}
+
+message PlayProtectScanResult {
+  repeated .play.games.battlestar.service.v1.PlayProtectUnsafeAppVerdict verdicts = 1;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 2;
+}
+
+message AndroidNetworkInfo {
+  enum DetailedState {
+    UNKNOWN = 0;
+    IDLE = 1;
+    SCANNING = 2;
+    CONNECTING = 3;
+    AUTHENTICATING = 4;
+    OBTAINING_IPADDR = 5;
+    CONNECTED = 6;
+    SUSPENDED = 7;
+    DISCONNECTING = 8;
+    DISCONNECTED = 9;
+    FAILED = 10;
+    BLOCKED = 11;
+    VERIFYING_POOR_LINK = 12;
+    CAPTIVE_PORTAL_CHECK = 13;
+  }
+  .play.games.battlestar.service.v1.AndroidNetworkInfo.DetailedState detailed_state = 1;
+}
+
+message NetworkLinkInfo {
+  enum Type {
+    UNKNOWN = 0;
+    NONE = 1;
+    IPV4 = 2;
+    IPV6 = 3;
+    DUAL_STACKED = 4;
+  }
+  .play.games.battlestar.service.v1.NetworkLinkInfo.Type type = 1;
+}
+
+message NetworkTransportInfo {
+  enum Type {
+    UNKNOWN = 0;
+    ETHERNET = 1;
+    WIFI = 2;
+  }
+  .play.games.battlestar.service.v1.NetworkTransportInfo.Type type = 1;
+}
+
+message NetworkInfo {
+  .play.games.battlestar.service.v1.NetworkLinkInfo network_link_info = 1;
+  .play.games.battlestar.service.v1.NetworkTransportInfo network_transport_info = 2;
+  .play.games.battlestar.service.v1.AndroidNetworkInfo android_network_info = 3;
+}
+
+message ConnectivityCheck {
+  enum Type {
+    NONE = 0;
+    DNS_RESOLUTION = 1;
+    HTTP_CONNECTION = 2;
+    HTTPS_CONNECTION = 3;
+  }
+  enum Result {
+    UNKNOWN = 0;
+    PASSED = 100;
+    FAILED = -100;
+    FAILED_TIMEOUT = -101;
+  }
+  .play.games.battlestar.service.v1.ConnectivityCheck.Type type = 1;
+  .play.games.battlestar.service.v1.ConnectivityCheck.Result result = 2;
+  int64 completion_timestamp_ms = 3;
+  int32 elapsed_time_ms = 4;
+}
+
+message ConnectivityReport {
+  .play.games.battlestar.service.v1.NetworkInfo network_info = 1;
+  repeated .play.games.battlestar.service.v1.ConnectivityCheck connectivity_check = 2;
+}
+
+message ConnectivityReportInfo {
+  repeated .play.games.battlestar.service.v1.ConnectivityReport connectivity_report = 1;
+  int64 completion_timestamp_ms = 2;
+}
+
+message GpuPerformanceMetricsRequest {
+  int64 host_display_id = 1;
+  repeated int32 durations_sec = 2;
+}
+
+message KiwiVmSystemHealthRequest {
+  repeated .play.games.battlestar.service.v1.GpuPerformanceMetricsRequest gpu_performance_metrics_requests = 1;
+}
+
+message GpuPerformanceMetrics {
+  optional float frames_per_second = 1;
+  optional float weighted_consistency = 2;
+  optional float p99_frame_delay_ms = 3;
+}
+
+message GpuPerformanceMetricsReport {
+  int64 host_display_id = 1;
+  map<int32, .play.games.battlestar.service.v1.GpuPerformanceMetrics> metrics = 2;
+}
+
+message KiwiVmSystemHealthReport {
+  repeated .play.games.battlestar.service.v1.GpuPerformanceMetricsReport gpu_performance_metrics_reports = 1;
+}
+
+message LaunchAdvancedSettingsRequest {
+}
+
+message OpenPostGameSurveyRequest {
+  string package_name = 1;
+  int64 session_duration_seconds = 2;
+  int32 package_architecture = 3;
+  map<string, string> product_metadata = 4;
+}
+
+message UpdateGameRequest {
+  string package_name = 1;
+  string android_app_library_id = 2;
+}
+
+message ConfirmAccountSwitchRequest {
+  bool confirmed = 1;
+}
+
+message ResetPurchaseAuthSettingsRequest {
+  int64 request_id = 1;
+  int32 attempts = 3;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 4;
+  reserved 2;
+}
+
+message ResetPurchaseAuthSettingsResult {
+  bool is_success = 1;
+  int64 request_id = 2;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 3;
+}
+
+message ResetAdIdRequest {
+  int64 request_id = 1;
+  int32 attempts = 2;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 3;
+}
+
+message ResetAdIdResult {
+  bool is_success = 1;
+  int64 request_id = 2;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 3;
+}
+
+message SetAndroidDisplayRequest {
+  .play.games.battlestar.service.v1.AndroidDisplaySettings display_settings = 3;
+  int32 guest_display_id = 5;
+  reserved 1;
+  reserved 2;
+  reserved 4;
+}
+
+message ChangeAndroidResolutionRequest {
+  string package_name = 1;
+  .play.games.battlestar.shared.v1.DisplaySize display_size = 2;
+  int32 guest_display_id = 4;
+  reserved 3;
+}
+
+message SleepVmRequest {
+}
+
+message SleepVmResponse {
+  bool success = 1;
+}
+
+message KillVmRequest {
+}
+
+message SnapshotVmRequest {
+  string snapshot_path = 1;
+}
+
+message SnapshotVmResponse {
+  bool success = 1;
+}
+
+message SuspendVmRequest {
+}
+
+message ResumeVmRequest {
+}
+
+message SetMouseInputModeRequest {
+  .play.games.battlestar.service.v1.App.MouseInputMode mouse_input_mode = 1;
+  bool captured_cursor_acceleration = 2;
+  int32 guest_display_id = 3;
+  int64 host_display_id = 4;
+}
+
+message LaunchOssLicensePageRequest {
+  enum LicensePage {
+    UNKNOWN = 0;
+    GOOGLE_PLAY_STORE = 1;
+    GOOGLE_PLAY_GAMES = 2;
+    GOOGLE_PLAY_SERVICES = 3;
+  }
+  .play.games.battlestar.service.v1.LaunchOssLicensePageRequest.LicensePage license_page = 1;
+}
+
+message WindowSettingsState {
+  .play.games.battlestar.service.v1.WindowState.Mode window_mode = 1;
+  int32 guest_display_id = 3;
+  reserved 2;
+}
+
+message SetAudioStateRequest {
+  bool is_mute = 1;
+  int32 pcm_card_index = 2;
+  bool is_stopping = 3;
+}
+
+message SetOverlayStateRequest {
+  bool is_visible = 1;
+  int32 guest_display_id = 4;
+  optional bool is_fps_setting_enabled = 5;
+  optional bool game_control_hints_enabled = 6;
+  optional .play.games.battlestar.service.v1.SidebarState.SidebarVisibility sidebar_visibility = 7;
+  reserved 2;
+  reserved 3;
+}
+
+message SessionInvariantsRequest {
+  bytes serialized_session_invariants = 1;
+}
+
+message GlobalStateRequest {
+  bytes serialized_global_state = 1;
+}
+
+message ForegroundingPermissionRequest {
+  uint32 process_id = 1;
+}
+
+message ForegroundingPermissionResult {
+  bool succeeded = 1;
+}
+
+message SetAuthTokenRequest {
+  string auth_token = 1;
+}
+
+message CrashReportRequest {
+  enum CrashReportReason {
+    UNKNOWN = 0;
+    ANR = 1;
+    PCS_CONNECTION_FAILED = 2;
+    GFXSTREAM_RENDER_THREAD_HANG = 3;
+    GFXSTREAM_SYNC_THREAD_HANG = 4;
+    GUEST_INTERNET_LOST_BUT_HOST_CONNECTED = 5;
+    GFXSTREAM_OTHER_HANG = 6;
+  }
+  .play.games.battlestar.service.v1.CrashReportRequest.CrashReportReason reason = 1;
+}
+
+message ConfigureHypervisorRequest {
+  string details_page_package_name = 1;
+}
+
+message GpuMemoryCheckResult {
+  message TypeResult {
+    int32 type_index = 1;
+    bool regular = 2;
+    bool standard = 3;
+    bool host = 4;
+    bool reverse = 5;
+  }
+  message DeviceResult {
+    string vk_gpu_name = 1;
+    uint32 vk_api_version = 2;
+    uint32 vk_driver_version = 3;
+    int32 vk_device_type = 4;
+    int32 num_types = 5;
+    repeated .play.games.battlestar.service.v1.GpuMemoryCheckResult.TypeResult type_results = 6;
+  }
+  repeated .play.games.battlestar.service.v1.GpuMemoryCheckResult.DeviceResult device_results = 1;
+}
+
+message CollectMiniBugReportRequest {
+  string id = 1;
+  repeated .play.games.battlestar.service.v1.MiniBugReportSource sources = 2;
+}
+
+message MiniBugReportSource {
+  enum SourceToDump {
+    UNKNOWN = 0;
+    DUMP_SERVICE_SURFACE_FLINGER = 1;
+    DUMP_SERVICE_ACTIVITY = 2;
+    DUMP_SERVICE_CPU_INFO = 3;
+    DUMP_SERVICE_INPUT = 4;
+    DUMP_SERVICE_INPUT_METHOD = 5;
+    DUMP_SERVICE_NOTIFICATION = 6;
+    DUMP_SERVICE_WINDOW = 7;
+    DUMP_SERVICE_MEM_INFO = 8;
+    DUMP_SERVICE_ALARM = 9;
+    DUMP_SERVICE_CACHE_INFO = 10;
+    DUMP_SERVICE_CONNECTIVITY = 11;
+    DUMP_SERVICE_CONN_METRICS = 12;
+    DUMP_SERVICE_DISK_STATS = 13;
+    DUMP_SERVICE_DROPBOX = 14;
+    DUMP_SERVICE_ETHERNET = 15;
+    DUMP_SERVICE_GFX_INFO = 16;
+    DUMP_SERVICE_GRAPHICS_STATS = 17;
+    DUMP_SERVICE_PROC_STATS = 18;
+    DUMP_SERVICE_SETTINGS = 19;
+  }
+  .play.games.battlestar.service.v1.MiniBugReportSource.SourceToDump source_to_dump = 1;
+}
+
+message CancelMiniBugReportCollectionRequest {
+  string id = 1;
+}
+
+message MiniBugReportResult {
+  message Completed {
+    string collected_source_dump = 1;
+  }
+  message Failure {
+    string error_message = 1;
+  }
+  string id = 1;
+  .play.games.battlestar.service.v1.MiniBugReportSource source = 2;
+  oneof status {
+    .play.games.battlestar.service.v1.MiniBugReportResult.Completed completed = 3;
+    .play.games.battlestar.service.v1.MiniBugReportResult.Failure failure = 4;
+  }
+}
+
+message LaunchSettingsRequest {
+  enum Setting {
+    UNSPECIFIED_SETTING = 0;
+    AD_SETTING = 1;
+    PERMISSIONS_SETTING = 2;
+    PERMISSIONS_SETTING_MICROPHONE = 3;
+    GAME_NOTIFICATIONS_SETTING = 4;
+  }
+  .play.games.battlestar.service.v1.LaunchSettingsRequest.Setting setting = 1;
+}
+
+message ShowAboutBoxRequest {
+}
+
+message InAppPurchaseHintRequest {
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 1;
+}
+
+message StartTraceRequest {
+  string trace_config = 1;
+}
+
+message StopTraceRequest {
+  bytes guest_trace_data = 1;
+}
+
+message StopTraceResponse {
+  bytes trace_data = 1;
+  bool has_more = 2;
+}
+
+message GuestTraceRequest {
+}
+
+message GuestTraceResult {
+  bytes trace_data = 1;
+}
+
+message CompactGuestProcessesMemoryRequest {
+  enum Purpose {
+    PURPOSE_UNSPECIFIED = 0;
+    PURPOSE_PREPARE_IDLING = 1;
+    PURPOSE_PREPARE_LAUNCHING_GAME = 2;
+  }
+  .play.games.battlestar.service.v1.CompactGuestProcessesMemoryRequest.Purpose purpose = 1;
+}
+
+message CreateShortcutsRequest {
+  enum ShortcutType {
+    SHORTCUT_TYPE_UNKNOWN = 0;
+    SHORTCUT_TYPE_START_MENU = 1;
+    SHORTCUT_TYPE_DESKTOP = 2;
+  }
+  string package_name = 1;
+  string title = 2;
+  repeated .play.games.battlestar.service.v1.CreateShortcutsRequest.ShortcutType shortcut_type = 3;
+}
+
+message ChangeNotificationSettingsRequest {
+  repeated .play.games.battlestar.client.v1.NotificationSetting changed_notification_settings = 1;
+}
+
+message UpdateNotificationSettingsRequest {
+  optional .play.games.battlestar.client.v1.NotificationSettingsState notification_settings_state = 1;
+  optional bool is_windows_notification_setting_enabled = 2;
+}
+
+message RefreshWindowsNotificationSettingRequest {
+}
+
+message AllowForegroundWindowRequest {
+  fixed64 window_handle = 2;
+  reserved 1;
+}
+
+message AndroidNotificationRequest {
+  repeated .play.games.battlestar.service.v1.AndroidNotification notification = 1;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 2;
+}
+
+message AndroidNotification {
+  enum EventType {
+    UNKNOWN = 0;
+    NOTIFY_NOTIFICATION_POSTED = 1;
+    NOTIFY_NOTIFICATION_REMOVED = 2;
+    NOTIFY_RANKING_UPDATED = 3;
+  }
+  .play.games.battlestar.service.v1.AndroidNotification.EventType event_type = 1;
+  string notification_key = 2;
+  string package_name = 3;
+  int64 timestamp_ms = 4;
+  string title = 5;
+  string text = 6;
+  int64 trial_expiration_time_ms = 7;
+  string target_game_package_name = 8;
+}
+
+message AndroidNotificationAction {
+  string package_name = 1;
+  .play.games.battlestar.service.v1.NotificationResponse notification_response = 2;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 3;
+}
+
+message NotificationResponse {
+  enum ResponseType {
+    UNKNOWN = 0;
+    MUTE = 1;
+    UNMUTE = 2;
+  }
+  .play.games.battlestar.service.v1.NotificationResponse.ResponseType response_type = 1;
+}
+
+message SetContinuationDeepLinkRequest {
+  string continuation_deep_link = 1;
+}
+
+message UpdateWindowsClipboardRequest {
+  .play.games.battlestar.service.v1.MimeType mime_type = 1;
+  bytes clipboard_data = 2;
+}
+
+message UpdateAndroidClipboardRequest {
+  .play.games.battlestar.service.v1.MimeType mime_type = 1;
+  bytes clipboard_data = 2;
+}
+
+message SwitchInstanceRequest {
+  string instance_id = 1;
+}
+
+message VsyncState {
+  uint32 vsync_period_ns = 1;
+}
+
+message SetGuestVsyncRequest {
+  uint32 vsync_period_ns = 1;
+}
+
+message ChangeCursorRequest {
+  .play.games.battlestar.shared.v1.CursorType cursor_type = 1;
+}
+
+message UpdateProfileInfoRequest {
+  string instance_id = 1;
+  string gamer_tag = 2;
+  string avatar_image_url = 3;
+}
+
+message UpdateSidebarStateRequest {
+  int64 host_display_id = 1;
+  .play.games.battlestar.service.v1.SidebarStateUpdate update = 2;
+  int64 timestamp_ms = 3;
+}
+
+message SidebarStateUpdate {
+  oneof update {
+    .play.games.battlestar.shared.v1.GameSetting.VolumeSetting volume_setting = 2;
+    .play.games.battlestar.shared.v1.ToggleButtonState game_control_hints_button_state = 3;
+    .play.games.battlestar.service.v1.SidebarState.SidebarVisibility sidebar_visibility = 4;
+  }
+  reserved 1;
+}
+
+message SidebarState {
+  enum SidebarVisibility {
+    SIDEBAR_VISIBILITY_UNKNOWN = 0;
+    SIDEBAR_VISIBILITY_NOT_VISIBLE = 1;
+    SIDEBAR_VISIBILITY_VISIBLE = 2;
+  }
+  .play.games.battlestar.shared.v1.GameSetting.VolumeSetting volume_setting = 2;
+  .play.games.battlestar.service.v1.SidebarState.SidebarVisibility sidebar_visibility = 3;
+  .play.games.battlestar.shared.v1.ToggleButtonState game_control_hints_button_state = 4;
+  .play.games.battlestar.shared.v1.UserProfile user_profile = 5;
+  reserved 1;
+}
+
+message ProcessSidebarUserActionRequest {
+  int64 host_display_id = 1;
+  .play.games.battlestar.shared.v1.SidebarUserAction action = 2;
+  int64 timestamp_ms = 3;
+}
+
+message ShowOverlaySubpageRequest {
+  int32 guest_display_id = 1;
+  oneof subpage {
+    .play.games.battlestar.shared.v1.ExitGame exit_game = 2;
+    .play.games.battlestar.shared.v1.EditVisualSettings edit_visual_settings = 3;
+    .play.games.battlestar.shared.v1.EditGameControls edit_game_controls = 4;
+  }
+  int64 timestamp_ms = 5;
+}
+
+message SetSecureEnvConfigRequest {
+  optional bytes encryption_key = 1;
+  optional bool enable_secure_env_key = 2;
+}
+
+message SecureEnvState {
+  enum ErrorSource {
+    ERROR_SOURCE_UNKNOWN = 0;
+    ERROR_SOURCE_ENCRYPTION = 1;
+    ERROR_SOURCE_DECRYPTION = 2;
+  }
+  optional int32 win_km_error_code = 1;
+  optional int64 dpapi_last_error_code = 2;
+  optional .play.games.battlestar.service.v1.SecureEnvState.ErrorSource win_km_error_source = 3;
+  optional int32 sek_status_code = 4;
+}
+
+message PointsAcquisitionInformation {
+}
+
+message AndroidEmulatorAcquisitionInformation {
+  string android_device_id = 1;
+}
+
+message PurchaseWindowOptions {
+  int32 source_pid = 1;
+  optional int64 source_window_handle = 2;
+}
+
+message PreparePurchaseRequest {
+  int32 source_pid = 1;
+}
+
+message LaunchPurchaseRequest {
+  string item_id = 1;
+  int32 item_type = 3;
+  string offer_id = 2;
+  .play.games.battlestar.service.v1.PointsAcquisitionInformation points_acquisition_information = 4;
+  optional .play.games.battlestar.service.v1.PurchaseWindowOptions purchase_window_options = 5;
+  .play.games.battlestar.service.v1.AndroidEmulatorAcquisitionInformation android_emulator_acquisition_information = 6;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 7;
+}
+
+message ProcessPurchaseCompletionRequest {
+  enum PurchaseResult {
+    PURCHASE_RESULT_UNKNOWN = 0;
+    PURCHASE_RESULT_SUCCESS = 1;
+    PURCHASE_RESULT_USER_CANCELLED = 2;
+    PURCHASE_RESULT_ITEM_UNAVAILABLE = 3;
+    PURCHASE_RESULT_ITEM_ALREADY_OWNED = 4;
+    PURCHASE_RESULT_NETWORK_ERROR = 5;
+    PURCHASE_RESULT_USER_TOKEN_NOT_FOUND = 6;
+    PURCHASE_RESULT_NO_ACTIVE_APP_SESSION = 7;
+    PURCHASE_RESULT_USER_NOT_AUTHENTICATED = 8;
+    PURCHASE_RESULT_USER_TOKEN_INVALID = 9;
+  }
+  enum PostPurchaseAction {
+    POST_PURCHASE_ACTION_UNSPECIFIED = 0;
+    POST_PURCHASE_ACTION_NONE = 1;
+    POST_PURCHASE_ACTION_TRIGGER_INSTALL_AND_SHORTCUT_CREATION = 2;
+  }
+  string item_id = 1;
+  int32 item_type = 2;
+  .play.games.battlestar.service.v1.ProcessPurchaseCompletionRequest.PurchaseResult purchase_result = 3;
+  .play.games.battlestar.service.v1.ProcessPurchaseCompletionRequest.PostPurchaseAction post_purchase_action = 4;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 5;
+}
+
+message GuestUseKiwiMouseRequest {
+  int32 guest_display_id = 1;
+}
+
+message GetInstallLocationInfoRequest {
+}
+
+message UpdateInstallLocationInfoRequest {
+  message InstallLocationSpaceInfo {
+    optional .play.games.battlestar.shared.v1.VolumeId volume_id = 1;
+    optional int64 total_space_bytes = 2;
+    optional int64 free_space_bytes = 3;
+  }
+  repeated .play.games.battlestar.service.v1.UpdateInstallLocationInfoRequest.InstallLocationSpaceInfo install_location_space_info = 1;
+  optional string error_message = 2;
+}
+
+message SharpeningFilterRequest {
+  int64 host_display_id = 1;
+  bool enabled = 2;
+}
+
+message SharedMemoryTraceRequest {
+  int32 target_process_id = 1;
+}
+
+message SharedMemoryTraceResponse {
+  int64 shm_handle = 1;
+  bytes raw_wsaprotocol_info_struct = 2;
+  string shm_key = 3;
+}
+
+message StartEmulatorInstallRequest {
+  bool user_requesting_relaunch = 1;
+}
+
+message FilePickerRequest {
+  string mime_type = 1;
+  string request_id = 2;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 3;
+  optional string package_name = 4;
+}
+
+message FilePickerSuccessResult {
+  string file_name = 1;
+}
+
+message FilePickerFailureResult {
+  enum ErrorCode {
+    UNSPECIFIED = 0;
+    USER_CANCELLED = 1;
+    ACCESS_DENIED = 2;
+    INVALID_FILE = 3;
+    INTERNAL = 4;
+    UNSUPPORTED_MIME_TYPE = 5;
+  }
+  .play.games.battlestar.service.v1.FilePickerFailureResult.ErrorCode error_code = 1;
+}
+
+message FilePickerResponse {
+  string request_id = 1;
+  oneof result {
+    .play.games.battlestar.service.v1.FilePickerSuccessResult success_result = 2;
+    .play.games.battlestar.service.v1.FilePickerFailureResult failure_result = 3;
+  }
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 4;
+}
+
+message PrepareFileForAndroidRequest {
+  string request_id = 1;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 2;
+}
+
+message PrepareFileForAndroidResponse {
+  string request_id = 1;
+  bool success = 2;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 3;
+}

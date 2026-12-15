@@ -1,0 +1,14 @@
+# Root types for tools/extract_protos.py: one fully qualified name per line.
+# Everything they reference is extracted too. If a name is defined in more than one file,
+# pick one with name@path/to/file.proto. Rerun the tool after editing this list.
+
+# The store's battlestar-client-context header
+play.games.battlestar.client.v1.BattlestarClientContext
+hpe.shared.v1.PerformanceCharacteristics
+
+# The store bridge
+play.games.battlestar.client.v1.DesktopRequest
+play.games.battlestar.client.v1.WebRequest
+
+# PCS requests
+play.games.battlestar.service.v1.Datagram

@@ -1,0 +1,1683 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto2";
+package wireless_android_play_battlestar;
+
+import "recess/proto/defs/dist_proc/aggregation/proto/aggregator.proto";
+
+enum LoggedInstallVariant {
+  LOGGED_INSTALL_VARIANT_UNSPECIFIED = 0;
+  LOGGED_INSTALL_VARIANT_FULL = 1;
+  LOGGED_INSTALL_VARIANT_NO_EMULATOR = 2;
+}
+
+enum ReleaseChannel {
+  RELEASE_CHANNEL_UNKNOWN = 0;
+  RELEASE_CHANNEL_PROD = 1;
+  RELEASE_CHANNEL_BETA = 2;
+  RELEASE_CHANNEL_DOGFOOD = 3;
+  RELEASE_CHANNEL_DOGFOOD_CANARY = 4;
+  RELEASE_CHANNEL_FISHFOOD = 5;
+  RELEASE_CHANNEL_NIGHTLY = 6;
+  RELEASE_CHANNEL_CROWDFOOD_WEEKLY = 7;
+  RELEASE_CHANNEL_CROWDFOOD_NIGHTLY = 8;
+  RELEASE_CHANNEL_LOCAL = 9;
+  RELEASE_CHANNEL_DEV = 10;
+  RELEASE_CHANNEL_INTERNAL_DAILY = 11;
+  RELEASE_CHANNEL_INTERNAL_WEEKLY = 12;
+  RELEASE_CHANNEL_INTERNAL_CANDIDATE = 13;
+  RELEASE_CHANNEL_INTERNAL_PROD_MIRROR = 14;
+  RELEASE_CHANNEL_DEV_DOGFOOD = 15;
+  RELEASE_CHANNEL_DEV_DOGFOOD_CANARY = 16;
+  RELEASE_CHANNEL_INTERNAL_EXPERIMENTAL = 17;
+  RELEASE_CHANNEL_DEV_UNKNOWN = 18;
+  RELEASE_CHANNEL_DEV_LOCAL = 19;
+  RELEASE_CHANNEL_DEV_INTERNAL_DAILY = 20;
+  RELEASE_CHANNEL_DEV_INTERNAL_WEEKLY = 21;
+  RELEASE_CHANNEL_DEV_INTERNAL_PROD_MIRROR = 22;
+  RELEASE_CHANNEL_DEV_INTERNAL_CANDIDATE = 23;
+  RELEASE_CHANNEL_TESTING_PROD = 24;
+  RELEASE_CHANNEL_TESTING_INTERNAL = 25;
+  RELEASE_CHANNEL_TESTING_DEV = 26;
+  RELEASE_CHANNEL_TEAMFOOD = 27;
+  RELEASE_CHANNEL_EARLY_ACCESS = 28;
+}
+
+enum GraphicsDriverCurrentness {
+  GRAPHICS_DRIVER_CURRENTNESS_UNKNOWN = 0;
+  GRAPHICS_DRIVER_CURRENTNESS_ANCIENT = 1;
+  GRAPHICS_DRIVER_CURRENTNESS_OUTDATED = 2;
+  GRAPHICS_DRIVER_CURRENTNESS_OLDER_THAN_OS = 3;
+  GRAPHICS_DRIVER_CURRENTNESS_CURRENT = 4;
+}
+
+enum GuestFilesystemType {
+  FS_TYPE_UNKNOWN = 0;
+  FS_TYPE_F2FS = 1;
+  FS_TYPE_EXT4 = 2;
+}
+
+enum DiskInterfaceType {
+  UNKNOWN = 0;
+  SCSI = 1;
+  HDC = 2;
+  IDE = 3;
+  USB = 4;
+  TYPE_1394 = 5;
+  ATAPI = 6;
+  ATA = 7;
+  SSA = 8;
+  FIBRE_CHANNEL = 9;
+  RAID = 10;
+  ISCSI = 11;
+  SAS = 12;
+  SATA = 13;
+  SD = 14;
+  MMC = 15;
+  FILE_BACKED_VIRTUAL = 16;
+  STORAGE_SPACES = 17;
+  NVME = 18;
+}
+
+enum DiskMediaType {
+  DISK_MEDIA_UNKNOWN = 0;
+  DISK_MEDIA_HDD = 1;
+  DISK_MEDIA_SSD = 2;
+  DISK_MEDIA_SCM = 3;
+}
+
+enum GraphicsApiType {
+  API_UNKNOWN = 0;
+  API_HOST_ANGLE_D3D = 1;
+  API_GUEST_ANGLE_VK = 2;
+  API_NEXUS = 3;
+}
+
+enum AcquisitionSource {
+  ACQUISITION_SOURCE_UNKNOWN = 0;
+  ACQUISITION_SOURCE_WEBSKY_DETAILS_PAGE = 1;
+  ACQUISITION_SOURCE_MICROSITE = 2;
+  ACQUISITION_SOURCE_PREINSTALL = 3;
+  ACQUISITION_SOURCE_WEBSKY_SEARCH_PAGE = 4;
+  ACQUISITION_SOURCE_WEBSKY_HOME_PAGE = 5;
+  ACQUISITION_SOURCE_WEBSKY_OTHER = 6;
+  ACQUISITION_SOURCE_WEBSKY_PC_DETAILS_PAGE = 7;
+  ACQUISITION_SOURCE_WEBSKY_CAMPAIGN_DETAILS_PAGE = 8;
+  ACQUISITION_SOURCE_HARDWARE_COMPONENT_INSTALL = 9;
+  ACQUISITION_SOURCE_UGP_MICROSITE = 10;
+  ACQUISITION_SOURCE_UGP_MICROSITE_V2 = 11;
+}
+
+enum AndroidAbi {
+  UNKNOWN_ANDROID_ABI = 0;
+  ARM64_V8A = 1;
+  ARMEABI_V7A = 2;
+  X86_64 = 3;
+  X86 = 4;
+}
+
+enum GamePlatform {
+  GAME_PLATFORM_UNKNOWN = 0;
+  GAME_PLATFORM_ANDROID = 1;
+  GAME_PLATFORM_PC_DYNASTY = 2;
+  GAME_PLATFORM_PC_PMI = 3;
+}
+
+enum DynastyGameInstallationFlow {
+  DYNASTY_GAME_INSTALLATION_FLOW_UNSPECIFIED = 0;
+  DYNASTY_GAME_INSTALLATION_FLOW_LEGACY = 1;
+  DYNASTY_GAME_INSTALLATION_FLOW_DEVELOPER_INSTALLED = 2;
+}
+
+enum MachineTier {
+  MACHINE_TIER_UNKNOWN = 0;
+  MACHINE_TIER_UNSUPPORTED = 1;
+  MACHINE_TIER_SILVER = 2;
+  MACHINE_TIER_GOLD = 3;
+  MACHINE_TIER_DIAMOND = 4;
+}
+
+enum HypervisorRiskLevel {
+  HYPERVISOR_RISK_LEVEL_UNKNOWN = 0;
+  HYPERVISOR_RISK_LEVEL_KNOWN_GOOD = 1;
+  HYPERVISOR_RISK_LEVEL_KNOWN_BAD = 2;
+  HYPERVISOR_RISK_LEVEL_RISKY = 3;
+}
+
+enum HypervisorRiskReason {
+  HYPERVISOR_RISK_REASON_UNKNOWN = 0;
+  HYPERVISOR_RISK_REASON_AMD_UMA_FRAME_BUFFER_SIZE_TOO_SMALL = 1;
+  HYPERVISOR_RISK_REASON_WINDOWS_ENHANCED_BIOMETRIC_SECURITY = 2;
+}
+
+enum CompatibilityMinRequirement {
+  COMPATIBILITY_MIN_REQUIREMENT_UNKNOWN = 0;
+  COMPATIBILITY_MIN_REQUIREMENT_OS_VERSION_TOO_LOW = 1;
+  COMPATIBILITY_MIN_REQUIREMENT_NOT_ENOUGH_PHYSICAL_CORES = 2;
+  COMPATIBILITY_MIN_REQUIREMENT_NOT_ENOUGH_LOGICAL_CORES = 3;
+  COMPATIBILITY_MIN_REQUIREMENT_CPU_GENERATION_NOT_SUPPORTED = 4;
+  COMPATIBILITY_MIN_REQUIREMENT_AMD_NOT_SUPPORTED_YET = 5;
+  COMPATIBILITY_MIN_REQUIREMENT_NOT_ENOUGH_RAM = 6;
+  COMPATIBILITY_MIN_REQUIREMENT_GPU_TIER_BELOW_REQUIRED = 7;
+  COMPATIBILITY_MIN_REQUIREMENT_SLOWEST_DRIVE_TYPE_IS_HDD = 8;
+  COMPATIBILITY_MIN_REQUIREMENT_NOT_ENOUGH_DRIVE_SPACE = 9;
+  COMPATIBILITY_MIN_REQUIREMENT_HARDWARE_VIRTUALIZATION_DISABLED = 10;
+  COMPATIBILITY_MIN_REQUIREMENT_HYPER_V_DISABLED_AND_KNOWN_BAD = 11;
+  COMPATIBILITY_MIN_REQUIREMENT_HYPER_V_DISABLED_AND_RISKY = 12;
+  COMPATIBILITY_MIN_REQUIREMENT_USER_NOT_ADMINISTRATOR = 13;
+  COMPATIBILITY_MIN_REQUIREMENT_OUT_OF_DATE_DRIVER_VERSION = 14;
+  COMPATIBILITY_MIN_REQUIREMENT_DISPLAY_NOT_FOUND = 15;
+}
+
+enum EmulatorExitMethod {
+  EMULATOR_EXIT_METHOD_UNKNOWN = 0;
+  EMULATOR_EXIT_METHOD_SHUTDOWN_BY_PCS = 1;
+  EMULATOR_EXIT_METHOD_SHUTDOWN_BY_ACPI = 2;
+  EMULATOR_EXIT_METHOD_SNAPSHOT_TAKEN_AND_KILLED = 3;
+  EMULATOR_EXIT_METHOD_KILLED_BY_SIGNAL = 4;
+  EMULATOR_EXIT_METHOD_KILLED_BY_JOB_OBJECT = 5;
+}
+
+enum EmulatorProcessType {
+  PROCESS_TYPE_UNKNOWN = 0;
+  PROCESS_TYPE_MAIN = 1;
+  PROCESS_TYPE_BLOCK = 2;
+  PROCESS_TYPE_METRICS = 3;
+  PROCESS_TYPE_NET = 4;
+  PROCESS_TYPE_SLIRP = 5;
+  PROCESS_TYPE_GPU = 6;
+  PROCESS_TYPE_SOUND = 7;
+  PROCESS_TYPE_BROKER = 8;
+  PROCESS_TYPE_SPU = 9;
+}
+
+enum InternetConnectivityState {
+  INTERNET_CONNECTIVITY_UNKNOWN = 0;
+  INTERNET_CONNECTIVITY_NONE = 1;
+  INTERNET_CONNECTIVITY_IPV4 = 2;
+  INTERNET_CONNECTIVITY_IPV6 = 3;
+  INTERNET_CONNECTIVITY_DUAL_STACKED = 4;
+}
+
+enum TextureFormat {
+  TEXTURE_FORMAT_UNKNOWN = 0;
+  TEXTURE_FORMAT_UNCOMPRESSED = 1;
+  TEXTURE_FORMAT_BC1 = 2;
+  TEXTURE_FORMAT_BC2 = 3;
+  TEXTURE_FORMAT_BC3 = 4;
+  TEXTURE_FORMAT_BC4 = 5;
+  TEXTURE_FORMAT_BC5 = 6;
+  TEXTURE_FORMAT_BC6H = 7;
+  TEXTURE_FORMAT_BC7 = 8;
+  TEXTURE_FORMAT_ETC2 = 9;
+  TEXTURE_FORMAT_EAC = 10;
+  TEXTURE_FORMAT_ASTC = 11;
+  TEXTURE_FORMAT_PVRTC1 = 12;
+  TEXTURE_FORMAT_PVRTC2 = 13;
+}
+
+enum TextureSizeBucket {
+  TEXTURE_SIZE_BUCKET_UNKNOWN = 0;
+  TEXTURE_SIZE_BUCKET_SMALL = 1;
+  TEXTURE_SIZE_BUCKET_MEDIUM = 2;
+  TEXTURE_SIZE_BUCKET_LARGE = 3;
+}
+
+enum TextureBlockSizeBucket {
+  TEXTURE_BLOCK_SIZE_BUCKET_UNKNOWN = 0;
+  TEXTURE_BLOCK_SIZE_BUCKET_SMALL = 1;
+  TEXTURE_BLOCK_SIZE_BUCKET_MEDIUM = 2;
+  TEXTURE_BLOCK_SIZE_BUCKET_LARGE = 3;
+}
+
+enum ToastNotificationCategory {
+  TOAST_NOTIFICATION_CATEGORY_UNKNOWN = 0;
+  TOAST_NOTIFICATION_CATEGORY_REQUIRED = 1;
+  TOAST_NOTIFICATION_CATEGORY_PROMOTIONS = 2;
+  TOAST_NOTIFICATION_CATEGORY_UPDATES_AND_NEWS = 3;
+  TOAST_NOTIFICATION_CATEGORY_USER_ACTIONS = 4;
+  TOAST_NOTIFICATION_CATEGORY_THIRD_PARTY_GAME = 5;
+}
+
+enum BattlestarInstallerFolderType {
+  BATTLESTAR_INSTALLER_FOLDER_TYPE_UNKNOWN = 0;
+  BATTLESTAR_INSTALLER_FOLDER_TYPE_DEFAULT = 1;
+  BATTLESTAR_INSTALLER_FOLDER_TYPE_CUSTOMIZED = 2;
+  BATTLESTAR_INSTALLER_FOLDER_TYPE_INHERITED = 3;
+  BATTLESTAR_INSTALLER_FOLDER_TYPE_CUSTOMIZED_V2 = 4;
+}
+
+enum BattlestarInstallerWindowClosedStage {
+  BATTLESTAR_INSTALLER_WINDOW_CLOSED_STAGE_UNKNOWN = 0;
+  BATTLESTAR_INSTALLER_WINDOW_CLOSED_STAGE_BEFORE_INSTALL = 1;
+  BATTLESTAR_INSTALLER_WINDOW_CLOSED_STAGE_DURING_INSTALL = 2;
+  BATTLESTAR_INSTALLER_WINDOW_CLOSED_STAGE_AFTER_INSTALL = 3;
+}
+
+enum WindowMode {
+  WINDOW_MODE_UNKNOWN = 0;
+  WINDOW_MODE_FULLSCREEN = 1;
+  WINDOW_MODE_WINDOWED = 2;
+}
+
+enum LaunchGameSource {
+  LAUNCH_GAME_SOURCE_UNKNOWN = 0;
+  LAUNCH_GAME_SOURCE_CLIENT = 1;
+  LAUNCH_GAME_SOURCE_CLIENT_SETTINGS_REQUEST = 4;
+  LAUNCH_GAME_SOURCE_CLIENT_ADVANCED_SETTINGS_REQUEST = 5;
+  LAUNCH_GAME_SOURCE_CLIENT_OSS_LICENSE_PAGE_REQUEST = 6;
+  LAUNCH_GAME_SOURCE_TRAY_ICON = 7;
+  LAUNCH_GAME_SOURCE_DOWNLOAD_COMPLETE_NOTIFICATION = 8;
+  LAUNCH_GAME_SOURCE_ANDROID_NOTIFICATION = 9;
+  LAUNCH_GAME_SOURCE_CHANGE_RESOLUTION = 10;
+  LAUNCH_GAME_SOURCE_REVERT_RESOLUTION = 11;
+  LAUNCH_GAME_SOURCE_BSS_TAC = 12;
+  LAUNCH_GAME_SOURCE_SHORTCUT_GENERIC = 13;
+  LAUNCH_GAME_SOURCE_SHORTCUT_START_MENU = 14;
+  LAUNCH_GAME_SOURCE_SHORTCUT_DESKTOP = 15;
+  LAUNCH_GAME_SOURCE_SHORTCUT_GDS = 16;
+  reserved 2;
+  reserved 3;
+}
+
+enum OnboardingMethod {
+  ONBOARDING_METHOD_UNKNOWN = 0;
+  ONBOARDING_METHOD_LEGACY = 1;
+  ONBOARDING_METHOD_FTUEV3 = 2;
+  ONBOARDING_METHOD_FTUEV3_REVISION_1 = 3;
+}
+
+enum HypervisorType {
+  HYPERVISOR_TYPE_UNKNOWN = 0;
+  HYPERVISOR_TYPE_NONE = 1;
+  HYPERVISOR_TYPE_WHPX = 2;
+  HYPERVISOR_TYPE_GHAXM = 3;
+}
+
+enum BiosV12nStatus {
+  BIOS_V12N_STATUS_UNKNOWN = 0;
+  BIOS_V12N_STATUS_SUCCESS = 1;
+  BIOS_V12N_STATUS_SET_FAILED = 2;
+  BIOS_V12N_STATUS_FAILED_AFTER_REBOOT = 3;
+  BIOS_V12N_STATUS_SET_SUCCEEDED = 4;
+  BIOS_V12N_STATUS_SET_FAILED_WMI_FETCH_FAILED = 5;
+  BIOS_V12N_STATUS_SET_FAILED_UNSUPPORTED_OEM = 6;
+  BIOS_V12N_STATUS_SET_FAILED_GET_DB_FAILED = 7;
+  BIOS_V12N_STATUS_SET_FAILED_UNSUPPORTED_DEVICE = 8;
+  BIOS_V12N_STATUS_SET_FAILED_WMI_THREAD_FAILED = 9;
+  BIOS_V12N_STATUS_SET_FAILED_ACQUIRE_PRIVILEGE_FAILED = 10;
+  BIOS_V12N_STATUS_SET_FAILED_GET_FIRMWARE_TYPE_FAILED = 11;
+  BIOS_V12N_STATUS_SET_FAILED_NOT_UEFI_FIRMWARE = 12;
+  BIOS_V12N_STATUS_SET_FAILED_NV_DATA_READ_FAILED = 13;
+  BIOS_V12N_STATUS_SET_FAILED_NV_DATA_LOCKED = 14;
+  BIOS_V12N_STATUS_SET_FAILED_V12N_READ_FAILED = 15;
+  BIOS_V12N_STATUS_SET_FAILED_V12N_WRITE_FAILED = 16;
+  BIOS_V12N_STATUS_INSTALL_HYPERVISOR_FAILED = 17;
+}
+
+enum GhaxmIncompatibilityReason {
+  GHAXM_INCOMPATIBILITY_REASON_UNKNOWN = 0;
+  GHAXM_INCOMPATIBILITY_REASON_NONE = 1;
+  GHAXM_INCOMPATIBILITY_REASON_FAILED_CONFIGURE_VCPU = 2;
+  GHAXM_INCOMPATIBILITY_REASON_NOT_OFFERED = 3;
+  GHAXM_INCOMPATIBILITY_REASON_NO_VIRTUALIZATION = 4;
+  GHAXM_INCOMPATIBILITY_REASON_DRIVER_MISSING = 5;
+  GHAXM_INCOMPATIBILITY_REASON_CPU_AMD = 6;
+  GHAXM_INCOMPATIBILITY_REASON_DOUBLE_FAULT = 7;
+  GHAXM_INCOMPATIBILITY_REASON_INCOMPATIBLE_SOFTWARE = 8;
+  GHAXM_INCOMPATIBILITY_REASON_LOW_MEMORY = 9;
+  GHAXM_INCOMPATIBILITY_REASON_INCOMPATIBLE_PROCESSOR_FAMILY = 10;
+}
+
+enum ShortcutLocation {
+  SHORTCUT_LOCATION_UNKNOWN = 0;
+  SHORTCUT_LOCATION_START_MENU = 1;
+  SHORTCUT_LOCATION_DESKTOP = 2;
+}
+
+enum ProblematicPackageDialogOutcome {
+  PACKAGE_DIALOG_OUTCOME_UNKNOWN = 0;
+  PACKAGE_DIALOG_OUTCOME_UNINSTALL = 1;
+  PACKAGE_DIALOG_OUTCOME_IGNORE = 2;
+  PACKAGE_DIALOG_OUTCOME_CANCEL = 3;
+}
+
+enum SystemComponentType {
+  COMPONENT_TYPE_UNKNOWN = 0;
+  COMPONENT_TYPE_EMULATOR = 1;
+}
+
+enum PpmCommandType {
+  PPM_COMMAND_TYPE_UNKNOWN = 0;
+  PPM_COMMAND_TYPE_DOWNLOAD = 1;
+  PPM_COMMAND_TYPE_INSTALL = 2;
+  PPM_COMMAND_TYPE_FINALIZE = 3;
+  PPM_COMMAND_TYPE_UNINSTALL = 4;
+  PPM_COMMAND_TYPE_CLEANUP = 5;
+}
+
+enum PpmDownloadMode {
+  PPM_DOWNLOAD_MODE_UNKNOWN = 0;
+  PPM_DOWNLOAD_MODE_NEW = 1;
+  PPM_DOWNLOAD_MODE_DOWNLOAD_RESUMED = 2;
+  PPM_DOWNLOAD_MODE_DECOMPRESSION_RESUMED = 3;
+}
+
+enum ReasonForFullDownloadAttempt {
+  REASON_FOR_FULL_DOWNLOAD_ATTEMPT_UNKNOWN = 0;
+  REASON_FOR_FULL_DOWNLOAD_ATTEMPT_PATCH_NOT_AVAILABLE = 1;
+  REASON_FOR_FULL_DOWNLOAD_ATTEMPT_PATCH_RETRIABLE_FAILURE_LIMIT_REACHED = 2;
+  REASON_FOR_FULL_DOWNLOAD_ATTEMPT_PATCH_NON_RETRIABLE_FAILURE = 3;
+  REASON_FOR_FULL_DOWNLOAD_ATTEMPT_PATCH_INSTALL_FAILURE = 4;
+  REASON_FOR_FULL_DOWNLOAD_ATTEMPT_FULL_DOWNLOAD_RESUMED = 5;
+}
+
+enum StartupPathFlagState {
+  STARTUP_PATH_FLAG_STATE_UNKNOWN = 0;
+  STARTUP_PATH_FLAG_STATE_TENTATIVE = 1;
+  STARTUP_PATH_FLAG_STATE_ATTEMPTED = 2;
+  STARTUP_PATH_FLAG_STATE_COMMITTED = 3;
+  STARTUP_PATH_FLAG_STATE_FAILED = 4;
+  STARTUP_PATH_FLAG_STATE_DEFERRED = 5;
+  STARTUP_PATH_FLAG_STATE_SUSPENDED = 6;
+}
+
+message SessionInvariants {
+  optional string battlestar_windows_id = 16;
+  optional .wireless_android_play_battlestar.OSInvariants os = 1;
+  optional .wireless_android_play_battlestar.ReleaseInvariants release = 2;
+  optional .wireless_android_play_battlestar.CPUInvariants cpu = 3;
+  optional .wireless_android_play_battlestar.GPUInvariants gpu = 4;
+  optional .wireless_android_play_battlestar.DiskInvariants disk = 5;
+  optional .wireless_android_play_battlestar.MemoryInvariants memory = 6;
+  optional .wireless_android_play_battlestar.LocaleInvariants locale = 7;
+  optional .wireless_android_play_battlestar.HypervisorInvariants hypervisor = 8;
+  optional .wireless_android_play_battlestar.GraphicsInvariants graphics = 9;
+  optional .wireless_android_play_battlestar.MotherboardInvariants motherboard = 10;
+  optional .wireless_android_play_battlestar.MachineTier machine_tier = 11;
+  optional .wireless_android_play_battlestar.AntiTamperInvariants anti_tamper = 12;
+  optional .wireless_android_play_battlestar.StaticFlagsInvariants static_flags = 13;
+  optional .wireless_android_play_battlestar.AcquisitionInvariants acquisition = 14;
+  optional .wireless_android_play_battlestar.SystemCompatibilityInvariants system_compatibility = 15;
+  optional .wireless_android_play_battlestar.PhenotypeInvariants phenotype = 17;
+  optional .wireless_android_play_battlestar.ConfigurationInvariants configuration = 18;
+  optional .wireless_android_play_battlestar.UserClientSessionState user_client_session_state = 19;
+  optional .wireless_android_play_battlestar.LoggedInstallVariant install_variant = 20;
+}
+
+message GlobalState {
+  optional .wireless_android_play_battlestar.LiveGamesState live_games_state = 1;
+  optional .wireless_android_play_battlestar.VmSnapshotState vm_snapshot_state = 2;
+  optional int32 emulator_refresh_rate = 3;
+  optional int32 onboarded_accounts = 4;
+  optional .wireless_android_play_battlestar.LoggedInstallVariant updated_install_variant = 5;
+}
+
+message LiveGamesState {
+  repeated .wireless_android_play_battlestar.LiveGame live_games = 1;
+  optional bool is_multi_window_enabled = 2;
+}
+
+message LiveGame {
+  optional string game_session_id = 1;
+  optional string package_name = 2;
+  optional int32 maximum_fps_setting = 3;
+  optional int32 android_user_id = 4;
+}
+
+message VmSnapshotState {
+  enum SnapshotStatus {
+    SNAPSHOT_STATUS_UNKNOWN = 0;
+    SNAPSHOT_STATUS_RESTORED = 1;
+    SNAPSHOT_STATUS_NORMAL_BOOT = 2;
+  }
+  optional .wireless_android_play_battlestar.VmSnapshotState.SnapshotStatus status = 1;
+}
+
+message OSInvariants {
+  optional string os_version = 1;
+  optional string os_build = 2;
+}
+
+message ReleaseInvariants {
+  optional string app_version = 1;
+  optional .wireless_android_play_battlestar.ReleaseChannel release_channel = 2;
+}
+
+message CPUInvariants {
+  optional int32 num_cores = 1;
+  optional int32 num_logical_processors = 2;
+  optional int32 thread_count = 3;
+  optional string cpu_manufacturer = 4;
+  optional string cpu_version = 5;
+  optional int32 initial_clock_speed_mhz = 6;
+  optional int32 max_clock_speed_mhz = 7;
+}
+
+message GPUInvariants {
+  optional string gpu_name = 1;
+  optional int64 gpu_adapter_ram_bytes = 2;
+  optional string gpu_driver_version = 3;
+  optional int64 gpu_adapter_vram_bytes = 4;
+  optional string gpu_manufacturer = 5;
+  optional .wireless_android_play_battlestar.GraphicsDriverCurrentness gpu_driver_currentness = 6;
+}
+
+message DiskInvariants {
+  optional .wireless_android_play_battlestar.DiskInterfaceType interface_type = 1;
+  optional int64 disk_size_bytes = 2;
+  optional .wireless_android_play_battlestar.DiskMediaType media_type = 3;
+}
+
+message MemoryInvariants {
+  optional int64 memory_size_bytes = 1;
+  optional int32 clock_speed = 2;
+  optional string part_num = 3;
+  optional bool system_managed_page_file = 4;
+}
+
+message LocaleInvariants {
+  optional string country_code = 1;
+  optional string language_code = 2;
+}
+
+message HypervisorInvariants {
+  enum HypervisorType {
+    UNKNOWN = 0;
+    WHPX = 1;
+    GHAXM = 2;
+  }
+  optional .wireless_android_play_battlestar.HypervisorInvariants.HypervisorType hypervisor_type = 1;
+  optional string version = 2;
+}
+
+message GraphicsInvariants {
+  optional .wireless_android_play_battlestar.GraphicsApiType backend_api_type = 1;
+  optional bool graphics_stack_override = 2;
+  optional bool hw_gpu_scheduler = 3;
+}
+
+message MotherboardInvariants {
+  optional string manufacturer = 1;
+  optional string product = 2;
+}
+
+message AntiTamperInvariants {
+  optional bool challenges_enabled = 1;
+}
+
+message PhenotypeInvariants {
+  optional bool overrides_applied = 1;
+}
+
+message StaticFlagsInvariants {
+  repeated string enabled_static_flag_names = 1;
+}
+
+message AcquisitionInvariants {
+  optional .wireless_android_play_battlestar.AcquisitionSource acquisition_source = 1;
+  optional string pcid = 2;
+  optional string referrer_package = 3;
+  optional string referrer_campaign_parameters = 4;
+  optional int32 top_of_funnel_date = 5;
+  optional string game_package_name = 6;
+}
+
+message SystemCompatibilityInvariants {
+  message IncompatibleSoftware {
+    optional bool antivirus_avast = 1;
+    optional bool antivirus_avg = 2;
+    optional bool antivirus_avast_is_recent = 3;
+    optional bool antivirus_avg_is_recent = 4;
+  }
+  optional .wireless_android_play_battlestar.SystemCompatibilityInvariants.IncompatibleSoftware incompatible_software = 1;
+}
+
+message ConfigurationInvariants {
+  optional .wireless_android_play_battlestar.BattlestarInstallerFolderType installer_folder_type = 1;
+  optional bool install_in_system_drive = 2;
+}
+
+message UserClientSessionState {
+  optional bool was_device_previously_onboarded = 1;
+  optional bool was_user_previously_onboarded = 2;
+}
+
+message RecordDetails {
+  optional int64 event_descriptor = 1;
+  optional int64 metric_value = 2;
+  repeated .wireless_android_play_battlestar.HistogramBucket histogram_buckets = 3;
+  optional uint64 high_frequency_count = 4;
+  optional .wireless_android_play_battlestar.PackageDetails package_details = 5;
+  optional .wireless_android_play_battlestar.CrashDetails crash_details = 6;
+  optional .wireless_android_play_battlestar.HwDetails hw_details = 7;
+  optional .wireless_android_play_battlestar.PhenotypeDetails phenotype_details = 8;
+  optional .wireless_android_play_battlestar.AppInstallDetails app_install_details = 9;
+  optional .wireless_android_play_battlestar.SystemCompatibilityDetails system_compatibility_details = 10;
+  optional .wireless_android_play_battlestar.EmulatorExitDetails emulator_exit_details = 11;
+  optional .wireless_android_play_battlestar.EmulatorChildProcessExitDetails emulator_child_process_exit_details = 12;
+  optional .wireless_android_play_battlestar.WaveFormatDetails wave_format_details = 13;
+  optional .wireless_android_play_battlestar.MemoryAllocationDetails memory_allocation_details = 14;
+  optional .wireless_android_play_battlestar.PowerSourceDetails power_source_details = 15;
+  optional .wireless_android_play_battlestar.Statistics statistics = 16;
+  optional .wireless_android_play_battlestar.SystemNetworkDetails system_network_details = 17;
+  optional .wireless_android_play_battlestar.VulkanDetails vulkan_details = 18;
+  optional .wireless_android_play_battlestar.EmulatorDllDetails emulator_dll_details = 19;
+  optional .wireless_android_play_battlestar.EmulatorChildProcessDetails emulator_child_process_details = 20;
+  optional .wireless_android_play_battlestar.TSExecutionDetails ts_execution_details = 21;
+  optional .wireless_android_play_battlestar.GpuMemoryDetails gpu_memory_details = 22;
+  optional .wireless_android_play_battlestar.VulkanOutOfMemoryDetails vulkan_out_of_memory_details = 23;
+  optional .wireless_android_play_battlestar.EmulatorStateDetails emulator_state_details = 24;
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails emulator_launch_details = 25;
+  optional .wireless_android_play_battlestar.AudioHalSmoothnessDetails audio_hal_smoothness_details = 26;
+  optional .wireless_android_play_battlestar.GameSessionDetails game_session_details = 27;
+  optional .wireless_android_play_battlestar.TextureDetails texture_details = 28;
+  optional .wireless_android_play_battlestar.VulkanErrorDetails vulkan_error_details = 29;
+  optional .wireless_android_play_battlestar.TscOffsetDetails tsc_offset_details = 30;
+  optional .wireless_android_play_battlestar.ServerNotificationDetails server_notification_details = 31;
+  optional .wireless_android_play_battlestar.SelfAuditExecutionDetails self_audit_execution_details = 32;
+  optional .wireless_android_play_battlestar.SelfAuditTestSessionDetails self_audit_session_details = 33;
+  optional .wireless_android_play_battlestar.PartnerTrackingDetails partner_tracking_details = 34;
+  optional .wireless_android_play_battlestar.BattlestarInstallerDetails installer_details = 35;
+  optional .wireless_android_play_battlestar.GuestPsiDetails guest_psi_details = 36;
+  optional .wireless_android_play_battlestar.GameLaunchDetails game_launch_details = 37;
+  optional .wireless_android_play_battlestar.BlueScreenDetails blue_screen_details = 38;
+  optional .wireless_android_play_battlestar.CompatibilityStateDetails compatibility_state_details = 39;
+  optional .wireless_android_play_battlestar.EmulatorFrameTimeDetails emulator_frame_time_details = 40;
+  optional .wireless_android_play_battlestar.DeepLinkDetails deep_link_details = 41;
+  optional .wireless_android_play_battlestar.VmSnapshotFailureDetails vm_snapshot_failure_details = 43;
+  optional .wireless_android_play_battlestar.AndroidNotificationDetails android_notification_details = 44;
+  optional .wireless_android_play_battlestar.ShortcutLifecycleDetails shortcut_lifecycle_details = 45;
+  optional .wireless_android_play_battlestar.GoogleUpdaterDetails google_updater_details = 46;
+  optional .wireless_android_play_battlestar.GenericNotificationDetails generic_notification_details = 47;
+  optional .wireless_android_play_battlestar.BattlestarUpdateDetails battlestar_update_details = 48;
+  optional .wireless_android_play_battlestar.NexusEligibilityDetails nexus_eligibility_details = 49;
+  optional .wireless_android_play_battlestar.BssIdentityDetails bss_identity_details = 50;
+  optional .wireless_android_play_battlestar.HaxmVmMetricsDetails haxm_vm_metrics_details = 51;
+  optional .wireless_android_play_battlestar.HaxmVcpuMetricsDetails haxm_vcpu_metrics_details = 52;
+  optional .wireless_android_play_battlestar.GuestDisplayTimingMetrics guest_display_timing_metrics = 53;
+  optional .wireless_android_play_battlestar.GuestDisplayFailureDetails guest_display_failure_details = 54;
+  optional .wireless_android_play_battlestar.FlexMemorySynchronizeDetails flex_memory_synchronize_details = 55;
+  optional .wireless_android_play_battlestar.ClientStateDetails client_state_details = 56;
+  optional .wireless_android_play_battlestar.VmSnapshotDetails vm_snapshot_details = 57;
+  optional .wireless_android_play_battlestar.ProblematicPackageDialogDetails problematic_package_details = 58;
+  optional .wireless_android_play_battlestar.DpapiErrorDetails dpapi_error_details = 59;
+  optional .wireless_android_play_battlestar.BssSignInDetails bss_sign_in_details = 60;
+  optional .wireless_android_play_battlestar.SecureEnvErrorDetails secure_env_error_details = 61;
+  optional .wireless_android_play_battlestar.BssAccountsDetails bss_accounts_details = 62;
+  optional .wireless_android_play_battlestar.GuestDisplayDetails guest_display_details = 63;
+  optional .wireless_android_play_battlestar.GameReferrerDetails game_referrer_details = 64;
+  optional .wireless_android_play_battlestar.NaviSessionDetails navi_session_details = 65;
+  optional .wireless_android_play_battlestar.AndroidBootDetails android_boot_details = 66;
+  optional .wireless_android_play_battlestar.AppLauncherDetails app_launcher_details = 67;
+  optional .wireless_android_play_battlestar.NativeCpuInfoDiffDetails native_cpu_info_diff_details = 68;
+  optional .wireless_android_play_battlestar.FeedbackSubmissionDetails feedback_submission_details = 69;
+  optional .wireless_android_play_battlestar.SystemComponentDetails system_component_details = 70;
+  optional .wireless_android_play_battlestar.PpmCommandDetails ppm_command_details = 71;
+  optional .wireless_android_play_battlestar.PpmErrorDetails ppm_error_details = 72;
+  optional .wireless_android_play_battlestar.NativeDiskInfoDiffDetails native_disk_info_diff_details = 73;
+  optional .wireless_android_play_battlestar.PurchaseDetails purchase_details = 74;
+  optional .wireless_android_play_battlestar.PcGameExitDetails pc_game_exit_details = 75;
+  optional .wireless_android_play_battlestar.GatewayRpcErrorDetails gateway_rpc_error_details = 76;
+  optional .wireless_android_play_battlestar.UserdataPreparationDetails userdata_preparation_details = 77;
+  optional .wireless_android_play_battlestar.GuestDiskDetails guest_disk_details = 78;
+  optional .wireless_android_play_battlestar.InputMapDetails input_map_details = 79;
+  optional .wireless_android_play_battlestar.BackgroundTraceTriggeredDetails background_trace_triggered_details = 80;
+  optional .wireless_android_play_battlestar.SecureEnvKeyDetails secure_env_key_details = 81;
+  optional .wireless_android_play_battlestar.SessionTokenRetrievalDetails session_token_retrieval_details = 82;
+  optional .wireless_android_play_battlestar.StartupPathFlagStateDetails startup_path_flag_state_details = 83;
+  optional .wireless_android_play_battlestar.StartupPathAllFlagsDetails startup_path_all_flags_details = 84;
+  optional .wireless_android_play_battlestar.GpuRetrievalDetails gpu_retrieval_details = 85;
+  optional .wireless_android_play_battlestar.RecoveryDialogDetails recovery_dialog_details = 86;
+  optional .wireless_android_play_battlestar.PmiUpdateDetails pmi_update_details = 87;
+  optional .wireless_android_play_battlestar.GuestIntentDetails guest_intent_details = 88;
+  optional .wireless_android_play_battlestar.DpapiRetryDetails dpapi_retry_details = 89;
+  optional .wireless_android_play_battlestar.HostDiskSpaceDetails host_disk_space_details = 90;
+}
+
+message BackgroundTraceTriggeredDetails {
+  message PerformanceMetrics {
+    optional int32 duration_sec = 1;
+    optional float fps = 2;
+    optional float weighted_consistency = 3;
+    optional float p99_frame_delay_ms = 4;
+  }
+  repeated .wireless_android_play_battlestar.BackgroundTraceTriggeredDetails.PerformanceMetrics metrics = 1;
+  optional int64 time_since_session_start_ms = 2;
+}
+
+message SessionTokenRetrievalDetails {
+  enum Source {
+    SOURCE_UNKNOWN = 0;
+    SOURCE_LAUNCH_DMI_GAME = 1;
+    SOURCE_LAUNCH_DMI_GAME_INSTALLER = 2;
+    SOURCE_LAUNCH_PMI_GAME = 3;
+  }
+  optional .wireless_android_play_battlestar.SessionTokenRetrievalDetails.Source source = 1;
+  optional int64 elapsed_time_ms = 2;
+}
+
+message InputMapDetails {
+  enum Origin {
+    UNKNOWN = 0;
+    NONE = 1;
+    USER_CREATED = 2;
+    GOOGLE_DEFAULT = 3;
+    GOOGLE_MODIFIED = 4;
+    DEVELOPER_DEFAULT = 5;
+    DEVELOPER_MODIFIED = 6;
+    UNIDENTIFIED = 7;
+    UNIDENTIFIED_MODIFIED = 8;
+  }
+  message InputMapStatus {
+    optional bool present = 1;
+    optional .wireless_android_play_battlestar.InputMapDetails.Origin origin = 2;
+    optional bool has_remapped_controls = 3;
+  }
+  optional .wireless_android_play_battlestar.InputMapDetails.InputMapStatus active_map = 1;
+  optional .wireless_android_play_battlestar.InputMapDetails.InputMapStatus provided_map = 2;
+}
+
+message NaviSessionDetails {
+  optional string window_title = 1;
+}
+
+message SecureEnvKeyDetails {
+  enum BackupStatus {
+    BACKUP_STATUS_UNSPECIFIED = 0;
+    BACKUP_STATUS_NOT_BACKED_UP = 1;
+    BACKUP_STATUS_BACKED_UP_LOCAL_ONLY = 2;
+    BACKUP_STATUS_BACKED_UP_REMOTE_ONLY = 3;
+    BACKUP_STATUS_BACKED_UP_LOCAL_AND_REMOTE = 4;
+  }
+  optional .wireless_android_play_battlestar.SecureEnvKeyDetails.BackupStatus backup_status = 1;
+}
+
+message SecureEnvErrorDetails {
+  enum ErrorSource {
+    UNKNOWN = 0;
+    ENCRYPTION = 1;
+    DECRYPTION = 2;
+  }
+  optional int32 win_km_error_code = 1;
+  optional int64 dpapi_last_error_code = 2;
+  optional .wireless_android_play_battlestar.SecureEnvErrorDetails.ErrorSource win_km_error_source = 3;
+  optional int32 sek_status_code = 4;
+}
+
+message GuestDisplayTimingMetrics {
+  optional int64 semaphore_wait_duration_ms = 1;
+  optional int64 ipc_response_duration_ms = 2;
+  optional int64 pcs_response_duration_ms = 3;
+}
+
+message EmulatorLaunchDetails {
+  enum LaunchType {
+    LAUNCH_TYPE_UNKNOWN = 0;
+    LAUNCH_TYPE_SIGNED_IN = 1;
+    LAUNCH_TYPE_INITIAL = 2;
+  }
+  message TimePeriod {
+    optional int64 start_ms = 1;
+    optional int64 length_ms = 2;
+  }
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails.TimePeriod total_launch_duration = 1;
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails.TimePeriod total_duration_prelaunch_steps = 2;
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails.TimePeriod userdata_preparation_duration = 3;
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails.TimePeriod configuration_duration = 4;
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails.TimePeriod memory_policy_duration = 5;
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails.TimePeriod log_cleanup_duration_prelaunch = 6;
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails.TimePeriod total_duration_launch_steps = 7;
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails.TimePeriod kiwi_vm_connection_duration = 8;
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails.TimePeriod pcs_connection_duration = 9;
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails.TimePeriod log_cleanup_duration_launch = 10;
+  optional .wireless_android_play_battlestar.EmulatorLaunchDetails.LaunchType launch_type = 11;
+  optional int32 android_boot_progress = 12;
+}
+
+message AndroidBootDetails {
+  enum BootStage {
+    BOOT_STAGE_UNKNOWN = 0;
+    BOOT_STAGE_INIT_FIRST_STAGE = 1;
+    BOOT_STAGE_INIT_SECOND_STAGE = 2;
+    BOOT_STAGE_LOGD_STARTED = 3;
+    BOOT_STAGE_VOLD_STARTED = 4;
+    BOOT_STAGE_SYSTEM_BEGIN = 5;
+    BOOT_STAGE_KEYMASTER_READY = 6;
+    BOOT_STAGE_TOMBSTONED_STARTED = 7;
+    BOOT_STAGE_SURFACEFLINGER_STARTED = 8;
+    BOOT_STAGE_PERFETTO_TRACE_ON_BOOT_STARTED = 9;
+    BOOT_STAGE_STORAGED_STARTED = 10;
+    BOOT_STAGE_MDNSD_STARTED = 11;
+    BOOT_STAGE_PERFETTO_FTRACE_ENABLED = 12;
+    BOOT_STAGE_MEDIASWCODEC_STARTING = 13;
+    BOOT_STAGE_BOOTANIM_STARTED = 14;
+    BOOT_STAGE_SYSTEMSERVER_ENTERED = 15;
+    BOOT_STAGE_DISPLAY_MANAGER_SERVICE_STARTING = 16;
+    BOOT_STAGE_TRUST_MANAGER_SERVICE_STARTING = 17;
+    BOOT_STAGE_PCS_CONTROL_SERVICE_SET = 18;
+  }
+  optional .wireless_android_play_battlestar.AndroidBootDetails.BootStage boot_stage = 1;
+  optional int64 start_ms = 2;
+}
+
+message HistogramBucket {
+  optional int64 range_start = 1;
+  optional int64 range_end = 2;
+  optional int64 count = 3;
+}
+
+message PackageDetails {
+  enum SourceType {
+    SOURCE_TYPE_UNKNOWN = 0;
+    SOURCE_TYPE_ADB = 1;
+    SOURCE_TYPE_PLAY_STORE = 2;
+    SOURCE_TYPE_CUSTOM = 3;
+    SOURCE_TYPE_PACKAGE_INSTALLER = 4;
+    SOURCE_TYPE_SYSTEM_APP = 5;
+  }
+  optional string package_name = 1;
+  optional string version_string = 2;
+  optional int32 version_code = 3;
+  optional .wireless_android_play_battlestar.AndroidAbi architecture = 4;
+  optional .wireless_android_play_battlestar.GamePlatform platform = 5;
+  optional .wireless_android_play_battlestar.PackageDetails.SourceType source_type = 6;
+  optional string custom_installer_package_name = 7;
+}
+
+message CrashDetails {
+  enum CrashSource {
+    CRASH_SOURCE_UNKNOWN = 0;
+    CRASH_SOURCE_PCS = 1;
+    CRASH_SOURCE_KIWI_TOMBSTONED = 2;
+  }
+  optional int64 crash_timestamp_usec = 1;
+  optional string crash_package_name = 2;
+  optional bool is_platform_crash = 3;
+  optional .wireless_android_play_battlestar.CrashDetails.CrashSource crash_source = 4;
+}
+
+message HwDetails {
+  enum BiosType {
+    BIOS_TYPE_UNKNOWN = 0;
+    BIOS_TYPE_LEGACY = 1;
+    BIOS_TYPE_UEFI = 2;
+  }
+  message Cpu {
+    optional uint32 num_cores = 1;
+    optional uint32 num_logical_processors = 2;
+    optional string cpu_manufacturer = 3;
+    optional string cpu_version = 4;
+  }
+  message Gpu {
+    optional string gpu_name = 1;
+    optional uint64 gpu_adapter_ram_bytes = 2;
+    optional string gpu_driver_version = 3;
+    optional uint64 gpu_adapter_vram_bytes = 4;
+    optional bool supports_vulkan = 5;
+    optional .wireless_android_play_battlestar.MachineTier gpu_tier = 6;
+    oneof gpu_driver_currentness {
+      .wireless_android_play_battlestar.GraphicsDriverCurrentness primary_driver_currentness = 7;
+      .wireless_android_play_battlestar.GraphicsDriverCurrentness secondary_driver_currentness = 8;
+      .wireless_android_play_battlestar.GraphicsDriverCurrentness default_driver_currentness = 9;
+    }
+    optional string gpu_manufacturer = 10;
+  }
+  message Disk {
+    optional string model = 1;
+    optional .wireless_android_play_battlestar.DiskInterfaceType interface_type = 2;
+    optional uint64 disk_size_bytes = 3;
+    optional .wireless_android_play_battlestar.DiskMediaType media_type = 4;
+  }
+  message Memory {
+    optional uint64 memory_size_bytes = 1;
+    optional uint32 clock_speed = 2;
+    optional string part_num = 3;
+  }
+  message AudioDevice {
+    optional string device_name = 1;
+    optional string manufacturer = 2;
+    optional string audio_device_status = 3;
+    optional uint32 audio_device_status_info = 4;
+    optional uint32 config_manager_error_code = 5;
+    optional string driver_name = 6;
+    optional string driver_version = 7;
+    optional string driver_provider_name = 8;
+  }
+  message Motherboard {
+    optional string manufacturer = 1;
+    optional string product = 2;
+  }
+  message System {
+    optional string manufacturer = 1;
+    optional string model = 2;
+    repeated string bios_version = 3;
+    optional string bios_manufacturer = 4;
+    optional bool automatic_managed_page_file = 5;
+    optional .wireless_android_play_battlestar.HwDetails.BiosType bios_type = 6;
+  }
+  message CustomPageFile {
+    optional bool is_system_managed = 1;
+    optional int64 initial_size_bytes = 2;
+    optional int64 max_size_bytes = 3;
+  }
+  repeated .wireless_android_play_battlestar.HwDetails.Cpu cpus = 1;
+  repeated .wireless_android_play_battlestar.HwDetails.Gpu gpus = 2;
+  repeated .wireless_android_play_battlestar.HwDetails.Disk disks = 3;
+  repeated .wireless_android_play_battlestar.HwDetails.Memory mems = 4;
+  optional .wireless_android_play_battlestar.HwDetails.Motherboard motherboard = 5;
+  repeated .wireless_android_play_battlestar.HwDetails.AudioDevice audio_devices = 6;
+  optional .wireless_android_play_battlestar.HwDetails.System system = 7;
+  repeated .wireless_android_play_battlestar.HwDetails.CustomPageFile custom_page_files = 8;
+}
+
+message PhenotypeDetails {
+  message FlagsCheckoutDetails {
+    message SnapshotDetails {
+      optional uint64 server_timestamp_sec = 1;
+      optional uint64 client_sync_timestamp_sec = 2;
+      optional bool is_default = 3;
+      optional bool is_zwieback = 4;
+      optional bool synced_this_instance = 5;
+    }
+    optional .wireless_android_play_battlestar.PhenotypeDetails.FlagsCheckoutDetails.SnapshotDetails latest_on_disk_snapshot = 1;
+    optional .wireless_android_play_battlestar.PhenotypeDetails.FlagsCheckoutDetails.SnapshotDetails committed_snapshot = 2;
+    optional bool latest_flags_differ = 3;
+    optional bool latest_experiment_token_differs = 8;
+    optional uint32 use_site = 4;
+    optional uint64 use_site_count = 6;
+    optional uint64 phenotype_module_start_timestamp_sec = 5;
+    optional bool immediate_sync_available = 7;
+  }
+  message HeterodyneFetchDetails {
+    optional uint32 response_code = 1;
+    optional bool is_zwieback = 2;
+    optional int64 elapsed_time_ms = 3;
+  }
+  optional .wireless_android_play_battlestar.PhenotypeDetails.FlagsCheckoutDetails flags_checkout_details = 1;
+  optional .wireless_android_play_battlestar.PhenotypeDetails.HeterodyneFetchDetails heterodyne_fetch_details = 2;
+}
+
+message AppInstallDetails {
+  enum AppType {
+    APP_TYPE_UNKNOWN = 0;
+    APP_TYPE_ANDROID = 1;
+    APP_TYPE_PC = 2;
+  }
+  enum AcquisitionState {
+    ACQUISITION_STATE_UNSPECIFIED = 0;
+    ALREADY_ACQUIRED = 1;
+    JUST_ACQUIRED = 2;
+    ACQUIRE_WITH_PHONESKY = 3;
+  }
+  optional string attempt_id = 1;
+  optional .wireless_android_play_battlestar.AppInstallDetails.AppType app_type = 2 [default = APP_TYPE_ANDROID];
+  optional int32 pending_download_count = 3;
+  optional int32 game_library_size = 4;
+  optional bool attempt_free_purchase = 5;
+  optional .wireless_android_play_battlestar.AppInstallDetails.AcquisitionState acquisition_state = 6;
+  optional bool is_game_install_referrer_present = 7;
+  optional int32 app_library_version = 8;
+  optional .wireless_android_play_battlestar.DynastyGameInstallationFlow dynasty_game_installation_flow = 9;
+  optional bool is_purchased_through_battlestar = 10;
+}
+
+message SystemCompatibilityDetails {
+  optional string compatibility_check_id = 1;
+  optional bool virtualization_enabled = 2;
+  optional int64 free_space_mb = 3;
+  optional .wireless_android_play_battlestar.MachineTier machine_tier = 4;
+  optional .wireless_android_play_battlestar.HypervisorRiskLevel hypervisor_risk_level = 5;
+  repeated .wireless_android_play_battlestar.HypervisorRiskReason hypervisor_risk_reasons = 6;
+  repeated .wireless_android_play_battlestar.CompatibilityMinRequirement min_requirement_failure_reasons = 7;
+  reserved 8;
+}
+
+message EmulatorStateDetails {
+  enum EmulatorState {
+    EMULATOR_STATE_UNKNOWN = 0;
+    EMULATOR_STATE_STARTING = 1;
+    EMULATOR_STATE_STARTUP_UNHEALTHY = 2;
+    EMULATOR_STATE_STARTUP_FAILURE = 3;
+    EMULATOR_STATE_RUNNING_HEALTHY = 4;
+    EMULATOR_STATE_RUNNING_UNHEALTHY = 5;
+    EMULATOR_STATE_STOPPING = 6;
+    EMULATOR_STATE_STOPPING_UNHEALTHY = 7;
+    EMULATOR_STATE_NOT_RUNNING = 8;
+  }
+  optional .wireless_android_play_battlestar.EmulatorStateDetails.EmulatorState emulator_state = 1;
+}
+
+message EmulatorExitDetails {
+  optional bool has_pcs_connected = 1;
+  optional bool has_gfxstream_initialized = 2;
+  optional bool shutting_down = 3;
+  optional uint64 emulator_uptime_ms = 4;
+  optional string pcs_foreground_package_name = 5;
+  optional int32 stopping_reason = 6;
+  optional int32 health_status = 7;
+  optional string misc_img_contents = 8;
+  optional int64 exit_code = 9;
+  optional .wireless_android_play_battlestar.EmulatorExitMethod exit_method = 11;
+  optional int32 lifecycle_stage = 12;
+  optional bool guest_kernel_panic_detected = 13;
+  reserved 10;
+}
+
+message EmulatorChildProcessDetails {
+  optional .wireless_android_play_battlestar.EmulatorProcessType process_type = 1;
+  optional string process_tag = 2;
+  optional int32 process_index = 3;
+}
+
+message EmulatorChildProcessExitDetails {
+  optional uint32 exit_code = 1;
+  optional .wireless_android_play_battlestar.EmulatorProcessType process_type = 2;
+}
+
+message WaveFormatDetails {
+  optional .wireless_android_play_battlestar.WaveFormat requested = 1;
+  optional .wireless_android_play_battlestar.WaveFormat modified = 2;
+  optional .wireless_android_play_battlestar.WaveFormat closest_matched = 3;
+}
+
+message WaveFormat {
+  enum WaveFormatSubFormat {
+    KSDATAFORMAT_SUBTYPE_INVALID = 0;
+    KSDATAFORMAT_SUBTYPE_ANALOG = 1;
+    KSDATAFORMAT_SUBTYPE_PCM = 2;
+    KSDATAFORMAT_SUBTYPE_IEEE_FLOAT = 3;
+    KSDATAFORMAT_SUBTYPE_DRM = 4;
+    KSDATAFORMAT_SUBTYPE_ALAW = 5;
+    KSDATAFORMAT_SUBTYPE_MULAW = 6;
+    KSDATAFORMAT_SUBTYPE_ADPCM = 7;
+    KSDATAFORMAT_SUBTYPE_MPEG = 8;
+  }
+  optional int32 format_tag = 1;
+  optional int32 channels = 2;
+  optional int32 samples_per_sec = 3;
+  optional int32 avg_bytes_per_sec = 4;
+  optional int32 block_align = 5;
+  optional int32 bits_per_sample = 6;
+  optional int32 size_bytes = 7;
+  optional int32 samples = 8;
+  optional int64 channel_mask = 9;
+  optional .wireless_android_play_battlestar.WaveFormat.WaveFormatSubFormat sub_format = 10;
+}
+
+message MemoryAllocationDetails {
+  enum MemoryPressureLevel {
+    MEMORY_PRESSURE_UNKNOWN = 0;
+    MEMORY_PRESSURE_MODERATE = 1;
+    MEMORY_PRESSURE_LOW = 2;
+    MEMORY_PRESSURE_CRITICAL = 3;
+  }
+  enum MemoryAllocationChangeSource {
+    MEMORY_ALLOCATION_CHANGE_SOURCE_UNKNOWN = 0;
+    MEMORY_ALLOCATION_CHANGE_SOURCE_INITIAL_ALLOCATION = 1;
+    MEMORY_ALLOCATION_CHANGE_SOURCE_TRIM_SIGNAL = 2;
+    MEMORY_ALLOCATION_CHANGE_SOURCE_MIN_MEMORY_MODE = 3;
+    MEMORY_ALLOCATION_CHANGE_SOURCE_EXIT_MIN_MEMORY_MODE = 4;
+    MEMORY_ALLOCATION_CHANGE_SOURCE_LMKD_SIGNAL = 5;
+  }
+  enum MemoryAllocationSkipReason {
+    MEMORY_ALLOCATION_SKIP_REASON_UNKNOWN = 0;
+    MEMORY_ALLOCATION_SKIP_REASON_THROTTLED = 1;
+    MEMORY_ALLOCATION_SKIP_REASON_LOW_PRIORITY_TRIM = 2;
+    MEMORY_ALLOCATION_SKIP_REASON_HOST_LOW_AVAILABLE_MEMORY = 3;
+    MEMORY_ALLOCATION_SKIP_REASON_HOST_AVAILABLE_MEMORY_LESS_THAN_BUFFER = 4;
+    MEMORY_ALLOCATION_SKIP_REASON_GUEST_MEMORY_AT_MAX_LIMIT = 5;
+    MEMORY_ALLOCATION_SKIP_REASON_ADDING_CHUNK_EXCEEDS_MAX_GUEST_MEMORY = 6;
+  }
+  optional int32 available_virtual_mem_mb = 1;
+  optional int32 min_guest_mem_mb = 2;
+  optional int32 guest_mem_mb = 3;
+  optional bool constrained_by_available_ram = 4;
+  optional int32 max_guest_mem_mb = 5;
+  optional int32 guest_mem_host_usage_mb = 6;
+  optional int32 available_physical_mem_mb = 7;
+  optional int32 commit_limit_mb = 8;
+  optional int32 commit_mb = 9;
+  optional int32 recommended_guest_mem_mb = 10;
+  optional .wireless_android_play_battlestar.MemoryAllocationDetails.MemoryPressureLevel pressure_level = 11;
+  optional .wireless_android_play_battlestar.MemoryAllocationDetails.MemoryAllocationChangeSource change_source = 12;
+  optional .wireless_android_play_battlestar.MemoryAllocationDetails.MemoryAllocationSkipReason skip_reason = 13;
+  optional int32 last_lmkd_oom_score = 14;
+}
+
+message DpapiErrorDetails {
+  optional int32 error_code = 1;
+}
+
+message DpapiRetryDetails {
+  enum DpapiOperation {
+    DPAPI_OPERATION_UNSPECIFIED = 0;
+    DPAPI_OPERATION_DECRYPT = 1;
+    DPAPI_OPERATION_ENCRYPT = 2;
+  }
+  optional int32 attempt_count = 1;
+  optional .wireless_android_play_battlestar.DpapiRetryDetails.DpapiOperation operation = 2;
+}
+
+message PowerSourceDetails {
+  optional bool is_battery_powered = 1;
+  optional bool energy_saver_activated = 2;
+}
+
+message Statistics {
+  optional int64 num_values = 1;
+  optional double mean = 2;
+  optional double scaled_variance = 3;
+  optional .dist_proc.aggregation.AggregatorStateProto kll_sketch = 4;
+}
+
+message SystemNetworkDetails {
+  optional .wireless_android_play_battlestar.InternetConnectivityState internet_health_check_connectivity_state = 1;
+  optional .wireless_android_play_battlestar.InternetConnectivityState network_interface_connectivity_state = 2;
+}
+
+message VulkanDetails {
+  repeated string implicit_instance_layers = 1;
+}
+
+message EmulatorDllDetails {
+  optional string dll_base_name = 1;
+}
+
+message TSExecutionDetails {
+  optional string nonce = 1;
+  optional int32 android_user_id = 2;
+}
+
+message GpuRetrievalDetails {
+  message DxgiAdapter {
+    optional string name = 1;
+    optional int64 luid = 2;
+    optional int64 device_id = 3;
+    optional int64 vendor_id = 4;
+    optional string driver_version = 5;
+  }
+  message VulkanDevice {
+    optional string name = 1;
+    optional int64 luid = 2;
+    optional int64 driver_version = 3;
+    optional bool discrete = 4;
+    optional int64 device_id = 5;
+    optional int64 vendor_id = 6;
+  }
+  repeated .wireless_android_play_battlestar.GpuRetrievalDetails.DxgiAdapter dxgi_adapters = 1;
+  repeated .wireless_android_play_battlestar.GpuRetrievalDetails.VulkanDevice vulkan_devices = 2;
+}
+
+message GpuMemoryDetails {
+  message TypeResult {
+    optional int32 type_index = 1;
+    optional bool regular = 2;
+    optional bool standard = 3;
+    optional bool host = 4;
+    optional bool reverse = 5;
+  }
+  message DeviceResult {
+    optional string vk_gpu_name = 1;
+    optional uint32 vk_api_version = 2;
+    optional uint32 vk_driver_version = 3;
+    optional int32 vk_device_type = 4;
+    optional int32 num_types = 5;
+    repeated .wireless_android_play_battlestar.GpuMemoryDetails.TypeResult type_results = 6;
+  }
+  repeated .wireless_android_play_battlestar.GpuMemoryDetails.DeviceResult device_results = 1;
+}
+
+message VulkanOutOfMemoryDetails {
+  optional int64 vulkan_result = 1;
+  optional int64 vulkan_command_op_code = 2;
+  optional string function = 3;
+  optional int32 line_number = 4;
+  optional int64 allocation_size = 5;
+}
+
+message GameSessionDetails {
+  optional string game_session_id = 1;
+}
+
+message AudioHalSmoothnessDetails {
+  optional int64 underruns = 1;
+  optional int64 overruns = 2;
+  optional int64 total_writes = 3;
+  optional int64 frames_written = 4;
+  optional int64 frames_dropped = 5;
+  optional int64 elapsed_gametime_sec = 6;
+  optional int32 audio_card_index = 7;
+}
+
+message TextureDetails {
+  optional .wireless_android_play_battlestar.TextureFormat input_format = 1;
+  optional .wireless_android_play_battlestar.TextureFormat output_format = 2;
+  optional .wireless_android_play_battlestar.TextureSizeBucket size_bucket = 3;
+  optional .wireless_android_play_battlestar.TextureBlockSizeBucket block_size_bucket = 4;
+  optional int32 alpha_bit_depth = 5;
+}
+
+message VulkanErrorDetails {
+  optional int64 vulkan_result = 1;
+  optional int64 vulkan_command_op_code = 2;
+  optional string function = 3;
+  optional int32 line_number = 4;
+}
+
+message TscOffsetDetails {
+  optional uint64 tsc_frequency = 1;
+  repeated uint64 offsets = 2;
+}
+
+message ServerNotificationDetails {
+  optional string notification_id = 1;
+  optional string campaign_id = 2;
+}
+
+message GenericNotificationDetails {
+  optional .wireless_android_play_battlestar.ToastNotificationCategory toast_notification_category = 1;
+}
+
+message SelfAuditTestDetails {
+  optional string test_id = 1;
+  optional bool did_pass = 2;
+}
+
+message SelfAuditExecutionDetails {
+  optional string package_name = 1;
+  optional string version_code = 2;
+  repeated .wireless_android_play_battlestar.SelfAuditTestDetails test_results = 3;
+}
+
+message SelfAuditTestSessionDetails {
+  optional int32 completed_test_executions = 1;
+  optional int32 tests_executed = 2;
+  optional int32 unique_packages_tested = 3;
+  optional int32 unique_binaries_tested = 4;
+}
+
+message PartnerTrackingDetails {
+  optional string rlz_device_id = 1;
+  optional string brand_code = 2;
+}
+
+message BattlestarInstallerStartupDetails {
+  optional bool has_existing_install = 1;
+  optional bool is_admin = 2;
+}
+
+message BattlestarInstallerCancelRequestDetails {
+  optional int64 bytes_downloaded = 1;
+}
+
+message BattlestarInstallerDetails {
+  enum InvalidInstallLocationReason {
+    INVALID_INSTALL_LOCATION_REASON_UNKNOWN = 0;
+    INVALID_INSTALL_LOCATION_REASON_INVALID_LOCATION = 1;
+    INVALID_INSTALL_LOCATION_REASON_INSIDE_PROGRAM_FILES = 2;
+  }
+  message InstallerExperimentInfo {
+    enum FeatureStatus {
+      FEATURE_STATUS_UNKNOWN = 0;
+      FEATURE_STATUS_DISABLED = 1;
+      FEATURE_STATUS_DISABLED_CONTROL = 2;
+      FEATURE_STATUS_ENABLED = 3;
+    }
+    optional .wireless_android_play_battlestar.BattlestarInstallerDetails.InstallerExperimentInfo.FeatureStatus require_gds_install = 1;
+    optional .wireless_android_play_battlestar.BattlestarInstallerDetails.InstallerExperimentInfo.FeatureStatus enable_phenotype_client = 2;
+  }
+  optional .wireless_android_play_battlestar.BattlestarInstallerStartupDetails startup = 1;
+  optional .wireless_android_play_battlestar.BattlestarInstallerFolderType install_folder_type = 2;
+  optional .wireless_android_play_battlestar.BattlestarInstallerWindowClosedStage window_closed_stage = 3;
+  optional .wireless_android_play_battlestar.BattlestarInstallerCancelRequestDetails cancel_request = 4;
+  optional string installer_id = 5;
+  optional .wireless_android_play_battlestar.ReleaseInvariants installer_release_invariants = 6;
+  optional .wireless_android_play_battlestar.ReleaseInvariants product_release_info = 7;
+  optional .wireless_android_play_battlestar.BattlestarInstallerDetails.InstallerExperimentInfo installer_experiment_info = 8;
+  optional bool install_in_system_drive = 9;
+  optional .wireless_android_play_battlestar.BattlestarInstallerDetails.InvalidInstallLocationReason invalid_install_location_reason = 10;
+}
+
+message GoogleUpdaterDetails {
+  optional string client_version = 1;
+  optional string cohort_tag = 2;
+}
+
+message BattlestarUpdateDetails {
+  optional string applicator_version = 1;
+  optional .wireless_android_play_battlestar.BattlestarInstallerFolderType install_folder_type = 2;
+  optional bool install_in_system_drive = 3;
+}
+
+message GuestPsi {
+  optional float avg_stalling_percentage_10_seconds = 1;
+  optional float avg_stalling_percentage_60_seconds = 2;
+  optional float avg_stalling_percentage_300_seconds = 3;
+}
+
+message GuestPsiDetails {
+  optional .wireless_android_play_battlestar.GuestPsi memory_full = 1;
+  optional .wireless_android_play_battlestar.GuestPsi memory_some = 2;
+  optional .wireless_android_play_battlestar.GuestPsi io_full = 3;
+  optional .wireless_android_play_battlestar.GuestPsi io_some = 4;
+  optional .wireless_android_play_battlestar.GuestPsi cpu_some = 5;
+}
+
+message GameLaunchDetails {
+  optional int32 android_screen_resolution = 1;
+  optional int32 host_display_resolution = 2;
+  optional .wireless_android_play_battlestar.WindowMode window_mode = 3;
+  optional .wireless_android_play_battlestar.LaunchGameSource launch_source = 4;
+  optional int32 refresh_rate = 5;
+  optional int32 running_game_count = 6;
+  optional int32 android_users_running_any_game_count = 7;
+  optional int32 android_users_running_same_game_count = 8;
+}
+
+message AppLauncherDetails {
+  optional .wireless_android_play_battlestar.LaunchGameSource launch_source = 1;
+  optional int32 library_count = 2;
+}
+
+message CompatibilityStateDetails {
+  optional .wireless_android_play_battlestar.HypervisorType incoming_hypervisor = 1;
+  optional .wireless_android_play_battlestar.HypervisorType first_installed_hypervisor = 2;
+  optional .wireless_android_play_battlestar.HypervisorType last_installed_hypervisor = 3;
+  optional .wireless_android_play_battlestar.OnboardingMethod onboarding_method = 4;
+  optional .wireless_android_play_battlestar.BiosV12nStatus bios_v12n_set_status = 5;
+  optional int64 ghaxm_exit_code_before_game_played = 6;
+  optional .wireless_android_play_battlestar.GhaxmIncompatibilityReason ghaxm_incompatibility_reason = 7;
+}
+
+message BlueScreenDetails {
+  optional bool bss_lockfile_present = 1;
+  optional bool emulator_lockfile_present = 2;
+}
+
+message EmulatorFrameTimeDetails {
+  optional bool is_user_driven = 1;
+}
+
+message DeepLinkDetails {
+  optional string referrer = 1;
+  optional bool install_intent_contained = 2;
+  optional bool for_hypervisor_continuation = 3;
+  optional string url = 4;
+  optional string document_referrer = 5;
+  optional string source_path = 6;
+}
+
+message AndroidNotificationDetails {
+  optional bool was_notification_game_running = 1;
+  optional bool is_notification_shown_as_popup = 2;
+  optional bool is_full_screen_app_session = 4;
+  optional string notification_id = 5;
+  reserved 3;
+}
+
+message VmSnapshotFailureDetails {
+  enum SnapshotFailureReason {
+    SNAPSHOT_FAILURE_REASON_UNKNOWN = 0;
+    SNAPSHOT_FAILURE_REASON_SLEEP_GPU_FAILED = 1;
+    SNAPSHOT_FAILURE_REASON_SLEEP_VM_FAILED = 2;
+    SNAPSHOT_FAILURE_REASON_SNAPSHOT_VM_FAILED = 3;
+    SNAPSHOT_FAILURE_REASON_KILL_VM_FAILED = 4;
+    SNAPSHOT_FAILURE_REASON_FAILED_TO_REMOVE_SNAPSHOT_DIRECTORY = 5;
+    SNAPSHOT_FAILURE_REASON_SLEEP_GPU_IPC_RETURNED_FAILURE = 6;
+    SNAPSHOT_FAILURE_REASON_INSUFFICIENT_FREE_DISK_SPACE = 7;
+    SNAPSHOT_FAILURE_REASON_VM_KILLED_BUT_EXITED_UNHEALTHY = 8;
+    SNAPSHOT_FAILURE_REASON_VM_KILLED_BUT_TIMED_OUT = 9;
+  }
+  enum RestoreSnapshotFailureReason {
+    RESTORE_SNAPSHOT_FAILURE_REASON_UNKNOWN = 0;
+    RESTORE_SNAPSHOT_FAILURE_REASON_MARKED_INVALID = 1;
+    RESTORE_SNAPSHOT_FAILURE_REASON_CLI_ARGS_MISMATCH = 2;
+    RESTORE_SNAPSHOT_FAILURE_REASON_STATIC_FLAGS_MISMATCH = 3;
+    RESTORE_SNAPSHOT_FAILURE_REASON_PHENOTYPE_FLAGS_MISMATCH = 4;
+  }
+  repeated .wireless_android_play_battlestar.VmSnapshotFailureDetails.SnapshotFailureReason snapshot_failure_reasons = 1 [packed = true];
+  repeated .wireless_android_play_battlestar.VmSnapshotFailureDetails.RestoreSnapshotFailureReason restore_failure_reasons = 2 [packed = true];
+}
+
+message VmSnapshotDetails {
+  optional int64 data_size_bytes = 1;
+}
+
+message ShortcutLifecycleDetails {
+  enum ShortcutEventTrigger {
+    SHORTCUT_EVENT_TRIGGER_UNKNOWN = 0;
+    SHORTCUT_EVENT_TRIGGER_AUTO = 1;
+    SHORTCUT_EVENT_TRIGGER_USER = 2;
+  }
+  enum ShortcutField {
+    SHORTCUT_FIELD_UNKNOWN = 0;
+    SHORTCUT_FIELD_DESCRIPTION = 1;
+    SHORTCUT_FIELD_PATH_NAME = 2;
+    SHORTCUT_FIELD_ICON_INDEX = 3;
+    SHORTCUT_FIELD_ICON_PATH_NAME = 4;
+    SHORTCUT_FIELD_TARGET = 5;
+    SHORTCUT_FIELD_TARGET_ARGUMENTS = 6;
+  }
+  optional .wireless_android_play_battlestar.ShortcutLocation location = 1;
+  optional .wireless_android_play_battlestar.ShortcutLifecycleDetails.ShortcutEventTrigger trigger = 2;
+  repeated .wireless_android_play_battlestar.ShortcutLifecycleDetails.ShortcutField affected_fields = 3;
+}
+
+message NexusEligibilityDetails {
+  optional bool is_gpu_supported = 2;
+  optional bool is_driver_compatible = 3;
+  optional bool is_gpu_rdna = 4;
+  optional bool is_odm_cab_present = 5;
+}
+
+message BssIdentityDetails {
+  optional string fingerprint = 1;
+}
+
+message BssSignInDetails {
+  optional bool is_reauthentication = 1;
+}
+
+message BssAccountsDetails {
+  optional int32 num_accounts = 1;
+  optional int32 num_onboarded_accounts = 2;
+  optional int32 num_authenticated_accounts = 3;
+  optional int32 num_external_identity_accounts = 4;
+}
+
+message HaxmVmMetricsDetails {
+  message HaxmMemMetrics {
+    optional int64 mapped_pages = 1;
+    optional int64 page_mapping_races = 2;
+    optional int64 ptwalk_waits = 3;
+  }
+  optional int64 perf_ctr = 1;
+  optional int64 perf_ctr_freq = 2;
+  optional int64 tlb_flush_count = 3;
+  optional .wireless_android_play_battlestar.HaxmVmMetricsDetails.HaxmMemMetrics mem = 4;
+}
+
+message HaxmVcpuMetricsDetails {
+  optional int32 vcpu_id = 1;
+  optional int64 perf_ctr = 2;
+  optional int64 perf_ctr_freq = 3;
+  optional int64 vmenter_count = 4;
+  optional int64 tlb_flush_count = 5;
+  optional int64 in_vm_time = 6;
+  optional int64 core_switch_count = 7;
+  optional int64 virt_enabled_on_entry = 8;
+  optional int64 userspace_exits = 9;
+  map<int32, int64> exits_by_reason = 10;
+  optional int64 npt_nomem_retry = 11;
+  optional int64 npt_mmio = 12;
+  optional int64 exit_handler_time = 13;
+  optional int64 npf_handler_time = 14;
+}
+
+message GuestDisplayFailureDetails {
+  optional int32 number_of_existing_displays = 1;
+}
+
+message FlexMemorySynchronizeDetails {
+  optional int64 elapsed_time_ms = 1;
+  optional int64 balloon_size_bytes = 2;
+  optional int64 host_memory_size_bytes = 3;
+  optional int64 guest_memory_size_bytes = 4;
+  optional int64 num_allocation_calls = 5;
+  optional int64 num_allocated_bytes = 6;
+  optional int64 num_free_calls = 7;
+  optional int64 num_freed_bytes = 8;
+}
+
+message ClientStateDetails {
+  optional bool is_first_time_onboarding = 1;
+  optional bool is_first_time_game_install = 2;
+  optional bool is_first_time_game_launch = 3;
+}
+
+message ProblematicPackageDialogDetails {
+  optional .wireless_android_play_battlestar.ProblematicPackageDialogOutcome outcome = 1;
+}
+
+message GuestDisplayDetails {
+  optional int32 display_id = 1;
+}
+
+message GameReferrerDetails {
+  optional string referrer = 1;
+}
+
+message NativeCpuInfoDiffDetails {
+  message CpuInfo {
+    enum CpuManufacturer {
+      CPU_MANUFACTURER_UNKNOWN = 0;
+      CPU_MANUFACTURER_INTEL = 1;
+      CPU_MANUFACTURER_AMD = 2;
+    }
+    enum TriState {
+      TRI_STATE_UNKNOWN = 0;
+      TRI_STATE_YES = 1;
+      TRI_STATE_NO = 2;
+    }
+    optional .wireless_android_play_battlestar.NativeCpuInfoDiffDetails.CpuInfo.CpuManufacturer cpu_manufacturer = 1;
+    optional string cpu_version = 2;
+    optional int32 num_cores = 3;
+    optional int32 num_logical_processors = 4;
+    optional int32 current_clock_speed_mhz = 5;
+    optional int32 max_clock_speed_mhz = 6;
+    optional .wireless_android_play_battlestar.NativeCpuInfoDiffDetails.CpuInfo.TriState is_virtualization_enabled = 7;
+    optional .wireless_android_play_battlestar.NativeCpuInfoDiffDetails.CpuInfo.TriState has_second_level_address_translation = 8;
+    optional uint64 processor_id = 9;
+    optional int32 processor_family = 10;
+    optional int32 processor_model = 11;
+  }
+  optional .wireless_android_play_battlestar.NativeCpuInfoDiffDetails.CpuInfo native_cpu_info = 1;
+  optional .wireless_android_play_battlestar.NativeCpuInfoDiffDetails.CpuInfo wmi_cpu_info = 2;
+}
+
+message NativeDiskInfoDiffDetails {
+  message DiskInfo {
+    optional string name = 1;
+    optional .wireless_android_play_battlestar.DiskMediaType media = 2;
+    optional .wireless_android_play_battlestar.DiskInterfaceType bus = 3;
+    optional int64 disk_size_bytes = 4;
+    optional string drive_letters = 5;
+  }
+  repeated .wireless_android_play_battlestar.NativeDiskInfoDiffDetails.DiskInfo native_disk_info = 1;
+  repeated .wireless_android_play_battlestar.NativeDiskInfoDiffDetails.DiskInfo wmi_disk_info = 2;
+}
+
+message PurchaseDetails {
+  message PurchaseItem {
+    optional string item_id = 1;
+    optional int32 item_type = 2;
+  }
+  optional .wireless_android_play_battlestar.PurchaseDetails.PurchaseItem purchase_item = 1;
+  optional bool is_points_spend_offer = 2;
+  optional bool is_android_emulator_acquisition = 3;
+}
+
+message FeedbackSubmissionDetails {
+  optional bool is_trace_data_attached = 1;
+  optional int64 trace_size_in_kb = 2;
+}
+
+message SystemComponentDetails {
+  optional .wireless_android_play_battlestar.SystemComponentType system_component_type = 1;
+}
+
+message PpmCommandDetails {
+  message PpmDownloadInfo {
+    optional .wireless_android_play_battlestar.PpmDownloadMode download_mode = 1;
+  }
+  optional .wireless_android_play_battlestar.PpmCommandType command_type = 1;
+  optional bool is_elevated = 3;
+  oneof command_specific_details {
+    .wireless_android_play_battlestar.PpmCommandDetails.PpmDownloadInfo download = 2;
+  }
+}
+
+message PpmErrorDetails {
+  enum PpmErrorReason {
+    PPM_ERROR_REASON_UNKNOWN = 0;
+    PPM_ERROR_REASON_ELEVATION_REQUIRED = 1;
+    PPM_ERROR_REASON_NETWORKING_FAILED = 2;
+    PPM_ERROR_REASON_DISK_FULL = 3;
+    PPM_ERROR_REASON_HTTP_FAILED = 4;
+    PPM_ERROR_REASON_OPERATION_CANCELLED = 5;
+    PPM_ERROR_REASON_RESUME_DOWNLOAD_FAILED = 6;
+    PPM_ERROR_REASON_DELTA_PATCHING_FAILED = 7;
+    PPM_ERROR_REASON_UNOBSERVED_EXCEPTION = 8;
+    PPM_ERROR_REASON_CRASHPAD_SETUP_FAILED = 9;
+    PPM_ERROR_REASON_CRC_CHECK_FAILED = 10;
+    PPM_ERROR_REASON_PROCESS_COMMAND_LINE_ERROR = 11;
+    PPM_ERROR_REASON_IPC_SETUP_ERROR = 12;
+    PPM_ERROR_REASON_FILE_NOT_FOUND_ERROR = 13;
+    PPM_ERROR_REASON_IO_ERROR = 14;
+    PPM_ERROR_REASON_SECURITY_ERROR = 15;
+    PPM_ERROR_REASON_SIGNATURE_MISMATCH_ERROR = 16;
+    PPM_ERROR_REASON_FILE_LOCKED_ERROR = 17;
+    PPM_ERROR_REASON_ARGUMENT_ERROR = 18;
+    PPM_ERROR_REASON_INTERNAL_ERROR = 19;
+    PPM_ERROR_REASON_PATH_TOO_LONG_ERROR = 20;
+    PPM_ERROR_REASON_INSTALLATION_INTEGRITY_CHECK_ERROR = 21;
+  }
+  message PpmHttpError {
+    optional int32 status_code = 1;
+  }
+  message PpmInstallationIntegrityCheckErrorDetail {
+    enum ManifestSource {
+      UNKNOWN = 0;
+      INSTALLED_VERSION = 1;
+      UPDATE_VERSION = 2;
+    }
+    optional .wireless_android_play_battlestar.PpmErrorDetails.PpmInstallationIntegrityCheckErrorDetail.ManifestSource manifest_source = 1;
+  }
+  optional .wireless_android_play_battlestar.PpmCommandType command_type = 1;
+  optional .wireless_android_play_battlestar.PpmErrorDetails.PpmErrorReason error_reason = 2;
+  oneof error_specific_details {
+    .wireless_android_play_battlestar.PpmErrorDetails.PpmHttpError http_error = 3;
+    .wireless_android_play_battlestar.PpmErrorDetails.PpmInstallationIntegrityCheckErrorDetail installation_integrity_check_error_detail = 4;
+  }
+}
+
+message PcGameExitDetails {
+  optional int64 exit_code = 1;
+}
+
+message PmiUpdateDetails {
+  optional int32 attempt_number = 1;
+  optional .wireless_android_play_battlestar.ReasonForFullDownloadAttempt reason_for_full_download_attempt = 2;
+}
+
+message GatewayRpcErrorDetails {
+  optional int32 rpc_error_code = 1;
+  optional int32 wpk_delivery_failure_reason = 2;
+}
+
+message GuestDiskDetails {
+  optional .wireless_android_play_battlestar.GuestFilesystemType guest_data_filesystem_type = 1;
+  optional int64 guest_data_partition_size_bytes = 2;
+}
+
+message UserdataPreparationDetails {
+  optional int64 host_free_space_bytes = 1;
+  optional int64 host_total_space_bytes = 2;
+}
+
+message HostDiskSpaceDetails {
+  optional int64 host_free_space_bytes = 1;
+  optional int64 host_total_space_bytes = 2;
+}
+
+message StartupPathFlagStateDetails {
+  optional string flag_name = 1;
+  optional int64 version = 2;
+  optional .wireless_android_play_battlestar.StartupPathFlagState state = 3;
+}
+
+message StartupPathAllFlagsDetails {
+  repeated .wireless_android_play_battlestar.StartupPathFlagStateDetails flags = 1;
+}
+
+message RecoveryDialogDetails {
+  enum DialogType {
+    DIALOG_TYPE_UNKNOWN = 0;
+    DIALOG_TYPE_RESTART_ONLY = 1;
+    DIALOG_TYPE_RESTART_DEFAULT = 2;
+    DIALOG_TYPE_REINSTALL_DEFAULT = 3;
+    DIALOG_TYPE_GAME_SELECTION = 4;
+    DIALOG_TYPE_REPAIR_AND_DELETE_GAMES_RESTART_DEFAULT = 5;
+    DIALOG_TYPE_REPAIR_AND_DELETE_GAMES_DELETE_DEFAULT = 6;
+  }
+  enum DialogUserAction {
+    DIALOG_USER_ACTION_UNKNOWN = 0;
+    DIALOG_USER_ACTION_CHOSE_RESTART = 1;
+    DIALOG_USER_ACTION_CHOSE_REINSTALL = 2;
+    DIALOG_USER_ACTION_CHOSE_GAMES_TO_REINSTALL = 4;
+    DIALOG_USER_ACTION_DECLINED = 3;
+    DIALOG_USER_ACTION_CHOSE_DELETE_GAMES = 5;
+  }
+  enum OriginatingUserAction {
+    ORIGINATING_USER_ACTION_UNKNOWN = 0;
+    ORIGINATING_USER_ACTION_GAME_INSTALL = 1;
+    ORIGINATING_USER_ACTION_GAME_UNINSTALL = 2;
+    ORIGINATING_USER_ACTION_GAME_LAUNCH = 3;
+    ORIGINATING_USER_ACTION_ACCOUNT_CHANGE = 4;
+  }
+  message ReinstallContext {
+    optional int32 reinstall_game_count = 1;
+  }
+  optional .wireless_android_play_battlestar.RecoveryDialogDetails.DialogType dialog_type = 1;
+  optional .wireless_android_play_battlestar.RecoveryDialogDetails.DialogUserAction dialog_user_action = 2;
+  optional .wireless_android_play_battlestar.RecoveryDialogDetails.ReinstallContext reinstall_context = 3;
+  optional .wireless_android_play_battlestar.SecureEnvErrorDetails secure_env_error_details = 4;
+  optional .wireless_android_play_battlestar.RecoveryDialogDetails.OriginatingUserAction originating_user_action = 5;
+}
+
+message GuestIntentDetails {
+  enum IntentAction {
+    ACTION_UNKNOWN = 0;
+    ACTION_VIEW = 1;
+    ACTION_SEND = 2;
+    ACTION_SENDTO = 3;
+    ACTION_MAIN = 4;
+    ACTION_OTHER = 5;
+  }
+  enum ResolvedPackage {
+    PACKAGE_UNKNOWN = 0;
+    PACKAGE_PLAY_STORE = 1;
+    PACKAGE_CHROME = 2;
+    PACKAGE_GMS = 3;
+    PACKAGE_SETTINGS = 4;
+    PACKAGE_SYSTEM_BROWSER = 5;
+    PACKAGE_OTHER_GOOGLE = 6;
+    PACKAGE_OTHER = 7;
+  }
+  enum UriScheme {
+    SCHEME_UNKNOWN = 0;
+    SCHEME_HTTP = 1;
+    SCHEME_HTTPS = 2;
+    SCHEME_MARKET = 3;
+    SCHEME_INTENT = 4;
+    SCHEME_MAILTO = 5;
+    SCHEME_FILE = 6;
+    SCHEME_OTHER = 7;
+  }
+  enum UriHost {
+    HOST_UNKNOWN = 0;
+    HOST_PLAY_STORE = 1;
+    HOST_GOOGLE_SUPPORT = 2;
+    HOST_GOOGLE_OTHER = 3;
+    HOST_FACEBOOK = 4;
+    HOST_TWITTER = 5;
+    HOST_DISCORD = 6;
+    HOST_OTHER = 7;
+  }
+  optional .wireless_android_play_battlestar.GuestIntentDetails.IntentAction intent_action = 1;
+  optional .wireless_android_play_battlestar.GuestIntentDetails.ResolvedPackage resolved_package = 2;
+  optional .wireless_android_play_battlestar.GuestIntentDetails.UriScheme uri_scheme = 3;
+  optional .wireless_android_play_battlestar.GuestIntentDetails.UriHost uri_host = 4;
+  optional bool was_intercepted = 5;
+}

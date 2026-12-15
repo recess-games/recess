@@ -1,0 +1,96 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto3";
+package play.games.battlestar.client.v1;
+
+import "recess/proto/defs/logs/proto/wireless/android/play/battlestar/battlestar_records.proto";
+import "recess/proto/defs/play/games/battlestar/client/v1/proto/local_state.proto";
+import "recess/proto/defs/play/games/battlestar/client/v1/proto/notification_settings.proto";
+import "recess/proto/defs/play/games/battlestar/shared/v1/proto/shared.proto";
+
+message WebRequest {
+  oneof request {
+    .play.games.battlestar.client.v1.UpdateLocalStateRequest update_local_state_request = 5;
+    .play.games.battlestar.client.v1.OpenDeepLinkRequest open_deep_link_request = 6;
+    .play.games.battlestar.shared.v1.UserSettingsState user_settings_state = 7;
+    .play.games.battlestar.client.v1.OpenPostGameSurveyRequest open_post_game_survey_request = 8;
+    .play.games.battlestar.client.v1.UpdateSessionInvariantsRequest update_session_invariants_request = 9;
+    .play.games.battlestar.client.v1.UpdateNotificationSettingsStateRequest update_notification_settings_state_request = 10;
+    .play.games.battlestar.client.v1.UpdateLibraryStateRequest update_library_state_request = 11;
+    .play.games.battlestar.client.v1.InvalidateCacheRequest invalidate_cache_request = 12;
+    .play.games.battlestar.client.v1.ProcessPurchaseCompletionRequest process_purchase_completion_request = 13;
+    .play.games.battlestar.client.v1.UpdateInstallLocationInfoRequest update_install_location_info_request = 14;
+  }
+  reserved 1;
+  reserved 2;
+  reserved 3;
+  reserved 4;
+}
+
+message UpdateLocalStateRequest {
+  .play.games.battlestar.client.v1.LocalState local_state = 1;
+}
+
+message UpdateSessionInvariantsRequest {
+  .wireless_android_play_battlestar.SessionInvariants session_invariants = 1;
+}
+
+message OpenDeepLinkRequest {
+  string deep_link_url = 1;
+}
+
+message OpenPostGameSurveyRequest {
+  string package_name = 1;
+  int64 session_duration_seconds = 2;
+  int32 package_architecture = 3;
+  map<string, string> product_metadata = 4;
+}
+
+message UpdateNotificationSettingsStateRequest {
+  .play.games.battlestar.client.v1.NotificationSettingsState notification_settings_state = 1;
+  optional bool is_windows_notification_setting_enabled = 2;
+}
+
+message UpdateLibraryStateRequest {
+  .play.games.battlestar.client.v1.LibraryState library_state = 1;
+}
+
+message InvalidateCacheRequest {
+  oneof request {
+    .play.games.battlestar.client.v1.InvalidateGameItemCacheRequest invalidate_game_item_cache_request = 1;
+  }
+}
+
+message InvalidateGameItemCacheRequest {
+  string package_name = 1;
+}
+
+message ProcessPurchaseCompletionRequest {
+  enum PurchaseResult {
+    PURCHASE_RESULT_UNKNOWN = 0;
+    PURCHASE_RESULT_SUCCESS = 1;
+    PURCHASE_RESULT_USER_CANCELLED = 2;
+    PURCHASE_RESULT_ITEM_UNAVAILABLE = 3;
+    PURCHASE_RESULT_ITEM_ALREADY_OWNED = 4;
+    PURCHASE_RESULT_NETWORK_ERROR = 5;
+  }
+  enum PostPurchaseAction {
+    POST_PURCHASE_ACTION_UNSPECIFIED = 0;
+    POST_PURCHASE_ACTION_NONE = 1;
+    POST_PURCHASE_ACTION_TRIGGER_INSTALL_AND_SHORTCUT_CREATION = 2;
+  }
+  string item_id = 1;
+  int32 item_type = 2;
+  .play.games.battlestar.client.v1.ProcessPurchaseCompletionRequest.PurchaseResult purchase_result = 3;
+  .play.games.battlestar.client.v1.ProcessPurchaseCompletionRequest.PostPurchaseAction post_purchase_action = 4;
+}
+
+message UpdateInstallLocationInfoRequest {
+  message InstallLocationSpaceInfo {
+    optional .play.games.battlestar.shared.v1.VolumeId volume_id = 1;
+    optional int64 total_space_bytes = 2;
+    optional int64 free_space_bytes = 3;
+  }
+  repeated .play.games.battlestar.client.v1.UpdateInstallLocationInfoRequest.InstallLocationSpaceInfo install_location_space_info = 1;
+  optional string error_message = 2;
+}

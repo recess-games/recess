@@ -1,0 +1,4 @@
+# Keep udisks (and so the desktop) away from Waydroid's loop devices: Android mounts dozens
+# of APEX images at every boot, and each one otherwise raises a "mount disk?" prompt. Android 17
+# images mount product and system_ext under /system, so their APEX paths start with /system/.
+SUBSYSTEM=="block", KERNEL=="loop*", ATTR{loop/backing_file}=="/system/apex/*|/vendor/apex/*|/product/apex/*|/system_ext/apex/*|/system/product/apex/*|/system/system_ext/apex/*|/etc/waydroid-extra/images/*|/usr/share/waydroid-extra/images/*|/var/lib/waydroid/images/*", ENV{UDISKS_IGNORE}="1"

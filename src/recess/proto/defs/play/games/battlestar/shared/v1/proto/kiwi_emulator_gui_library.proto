@@ -1,0 +1,51 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto3";
+package play.games.battlestar.shared.v1;
+
+import "recess/proto/defs/play/games/battlestar/shared/v1/proto/shared.proto";
+
+message SidebarState {
+  enum SidebarVisibility {
+    SIDEBAR_VISIBILITY_UNKNOWN = 0;
+    SIDEBAR_VISIBILITY_NOT_VISIBLE = 1;
+    SIDEBAR_VISIBILITY_VISIBLE = 2;
+  }
+  .play.games.battlestar.shared.v1.GameSetting.VolumeSetting volume_setting = 2;
+  .play.games.battlestar.shared.v1.SidebarState.SidebarVisibility sidebar_visibility = 4;
+  .play.games.battlestar.shared.v1.ToggleButtonState game_control_hints_button_state = 5;
+  .play.games.battlestar.shared.v1.UserProfile user_profile = 6;
+  reserved 1;
+  reserved 3;
+}
+
+message ExitGame {
+}
+
+message EditVisualSettings {
+}
+
+message EditGameControls {
+}
+
+message UpdateVolumeSetting {
+  .play.games.battlestar.shared.v1.GameSetting.VolumeSetting volume_setting = 1;
+  bool is_dragging_volume_slider = 2;
+}
+
+message ReportIssue {
+}
+
+message SidebarUserAction {
+  oneof action {
+    .play.games.battlestar.shared.v1.ExitGame exit_game = 1;
+    .play.games.battlestar.shared.v1.GameSetting.WindowMode set_window_mode = 2;
+    .play.games.battlestar.shared.v1.EditVisualSettings edit_visual_settings = 3;
+    .play.games.battlestar.shared.v1.EditGameControls edit_game_controls = 4;
+    bool show_game_control_hints = 5;
+    .play.games.battlestar.shared.v1.UpdateVolumeSetting update_volume_setting = 7;
+    .play.games.battlestar.shared.v1.SidebarState.SidebarVisibility set_sidebar_visibility = 8;
+    .play.games.battlestar.shared.v1.ReportIssue report_issue = 9;
+  }
+  reserved 6;
+}

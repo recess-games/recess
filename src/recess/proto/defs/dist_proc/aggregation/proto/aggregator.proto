@@ -1,0 +1,66 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto2";
+package dist_proc.aggregation;
+
+enum AggregatorType {
+  AGGREGATOR_TYPE_UNSPECIFIED = 0;
+  SUM = 100;
+  RESERVOIR_SAMPLE = 101;
+  MP_QUANTILE = 102;
+  BOOTSTRAP_SUM = 103;
+  MAX = 104;
+  MIN = 105;
+  SET = 106;
+  WEIGHTED_SAMPLE = 107;
+  MINCOUNT_UNIQUE = 108;
+  HYPERLOGLOG_UNIQUE = 109;
+  CMS_MOST_FREQUENT = 110;
+  VARIANCE = 111;
+  HYPERLOGLOG_PLUS_UNIQUE = 112;
+  KLL_QUANTILES = 113;
+  FAST_AGMS_JOIN = 114;
+  KHYPERLOGLOG = 115;
+  WEIGHTED_VARIANCE = 116;
+  IBLT = 117;
+  HYPERLOGLOG_DIM_UNIQUE = 118;
+  HYPERMINHASH = 119;
+  D3A_UNIQUE = 120;
+  D4M_QUANTILES = 121;
+  FREQUENCY_COUNTING = 122;
+  XCF_UNIQUES_BY_FREQUENCY = 123;
+  XCF_ANON_WRAPPER = 124;
+  XCI_UNIQUES = 125;
+  XCI_ANON_WRAPPER = 127;
+  CMS_MOST_FREQUENT_PACKED_ENCODING = 126;
+}
+
+message AggregatorStateProto {
+  required .dist_proc.aggregation.AggregatorType type = 1;
+  required int64 num_values = 2;
+  optional int32 encoding_version = 3 [default = 1];
+  optional int32 value_type = 4;
+  extensions 100 to 100;
+  extensions 101 to 101;
+  extensions 102 to 102;
+  extensions 103 to 103;
+  extensions 104 to 104;
+  extensions 105 to 105;
+  extensions 106 to 106;
+  extensions 107 to 107;
+  extensions 108 to 108;
+  extensions 109 to 109;
+  extensions 110 to 110;
+  extensions 111 to 111;
+  extensions 112 to 112;
+  extensions 113 to 113;
+  extensions 114 to 114;
+  extensions 115 to 115;
+  extensions 116 to 116;
+  extensions 117 to 117;
+  extensions 118 to 118;
+  extensions 119 to 119;
+  extensions 120 to 120;
+  extensions 121 to 121;
+  extensions 122 to 122;
+}

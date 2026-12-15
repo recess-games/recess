@@ -1,0 +1,35 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto2";
+package play.games.battlestar.service.v1;
+
+import "recess/proto/defs/logs/proto/wireless/android/play/battlestar/battlestar_records.proto";
+import "recess/proto/defs/play/games/battlestar/logging/event_codes.proto";
+import "recess/proto/defs/play/games/battlestar/shared/v1/proto/shared.proto";
+
+message GuestLogEvent {
+  message MetricsRecorderMessage {
+    optional string package_name = 1;
+    optional int64 event_descriptor = 2;
+    optional int64 metric_value = 3;
+    optional .wireless_android_play_battlestar.RecordDetails record_details = 4;
+  }
+  optional .battlestar.logging.BattlestarEventCode event_code = 1;
+  optional .wireless_android_play_battlestar.CrashDetails crash_details = 2;
+  optional string android_version = 3;
+  optional string package_version = 4;
+  optional string java_exception_info = 5;
+  optional string native_android_report = 6;
+  optional string subject = 7;
+  optional string sig = 8;
+  optional string crash_type = 9;
+  optional string kmsg_info = 10;
+  optional string anr_info = 11;
+  optional string watchdog_info = 12;
+  optional bytes perfetto_info = 13;
+  optional .play.games.battlestar.service.v1.GuestLogEvent.MetricsRecorderMessage metrics_recorder_message = 14;
+  optional string mem_info = 15;
+  optional string boot_failure_logs = 16;
+  optional string tombstone_report = 17;
+  optional .play.games.battlestar.shared.v1.AndroidUserId user_id = 18;
+}

@@ -1,0 +1,274 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto3";
+package play.games.battlestar.client.v1;
+
+import "recess/proto/defs/play/games/battlestar/shared/v1/proto/shared.proto";
+
+message LocalState {
+  repeated .play.games.battlestar.client.v1.LocalGame local_game = 1;
+  .play.games.battlestar.client.v1.AndroidDeviceInfo android_device_info = 2;
+  .play.games.battlestar.client.v1.SystemCompatibilityInfo system_compatibility_info = 3;
+  .play.games.battlestar.client.v1.LocalExperimentInfo local_experiment_info = 4;
+  .play.games.battlestar.client.v1.InstallationInfo installation_info = 5;
+  .play.games.battlestar.client.v1.SystemPerformanceInfo system_performance_info = 6;
+  .play.games.battlestar.client.v1.RestartInfo restart_info = 7;
+  .play.games.battlestar.client.v1.InstanceInfo instance_info = 8;
+  .play.games.battlestar.client.v1.DeviceIdInfo device_id_info = 9;
+  .play.games.battlestar.client.v1.AccountsInfo accounts_info = 10;
+  repeated .play.games.battlestar.client.v1.InstallLocation install_locations = 11;
+  .play.games.battlestar.client.v1.DownloadManager download_manager = 12;
+}
+
+message LibraryState {
+  map<string, .play.games.battlestar.client.v1.InstanceAppLibrary> libraries = 1;
+  int64 state_version = 2;
+}
+
+message InstanceAppLibrary {
+  repeated .play.games.battlestar.client.v1.LocalGame local_games = 1;
+  int64 state_version = 2;
+}
+
+message DownloadManager {
+  repeated .play.games.battlestar.client.v1.DownloadManagerEntry in_progress = 1;
+  repeated .play.games.battlestar.client.v1.DownloadManagerEntry queued = 2;
+}
+
+message DownloadManagerEntry {
+  string instance_id = 1;
+  .play.games.battlestar.client.v1.GameId game_id = 2;
+  .play.games.battlestar.client.v1.LocalGame.Platform platform = 3;
+}
+
+message DeviceIdInfo {
+  string pc_id = 1;
+}
+
+message InstanceInfo {
+  repeated .play.games.battlestar.client.v1.Instance instances = 1;
+}
+
+message Instance {
+  string email = 1;
+  string display_name = 2;
+  bool is_foreground = 3;
+  .play.games.battlestar.client.v1.PlayerInfo profile = 4;
+  string instance_id = 5;
+}
+
+message PlayerInfo {
+  string gamer_tag = 1;
+  string avatar_image_url = 2;
+}
+
+message AccountsInfo {
+  int32 num_onboarded_accounts = 1;
+}
+
+message SystemCompatibilityInfo {
+  enum MachineTier {
+    TIER_UNKNOWN = 0;
+    UNSUPPORTED = 1;
+    SILVER = 200;
+    GOLD = 300;
+    DIAMOND = 400;
+  }
+  enum CpuManufacturer {
+    CPU_MANUFACTURER_UNKNOWN = 0;
+    CPU_MANUFACTURER_INTEL = 1;
+    CPU_MANUFACTURER_AMD = 2;
+  }
+  message GpuDriverUpdateNudge {
+    enum GpuDriverNudgeType {
+      GPU_DRIVER_NUDGE_TYPE_UNKNOWN = 0;
+      GPU_DRIVER_NUDGE_TYPE_BLOCKS_VULKAN = 1;
+      GPU_DRIVER_NUDGE_TYPE_NEXUS_ELIGIBLE = 2;
+    }
+    optional string gpu_vendor = 1;
+    optional string gpu_name = 2;
+    optional string gpu_driver_version = 3;
+    optional string unique_id = 4;
+    optional .play.games.battlestar.client.v1.SystemCompatibilityInfo.GpuDriverUpdateNudge.GpuDriverNudgeType gpu_driver_nudge_type = 5;
+  }
+  .play.games.battlestar.client.v1.EmulatorInfo emulator_info = 1;
+  .play.games.battlestar.client.v1.HypervisorInfo hypervisor_info = 2;
+  optional .play.games.battlestar.client.v1.SystemCompatibilityInfo.MachineTier machine_tier = 3;
+  bool has_enough_cpu_cores = 4;
+  bool has_enough_ram = 5;
+  bool has_virtualization_enabled = 6;
+  bool supports_vulkan = 7;
+  optional bool supports_houdini = 8;
+  optional .play.games.battlestar.client.v1.SystemCompatibilityInfo.GpuDriverUpdateNudge gpu_driver_update_nudge = 9;
+  optional .play.games.battlestar.client.v1.VirtualizationInfo virtualization_info = 10;
+  optional .play.games.battlestar.client.v1.SystemCompatibilityInfo.CpuManufacturer cpu_manufacturer = 12;
+  reserved 11;
+}
+
+message EmulatorInfo {
+  bool system_configured = 1;
+  bool initializing = 2;
+  int32 initialization_progress = 3;
+}
+
+message HypervisorInfo {
+  enum HypervisorState {
+    UNKNOWN = 0;
+    ENABLED = 1;
+    DISABLED = 2;
+    NEEDS_RESTART = 3;
+    DISABLED_AND_RISKY = 4;
+    DISABLED_NEEDS_GHAXM = 5;
+    ENABLED_GHAXM = 6;
+    ENABLED_GHAXM_WHPX_RISKY = 7;
+    ENABLED_GHAXM_WHPX_NEEDS_RESTART = 8;
+  }
+  .play.games.battlestar.client.v1.HypervisorInfo.HypervisorState state = 1;
+}
+
+message VirtualizationInfo {
+  enum VirtualizationState {
+    VIRTUALIZATION_STATE_UNKNOWN = 0;
+    VIRTUALIZATION_STATE_ENABLED = 1;
+    VIRTUALIZATION_STATE_MUST_BE_ENABLED_MANUALLY = 2;
+    VIRTUALIZATION_STATE_CAN_BE_ENABLED_AUTOMATICALLY = 3;
+  }
+  .play.games.battlestar.client.v1.VirtualizationInfo.VirtualizationState state = 1;
+}
+
+message LocalGame {
+  enum Platform {
+    PLATFORM_UNKNOWN = 0;
+    PLATFORM_ANDROID = 1;
+    PLATFORM_PC = 2;
+  }
+  message Capabilities {
+    optional bool can_pause = 1;
+  }
+  .play.games.battlestar.client.v1.GameId game_id = 1;
+  .play.games.battlestar.client.v1.Lifecycle lifecycle = 2;
+  .play.games.battlestar.client.v1.VersionInfo installed_version_info = 3;
+  int64 last_launched_timestamp_ms = 4;
+  int64 installed_timestamp_ms = 5;
+  .play.games.battlestar.client.v1.LocalGame.Platform platform = 6;
+  optional uint64 installation_size_bytes = 7;
+  optional .play.games.battlestar.client.v1.LocalGame.Capabilities capabilities = 8;
+  optional string fallback_game_title = 9;
+  optional bool is_sideloaded = 10;
+}
+
+message GameId {
+  string android_package_name = 1;
+}
+
+message Lifecycle {
+  enum LifecycleState {
+    UNKNOWN_LIFECYCLE_STATE = 0;
+    NOT_INSTALLED = 1;
+    DOWNLOADING = 2;
+    INSTALLING = 3;
+    INSTALLED = 4;
+    LAUNCHING = 5;
+    RUNNING = 6;
+    STOPPING = 13;
+    PENDING = 7;
+    UNINSTALLING = 8;
+    INSTALL_FAILURE = 9;
+    UPDATE_PENDING = 10;
+    UPDATE_DOWNLOADING = 11;
+    UPDATE_INSTALLING = 12;
+    PAUSED = 14;
+    UPDATE_PAUSED = 15;
+  }
+  .play.games.battlestar.client.v1.Lifecycle.LifecycleState state = 1;
+  int32 download_progress_percentage = 2;
+  optional .play.games.battlestar.client.v1.DownloadProgress download_progress = 3;
+}
+
+message VersionInfo {
+  int64 version_code = 1;
+}
+
+message AndroidDeviceInfo {
+  string device_id = 1;
+  string battlestar_consistency_token = 3;
+  reserved 2;
+}
+
+message LocalExperimentInfo {
+  bool dynasty_enabled = 1;
+  repeated string static_flag = 2;
+  string server_trigger_token = 4;
+  optional .play.games.battlestar.shared.v1.BattlestarFeatures features = 5;
+  reserved 3;
+}
+
+message InstallationInfo {
+  string next_version = 1;
+  string staged_version = 2;
+  .play.games.battlestar.client.v1.EmulatorInstallationInfo emulator_installation_info = 3;
+  string gds_version = 4;
+}
+
+message EmulatorInstallationInfo {
+  message Pending {
+  }
+  message Downloading {
+    int64 downloaded_bytes = 1;
+    int64 total_bytes = 2;
+  }
+  message Installing {
+    int32 progress_percentage = 1;
+  }
+  message Installed {
+    bool restart_required = 1;
+  }
+  message Failed {
+    enum Reason {
+      REASON_UNKNOWN = 0;
+      REASON_INSUFFICIENT_DISK_SPACE = 1;
+    }
+    .play.games.battlestar.client.v1.EmulatorInstallationInfo.Failed.Reason reason = 1;
+    string error_code = 2;
+  }
+  message Blocked {
+    enum Reason {
+      REASON_UNKNOWN = 0;
+      REASON_UPDATE_CONSENT_REQUIRED = 1;
+    }
+    .play.games.battlestar.client.v1.EmulatorInstallationInfo.Blocked.Reason reason = 1;
+  }
+  oneof status {
+    .play.games.battlestar.client.v1.EmulatorInstallationInfo.Pending pending = 1;
+    .play.games.battlestar.client.v1.EmulatorInstallationInfo.Downloading downloading = 2;
+    .play.games.battlestar.client.v1.EmulatorInstallationInfo.Installing installing = 3;
+    .play.games.battlestar.client.v1.EmulatorInstallationInfo.Installed installed = 4;
+    .play.games.battlestar.client.v1.EmulatorInstallationInfo.Failed failed = 5;
+    .play.games.battlestar.client.v1.EmulatorInstallationInfo.Blocked blocked = 6;
+  }
+}
+
+message SystemPerformanceInfo {
+  string encoded_performance_characteristics = 6;
+}
+
+message RestartInfo {
+  string continuation_deep_link = 1;
+}
+
+message InstallLocation {
+  string drive = 1;
+  .play.games.battlestar.shared.v1.VolumeId volume_id = 2;
+  string volume_label = 3;
+}
+
+message DownloadProgress {
+  optional .play.games.battlestar.client.v1.DownloadSpeedMetrics speed_metrics = 1;
+  optional int64 eta_seconds = 2;
+  optional int64 bytes_downloaded = 3;
+  optional int64 bytes_total = 4;
+}
+
+message DownloadSpeedMetrics {
+  optional int64 latest_recorded_bytes_per_second = 1;
+}

@@ -1,0 +1,80 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto3";
+package play.games.battlestar.shared.v1;
+
+message DynastyMetadata {
+  optional .play.games.battlestar.shared.v1.InstallationDetails installation_details = 5;
+  optional .play.games.battlestar.shared.v1.UninstallationDetails uninstallation_details = 6;
+  optional .play.games.battlestar.shared.v1.LaunchingDetails launching_details = 7;
+  optional .play.games.battlestar.shared.v1.WpkDetails wpk_details = 8;
+  reserved 1;
+  reserved 2;
+  reserved 3;
+  reserved 4;
+}
+
+message InstallationDetails {
+  optional string download_url = 1;
+  optional bool requires_elevation = 2;
+  optional .play.games.battlestar.shared.v1.InstallationSize installation_size = 3;
+  optional .play.games.battlestar.shared.v1.RegistryLocation install_registry_location = 4;
+  optional bool emulated_game_also_supported = 5;
+  optional bool accepts_command_line_arguments = 6;
+}
+
+message UninstallationDetails {
+  optional .play.games.battlestar.shared.v1.RegistryLocation uninstall_registry_location = 1;
+  optional bool requires_elevation = 2;
+}
+
+message LaunchingDetails {
+  optional .play.games.battlestar.shared.v1.RegistryLocation launch_registry_location = 1;
+  optional string executable_filename = 2;
+  optional bool requires_elevation = 3;
+  optional string arguments = 4;
+}
+
+message WpkDetails {
+  optional string wpk_download_url = 1;
+  optional .play.games.battlestar.shared.v1.WpkInstallerDownloadConfig wpk_installer_download_config = 2;
+}
+
+message RegistryLocation {
+  optional string path = 1;
+  optional string value_name = 2;
+}
+
+message InstallationSize {
+  optional int64 size_in_bytes = 1;
+}
+
+message WpkInstallerDownloadConfig {
+  optional string package_name = 1;
+  optional string version_name = 2;
+  optional .play.games.battlestar.shared.v1.WpkInstallationDetails installation_details = 3;
+  optional .play.games.battlestar.shared.v1.WpkLaunchDetails launch_details = 4;
+  optional .play.games.battlestar.shared.v1.WpkUninstallationDetails uninstallation_details = 5;
+}
+
+message WpkInstallationDetails {
+  .play.games.battlestar.shared.v1.WpkWindowsRegistryLocation installed_path_registry_location = 1;
+  bool requires_elevation = 2;
+}
+
+message WpkLaunchDetails {
+  .play.games.battlestar.shared.v1.WpkWindowsRegistryLocation launch_path_registry_location = 1;
+  string executable_filename = 2;
+  string arguments = 3;
+  bool requires_elevation = 4;
+}
+
+message WpkUninstallationDetails {
+  .play.games.battlestar.shared.v1.WpkWindowsRegistryLocation uninstall_string_registry_location = 1;
+  bool requires_elevation = 2;
+}
+
+message WpkWindowsRegistryLocation {
+  string key = 1;
+  string value_name = 2;
+}

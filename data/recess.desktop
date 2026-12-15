@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Recess
+Comment=Play Android games from Google Play
+Exec=recess store --launcher
+Categories=Game;
+Keywords=android;games;google;play;waydroid;
+StartupNotify=true
+StartupWMClass=recess

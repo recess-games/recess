@@ -1,0 +1,12 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto3";
+package play.games.battlestar.client.v1;
+
+enum MachineTier {
+  MACHINE_TIER_UNKNOWN = 0;
+  MACHINE_TIER_UNSUPPORTED = 1;
+  MACHINE_TIER_SILVER = 200;
+  MACHINE_TIER_GOLD = 300;
+  MACHINE_TIER_DIAMOND = 400;
+}

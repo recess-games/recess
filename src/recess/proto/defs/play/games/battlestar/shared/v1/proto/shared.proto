@@ -1,0 +1,173 @@
+// Extracted by tools/extract_protos.py from the official client's all.desc.
+// Pruned to the types this client uses. Do not edit: rerun the tool.
+syntax = "proto3";
+package play.games.battlestar.shared.v1;
+
+enum SystemTheme {
+  SYSTEM_THEME_UNSPECIFIED = 0;
+  SYSTEM_THEME_LIGHT = 1;
+  SYSTEM_THEME_DARK = 2;
+  SYSTEM_THEME_HIGH_CONTRAST = 3;
+}
+
+enum FeedbackEntryPoint {
+  FEEDBACK_ENTRY_UNSPECIFIED = 0;
+  FEEDBACK_ENTRY_EMULATOR_SIDEBAR = 1;
+}
+
+enum DesktopShortcutPreference {
+  DESKTOP_SHORTCUT_PREFERENCE_UNSPECIFIED = 0;
+  DESKTOP_SHORTCUT_PREFERENCE_ASK_EACH_TIME = 1;
+  DESKTOP_SHORTCUT_PREFERENCE_DISABLED = 2;
+  DESKTOP_SHORTCUT_PREFERENCE_CREATE_AUTOMATICALLY = 3;
+}
+
+enum CursorType {
+  CURSOR_TYPE_UNKNOWN = 0;
+  CURSOR_TYPE_DEFAULT = 1;
+  CURSOR_TYPE_GREEN_64X64 = 2;
+  CURSOR_TYPE_WHITE_64X64 = 3;
+}
+
+enum NotificationCategory {
+  NOTIFICATION_CATEGORY_UNKNOWN = 0;
+  NOTIFICATION_CATEGORY_REQUIRED = 1;
+  NOTIFICATION_CATEGORY_PROMOTIONS = 2;
+  NOTIFICATION_CATEGORY_UPDATES_AND_NEWS = 3;
+  NOTIFICATION_CATEGORY_USER_ACTIONS = 4;
+  NOTIFICATION_CATEGORY_THIRD_PARTY_GAME = 5;
+}
+
+enum NotificationSettingState {
+  NOTIFICATION_SETTING_STATE_UNKNOWN = 0;
+  NOTIFICATION_SETTING_STATE_ENABLED = 1;
+  NOTIFICATION_SETTING_STATE_DISABLED = 2;
+}
+
+enum ButtonState {
+  BUTTON_STATE_UNKNOWN = 0;
+  BUTTON_STATE_NOT_VISIBLE = 1;
+  BUTTON_STATE_VISIBLE_ENABLED = 2;
+  BUTTON_STATE_VISIBLE_DISABLED = 3;
+}
+
+message GameSetting {
+  enum WindowMode {
+    WINDOW_MODE_UNKNOWN = 0;
+    WINDOW_MODE_FULLSCREEN = 1;
+    WINDOW_MODE_WINDOWED = 2;
+  }
+  enum SidebarVisibility {
+    SIDEBAR_VISIBILITY_UNKNOWN = 0;
+    SIDEBAR_VISIBILITY_NOT_VISIBLE = 1;
+    SIDEBAR_VISIBILITY_VISIBLE = 2;
+  }
+  message ResolutionSetting {
+    .play.games.battlestar.shared.v1.DisplaySize host_display_size = 1;
+    .play.games.battlestar.shared.v1.DisplaySize android_display_size = 2;
+  }
+  message VolumeSetting {
+    float volume = 1;
+    bool is_muted = 2;
+  }
+  message ControlHintCanvasSetting {
+    bool hide_on_start = 1;
+  }
+  message FpsCapSetting {
+    int32 fps_cap = 1;
+  }
+  message SharpeningFilterSetting {
+    bool enabled = 1;
+  }
+  message UserEducationCounters {
+    int32 aspect_ratio_warning_status_card_count = 1;
+    int32 aspect_ratio_warning_default_controls_count = 2;
+    int32 default_control_availability_count = 3;
+    int32 custom_controls_education_count = 4;
+  }
+  string package_name = 1;
+  optional bool remove = 2;
+  optional bool speed_bump_disabled = 3;
+  optional bytes input_map = 4;
+  optional .play.games.battlestar.shared.v1.GameSetting.ResolutionSetting resolution_setting = 5;
+  optional .play.games.battlestar.shared.v1.GameSetting.VolumeSetting volume_setting = 6;
+  optional .play.games.battlestar.shared.v1.GameSetting.WindowMode window_mode = 7;
+  optional .play.games.battlestar.shared.v1.GameSetting.WindowMode vm_window_mode = 8;
+  optional .play.games.battlestar.shared.v1.GameSetting.ControlHintCanvasSetting control_hint_canvas_setting = 9;
+  optional int64 monitor_handle = 11;
+  optional bytes provided_input_map = 12;
+  optional .play.games.battlestar.shared.v1.GameSetting.FpsCapSetting fps_cap_setting = 13;
+  optional .play.games.battlestar.shared.v1.GameSetting.SidebarVisibility sidebar_visibility = 14;
+  optional .play.games.battlestar.shared.v1.GameSetting.SharpeningFilterSetting sharpening_filter_setting = 15;
+  repeated bytes rejected_input_map_ids = 16;
+  optional bytes last_user_custom_input_map = 17;
+  optional bool unsupported_camera_dialog_shown = 18;
+  optional .play.games.battlestar.shared.v1.GameSetting.UserEducationCounters user_education_counters = 19;
+  optional bool controls_levelup_reset_done = 20;
+  reserved 10;
+}
+
+message GameSettingInfo {
+  repeated .play.games.battlestar.shared.v1.GameSetting game_settings = 1;
+}
+
+message UserSettingsState {
+  bool usage_diagnostics_reporting_enabled = 1;
+  bool game_auto_update_enabled = 2;
+  .play.games.battlestar.shared.v1.GameSettingInfo game_setting_info = 3;
+  bool battlestar_auto_update_enabled = 4;
+  .play.games.battlestar.shared.v1.DesktopShortcutPreference desktop_shortcut_preference = 5;
+  .play.games.battlestar.shared.v1.CursorType cursor_type = 6;
+  bool has_game_session_launched_successfully = 7;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 8;
+}
+
+message ChangeUserSettingsRequest {
+  message UserSetting {
+    oneof setting {
+      bool usage_diagnostics_reporting_enabled = 1;
+      bool game_auto_update_enabled = 2;
+      .play.games.battlestar.shared.v1.GameSetting game_setting = 3;
+      bool battlestar_auto_update_enabled = 4;
+      .play.games.battlestar.shared.v1.DesktopShortcutPreference desktop_shortcut_preference = 5;
+      .play.games.battlestar.shared.v1.CursorType cursor_type = 6;
+      bool has_game_session_launched_successfully = 7;
+    }
+  }
+  repeated .play.games.battlestar.shared.v1.ChangeUserSettingsRequest.UserSetting user_settings = 1;
+  .play.games.battlestar.shared.v1.AndroidUserId user_id = 2;
+}
+
+message DisplaySize {
+  int32 width = 1;
+  int32 height = 2;
+}
+
+message AndroidUserId {
+  int32 id = 1;
+}
+
+message ToggleButtonState {
+  .play.games.battlestar.shared.v1.ButtonState button_state = 1;
+  bool is_selected = 2;
+}
+
+message UserProfile {
+  string image_url = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message BattlestarFeatures {
+  enum Feature {
+    FEATURE_UNSPECIFIED = 0;
+    HOUDINI = 1;
+    MULTI_ACCOUNT = 2;
+    NO_EMULATOR = 3;
+  }
+  repeated .play.games.battlestar.shared.v1.BattlestarFeatures.Feature features = 1;
+}
+
+message VolumeId {
+  string volume_id = 1;
+}
