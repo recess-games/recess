@@ -25,7 +25,7 @@ from recess.android.waydroid import WaydroidError
 log = logging.getLogger(__name__)
 
 # The oldest image this version works with: ro.recess.image, set by the image (recess.mk).
-MIN_IMAGE = 2
+MIN_IMAGE = 3
 IMAGE_CHANNEL = "https://recess-games.github.io/android-image"
 IMAGE_COMMAND = (
     f"sudo waydroid init -f -s GAPPS -c {IMAGE_CHANNEL}/system -v {IMAGE_CHANNEL}/vendor"

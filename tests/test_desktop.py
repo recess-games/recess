@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from PySide6.QtCore import QLockFile
+from PySide6.QtWidgets import QMessageBox, QWidget
 
 import recess.__main__ as cli
 from recess.core import credentials
@@ -66,3 +67,12 @@ def test_a_second_store_does_not_open(dialogs, tmp_path, monkeypatch):
     assert first.tryLock(0)
     assert cli.main(["store", "--launcher"]) == 1
     assert dialogs == ["The store is already open."]
+
+
+def test_a_warning_shows_over_the_window_without_blocking_it(qapp):
+    window = QWidget()
+    cli._warn(window, "run setup")
+    (box,) = window.findChildren(QMessageBox)
+    assert box.isVisible() and not box.isModal()
+    assert box.text() == "run setup"
+    box.close()

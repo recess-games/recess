@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 import recess.__main__ as cli
-from recess.android import google_files, host_setup, overlay
+from recess.android import container, google_files, host_setup, overlay
 
 DATA_DIR = Path(host_setup.__file__).parent
 DESTINATIONS = {
@@ -275,6 +275,16 @@ def test_remove_removes_the_overlay_files(system, tmp_path, monkeypatch):
     monkeypatch.setattr(overlay, "remove", lambda root: calls.append(root))
     host_setup.remove(tmp_path)
     assert calls == [tmp_path]
+
+
+def test_install_and_remove_change_the_container_config(system, tmp_path):
+    config = tmp_path / container.CONFIG
+    config.parent.mkdir(parents=True)
+    config.write_text("lxc.no_new_privs = 1\n")
+    host_setup.install(tmp_path)
+    assert "lxc.no_new_privs = 0\n" in config.read_text()
+    host_setup.remove(tmp_path)
+    assert config.read_text() == "lxc.no_new_privs = 1\n"
 
 
 def test_install_without_root_touches_nothing(system, tmp_path, monkeypatch):

@@ -137,6 +137,14 @@ def test_status_prints_and_exits_0(daemon, capsys):
     assert "PCS:       connected" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("set_up", [True, False])
+def test_status_says_when_setup_has_to_run_again(daemon, capsys, monkeypatch, set_up):
+    monkeypatch.setattr(cli.container, "is_set_up", lambda: set_up)
+    daemon(READY)
+    assert cli.main(["android", "status"]) == 0
+    assert ("recess android setup" in capsys.readouterr().err) is not set_up
+
+
 def test_status_starts_the_daemon(daemon):
     """The done-when command: it brings Android up if needed."""
     daemon(READY)

@@ -12,9 +12,9 @@ import webbrowser
 from pathlib import Path
 
 from PySide6.QtCore import QLockFile, Qt, QTimer
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
 
-from recess.android import google_files, host_setup, overlay
+from recess.android import container, google_files, host_setup, overlay
 from recess.android.agent import AgentError
 from recess.android.waydroid import WaydroidError
 from recess.core import (
@@ -128,6 +128,11 @@ def cmd_store(args: argparse.Namespace) -> int:
     session.window.loadFinished.connect(
         lambda ok: splash.finish(), Qt.ConnectionType.SingleShotConnection
     )
+    if not container.is_set_up():
+        session.window.loadFinished.connect(
+            lambda ok: _warn(session.window, container.SETUP_NEEDED),
+            Qt.ConnectionType.SingleShotConnection,
+        )
     session.android.start()  # starts the daemon if need be, and with it Android
     QTimer.singleShot(STORE_LOAD_FALLBACK_MS, session.load_page)
     session.refresher.start()
@@ -192,6 +197,8 @@ def cmd_android_status(args: argparse.Namespace) -> int:
             time.sleep(1)
             status = c.status()
     print(format_android_status(status))
+    if not container.is_set_up():
+        print(container.SETUP_NEEDED, file=sys.stderr)
     if status.session is Session.FAILED:
         return 1
     return 1 if args.wait and not _ready(status) else 0
@@ -364,6 +371,16 @@ def build_parser() -> argparse.ArgumentParser:
     idle.set_defaults(func=cmd_android_idle_stop)
 
     return parser
+
+
+def _warn(parent: QWidget, message: str) -> None:
+    """A warning over the window, which stays usable."""
+    box = QMessageBox(
+        QMessageBox.Icon.Warning, "Recess", message, QMessageBox.StandardButton.Ok, parent
+    )
+    box.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+    box.setModal(False)
+    box.show()
 
 
 def _fail(args: argparse.Namespace, message: str) -> int:

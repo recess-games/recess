@@ -24,7 +24,7 @@ import sys
 from importlib.resources import files
 from pathlib import Path
 
-from recess.android import overlay
+from recess.android import container, overlay
 
 log = logging.getLogger(__name__)
 
@@ -105,6 +105,7 @@ def install(root: Path = Path("/"), overlay_from: Path | None = None) -> None:
     _require_root()
     if overlay_from is not None:
         overlay.install(overlay_from, root)
+    container.install(root)
     for name, folder in FILES:
         dest = root / folder / name
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -151,6 +152,7 @@ def remove(root: Path = Path("/")) -> None:
         (root / folder / name).unlink(missing_ok=True)
     record.unlink(missing_ok=True)
     overlay.remove(root)
+    container.remove(root)
     try:
         (root / "etc/recess").rmdir()
     except OSError:  # missing, or holds something that isn't ours

@@ -20,7 +20,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import cast
 
-from recess.android import waydroid
+from recess.android import container, waydroid
 from recess.android.agent import Agent, AgentError
 from recess.android.waydroid import WaydroidError
 from recess.core import credentials, files, state
@@ -375,6 +375,8 @@ class Android:
                     "Waydroid isn't initialized: run `sudo waydroid init`, then "
                     "`recess android setup`"
                 )
+            if not container.is_set_up():
+                log.warning("%s", container.SETUP_NEEDED)
             starter = None
             if not st.running:
                 host.set_session(Session.STARTING)
